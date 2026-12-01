@@ -534,7 +534,11 @@ export default function FeaturePageLayout({
   workflow,
   children,
 }: FeaturePageLayoutProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
+  const mediaBlockRef = useRef<HTMLDivElement | null>(null);
+  const outerMediaRef = useRef<HTMLDivElement | null>(null);
+  const innerMediaRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   const validChips = (trustChips || []).filter(
@@ -643,10 +647,12 @@ export default function FeaturePageLayout({
           );
         }
       }
-    }, heroRef);
+    }, containerRef);
 
     return () => ctx.revert();
   }, []);
+
+  const hasMedia = Boolean(backgroundImage || screenComponent);
 
   return (
     <div className="w-full bg-[#F8F6F1] text-stone-950 min-h-screen overflow-x-clip selection:bg-[#635CB7] selection:text-white">
