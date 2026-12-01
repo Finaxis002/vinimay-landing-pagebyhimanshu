@@ -5,7 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Check } from "lucide-react";
-import WordmarkArc from "@/components/common/WordmarkArc";
+import WordmarkSpotlight from "@/components/common/WordmarkSpotlight";
 import {
   FaLinkedinIn,
   FaXTwitter,
@@ -263,93 +263,54 @@ export default function Footer() {
               </nav>
             </div>
 
-            {/* Column 2: Solutions */}
+            {/* Column 2: Industries */}
             <div data-footer-reveal>
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#8e8c8d] dark:text-[#7d7a7b] mb-4">
-                Solutions
+                Industries
               </h4>
               <nav className="flex flex-col space-y-1">
-                <a
-                  href="https://vinimay.sharda.co.in/client-signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  Retail &amp; Supermarkets
-                </a>
-                <a
-                  href="https://vinimay.sharda.co.in/client-signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  Wholesale &amp; Distribution
-                </a>
-                <a
-                  href="https://vinimay.sharda.co.in/client-signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  Textile &amp; Apparel
-                </a>
-                <a
-                  href="https://vinimay.sharda.co.in/client-signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  Pharma &amp; FMCG
-                </a>
-                <a
-                  href="https://vinimay.sharda.co.in/client-signup"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  Chartered Accountants
-                </a>
+                <Link href="/industries" className="osmo-link">
+                  All Industries
+                </Link>
+                <Link href="/industries/general" className="osmo-link">
+                  General Business
+                </Link>
+                <Link href="/industries/kirana" className="osmo-link">
+                  Kirana &amp; Retail
+                </Link>
+                <Link href="/industries/restaurant" className="osmo-link">
+                  Restaurants &amp; Cafes
+                </Link>
+                <Link href="/industries/manufacturing" className="osmo-link">
+                  Manufacturing
+                </Link>
+                <Link href="/industries/courier" className="osmo-link">
+                  Courier &amp; Logistics
+                </Link>
               </nav>
             </div>
 
-            {/* Column 3: Resources */}
+            {/* Column 3: Explore */}
             <div data-footer-reveal>
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#8e8c8d] dark:text-[#7d7a7b] mb-4">
-                Resources
+                Explore
               </h4>
               <nav className="flex flex-col space-y-1">
-                <a
-                  href="https://vinimay.sharda.co.in/knowledge-base"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  Knowledge Base
-                </a>
-                <a
-                  href="https://vinimay.sharda.co.in/knowledge-base"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  GST Filing Guidelines
-                </a>
-                <a
-                  href="https://vinimay.sharda.co.in/knowledge-base"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
-                  HSN Code Directory
-                </a>
-                <a
-                  href="https://vinimay.sharda.co.in/knowledge-base"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="osmo-link"
-                >
+                <Link href="/" className="osmo-link">
+                  Home
+                </Link>
+                <Link href="/#how-it-works" className="osmo-link">
+                  How It Works
+                </Link>
+                <Link href="/#the-software" className="osmo-link">
+                  Software Tour
+                </Link>
+                <Link href="/#testimonials" className="osmo-link">
+                  Testimonials
+                </Link>
+                <Link href="/#faq" className="osmo-link">
                   Support &amp; FAQs
-                </a>
+                </Link>
                 <a
                   href="tel:+919104369797"
                   className="osmo-link font-medium text-emerald-600 dark:text-emerald-400"
@@ -390,55 +351,44 @@ export default function Footer() {
       </div>
 
       {/* GIANT ANIMATED WORDMARK: VINIMAY */}
-      <WordmarkArc
+      <WordmarkSpotlight
         text="VINIMAY"
-        mode="reveal"
-        start="top 90%"
-        once={false}
-        className="mt-12 sm:mt-16 md:mt-12 border-b hover:opacity-40 transition-all border-slate-200/80 dark:border-slate-800/80"
+        className="mt-12 sm:mt-16 md:mt-12 pb-6 border-b border-slate-200/80 dark:border-slate-800/80"
       />
 
       {/* Bottom Bar */}
       <div className="mx-auto max-w-[1560px] px-5 sm:px-8 md:px-12 py-6 grid gap-4 md:grid-cols-3 items-center font-mono text-[11px] uppercase text-[#8e8c8d] dark:text-[#7d7a7b]">
         {/* Policy Pill Tags */}
         <div className="flex flex-wrap items-center">
-          <a
-            href="https://vinimay.sharda.co.in/knowledge-base"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/terms#ownership"
             className="osmo-pill-tag rounded-l-full pl-3"
           >
             Licensing
-          </a>
-          <a
-            href="https://vinimay.sharda.co.in/knowledge-base"
-            target="_blank"
-            rel="noopener noreferrer"
+          </Link>
+          <Link
+            href="/terms"
             className="osmo-pill-tag"
           >
             T&amp;Cs
-          </a>
-          <a
-            href="https://vinimay.sharda.co.in/knowledge-base"
-            target="_blank"
-            rel="noopener noreferrer"
+          </Link>
+          <Link
+            href="/privacy"
             className="osmo-pill-tag"
           >
             Privacy
-          </a>
-          <a
-            href="https://vinimay.sharda.co.in/knowledge-base"
-            target="_blank"
-            rel="noopener noreferrer"
+          </Link>
+          <Link
+            href="/privacy#security-retention"
             className="osmo-pill-tag rounded-r-full pr-3"
           >
             Security
-          </a>
+          </Link>
         </div>
 
         {/* Copyright */}
         <div className="md:text-center text-[11px]">
-          © 2026 Vinimay Technologies Pvt. Ltd., India
+          © 2026 Vinimay
         </div>
 
         {/* Right Badge */}
