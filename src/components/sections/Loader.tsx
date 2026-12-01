@@ -17,7 +17,7 @@ const BRAND_LETTERS = ["V", "I", "N", "I", "M", "A", "Y"];
 const SHUTTER_COLUMNS = [0, 1, 2, 3, 4];
 
 export default function Loader({
-  minDuration = 1.2,
+  minDuration = 1.5,
   logoSrc = "/loader-logo.png",
   theme = "dark",
   onDone,
@@ -51,12 +51,14 @@ export default function Loader({
     const win = window as Window & {
       __vLoaderStarted?: boolean;
       __vLoaderDone?: boolean;
+      __vLoaderReady?: boolean;
       __vLoaderRaf?: number;
       __vLoaderOnDone?: () => void;
     };
 
     const finish = () => {
       document.body.style.overflow = "";
+      window.dispatchEvent(new Event("resize"));
       setMounted(false);
       onDone?.();
     };
@@ -78,30 +80,72 @@ export default function Loader({
       return;
     }
 
-    // If the pre-hydration inline script is already running, just hook its completion
+    // Mark page ready once React has hydrated AND window load has completed
+    const markReady = () => {
+      win.__vLoaderReady = true;
+    };
+
+    const onWindowLoad = () => {
+      // Wait one animation frame after load so layout/fonts settle before exit
+      requestAnimationFrame(markReady);
+    };
+
+    if (document.readyState === "complete") {
+      requestAnimationFrame(markReady);
+    } else {
+      window.addEventListener("load", onWindowLoad, { once: true });
+    }
+
+    // Safety fallback so a slow third-party asset never traps the loader
+    const safetyTimer = setTimeout(markReady, 4000);
+
+    // If the pre-hydration inline script is already running, hook its completion
     if (win.__vLoaderStarted) {
       win.__vLoaderOnDone = finish;
       return () => {
+        clearTimeout(safetyTimer);
+        window.removeEventListener("load", onWindowLoad);
         delete win.__vLoaderOnDone;
       };
     }
 
     // Fallback for client-side mounts where the inline script didn't run
     const start = performance.now();
-    const dur = Math.max(200, minDuration * 1000);
+    const dur = Math.max(400, minDuration * 1000);
     let rafId = 0;
     let exitTimer: ReturnType<typeof setTimeout> | undefined;
+    let finishStart = 0;
+    let finishFrom = 0;
 
     const tick = () => {
-      const raw = Math.min(1, (performance.now() - start) / dur);
-      const pct = Math.round(raw * 100);
+      const e = performance.now() - start;
+      let p: number;
+
+      if (win.__vLoaderReady && e >= dur * 0.85) {
+        if (!finishStart) {
+          finishStart = performance.now();
+          let cur = (e / dur) * 100;
+          if (cur > 90) cur = 90 + 9 * (1 - Math.exp(-(e - dur * 0.9) / 1400));
+          finishFrom = cur;
+        }
+        const t = Math.min(1, (performance.now() - finishStart) / 180);
+        p = finishFrom + (100 - finishFrom) * t;
+      } else {
+        p = (e / dur) * 100;
+        if (p > 90) {
+          p = 90 + 9 * (1 - Math.exp(-(e - dur * 0.9) / 1400));
+        }
+      }
+
+      const pct = Math.round(p);
       if (counterRef.current) {
         counterRef.current.textContent = String(pct).padStart(2, "0");
       }
       if (lineRef.current) {
-        lineRef.current.style.transform = `scaleX(${raw})`;
+        lineRef.current.style.transform = `scaleX(${p / 100})`;
       }
-      if (raw < 1) {
+
+      if (p < 100) {
         rafId = requestAnimationFrame(tick);
       } else {
         rootRef.current?.classList.add("v-loader-exit");
@@ -111,6 +155,8 @@ export default function Loader({
     rafId = requestAnimationFrame(tick);
 
     return () => {
+      clearTimeout(safetyTimer);
+      window.removeEventListener("load", onWindowLoad);
       if (rafId) cancelAnimationFrame(rafId);
       if (exitTimer) clearTimeout(exitTimer);
     };
@@ -405,7 +451,7 @@ export default function Loader({
       </div>
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){if(window.__vLoaderStarted)return;window.__vLoaderStarted=true;var start=performance.now();var dur=${minDuration * 1000};var r=document.getElementById("v-loader-root");var c=document.getElementById("v-loader-counter");var l=document.getElementById("v-loader-line");function tick(){var raw=Math.min(1,(performance.now()-start)/dur);var n=Math.round(raw*100);if(c)c.textContent=(n<10?"0":"")+n;if(l)l.style.transform="scaleX("+raw+")";if(raw<1){window.__vLoaderRaf=requestAnimationFrame(tick);}else{if(r)r.classList.add("v-loader-exit");setTimeout(function(){window.__vLoaderDone=true;document.body.style.overflow="";if(window.__vLoaderOnDone)window.__vLoaderOnDone();},680);}}window.__vLoaderRaf=requestAnimationFrame(tick);})();`,
+          __html: `(function(){if(window.__vLoaderStarted)return;window.__vLoaderStarted=true;var start=performance.now();var dur=${minDuration * 1000};var r=document.getElementById("v-loader-root");var c=document.getElementById("v-loader-counter");var l=document.getElementById("v-loader-line");var fStart=0;var fFrom=0;function tick(){var e=performance.now()-start;var p;if(window.__vLoaderReady&&e>=dur*0.85){if(!fStart){fStart=performance.now();var cur=(e/dur)*100;if(cur>90)cur=90+9*(1-Math.exp(-(e-dur*0.9)/1400));fFrom=cur;}var t=Math.min(1,(performance.now()-fStart)/180);p=fFrom+(100-fFrom)*t;}else{p=(e/dur)*100;if(p>90){p=90+9*(1-Math.exp(-(e-dur*0.9)/1400));}}var n=Math.round(p);if(c)c.textContent=(n<10?"0":"")+n;if(l)l.style.transform="scaleX("+(p/100)+")";if(p<100){window.__vLoaderRaf=requestAnimationFrame(tick);}else{if(r)r.classList.add("v-loader-exit");setTimeout(function(){window.__vLoaderDone=true;document.body.style.overflow="";window.dispatchEvent(new Event("resize"));if(window.__vLoaderOnDone)window.__vLoaderOnDone();},680);}}window.__vLoaderRaf=requestAnimationFrame(tick);})();`,
         }}
       />
     </div>
