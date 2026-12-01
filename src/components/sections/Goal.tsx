@@ -149,8 +149,8 @@ const SCHEMATIC_PALETTES: Record<
     accent: "#635CB7",
     flows: [
       { d: "M154 88H186Q198 88 198 100V116", delay: 0 },
-      { d: "M274 206H316Q328 206 328 218V248", delay: 0.75 },
-      { d: "M146 254H112Q100 254 100 266V304", delay: 1.45 },
+      { d: "M274 206H316Q328 206 328 218V248", delay: 0.55 },
+      { d: "M146 254H112Q100 254 100 266V304", delay: 1.1 },
     ],
   },
   wholesale: {
@@ -161,8 +161,8 @@ const SCHEMATIC_PALETTES: Record<
     accent: "#059669",
     flows: [
       { d: "M176 96H216", delay: 0 },
-      { d: "M216 218H124Q112 218 112 230V284", delay: 0.85 },
-      { d: "M306 258V296", delay: 1.55 },
+      { d: "M216 218H124Q112 218 112 230V284", delay: 0.6 },
+      { d: "M306 258V296", delay: 1.15 },
     ],
   },
   transport: {
@@ -173,9 +173,9 @@ const SCHEMATIC_PALETTES: Record<
     accent: "#D97706",
     flows: [
       { d: "M176 98H216", delay: 0 },
-      { d: "M104 174V276", delay: 0.7 },
-      { d: "M304 226V282", delay: 1.35 },
-      { d: "M186 340H220", delay: 2.0 },
+      { d: "M104 174V276", delay: 0.5 },
+      { d: "M304 226V282", delay: 1.0 },
+      { d: "M186 340H220", delay: 1.45 },
     ],
   },
   agency: {
@@ -186,8 +186,8 @@ const SCHEMATIC_PALETTES: Record<
     accent: "#2563EB",
     flows: [
       { d: "M176 100H216", delay: 0 },
-      { d: "M104 180V282", delay: 0.8 },
-      { d: "M304 246V286", delay: 1.5 },
+      { d: "M104 180V282", delay: 0.55 },
+      { d: "M304 246V286", delay: 1.1 },
     ],
   },
 };
@@ -195,7 +195,7 @@ const SCHEMATIC_PALETTES: Record<
 const floatSlow = {
   animate: { y: [-3.5, 3.5] },
   transition: {
-    duration: 2.8,
+    duration: 2.6,
     ease: "easeInOut" as const,
     repeat: Infinity,
     repeatType: "mirror" as const,
@@ -203,11 +203,10 @@ const floatSlow = {
 };
 
 /* =========================================================================
-   SCRATCH-TO-COMPLETE ARCHITECTURAL DRAFTING HELPERS
-   (Controlled by parent card's `isActive` arrival state)
+   FAST SCRATCH-TO-COMPLETE ARCHITECTURAL DRAFTING HELPERS
    ========================================================================= */
 
-const DRAFT_EASE = [0.22, 1, 0.36, 1] as const;
+const DRAFT_EASE = [0.16, 1, 0.3, 1] as const;
 
 function DraftCard({
   x,
@@ -242,8 +241,8 @@ function DraftCard({
         initial={{ opacity: 0 }}
         animate={{ opacity: isActive ? 1 : 0 }}
         transition={{
-          duration: 0.45,
-          delay: isActive ? delay + 0.32 : 0,
+          duration: 0.22,
+          delay: isActive ? delay + 0.14 : 0,
           ease: "easeOut",
         }}
       />
@@ -263,11 +262,11 @@ function DraftCard({
         }}
         transition={{
           pathLength: {
-            duration: 0.75,
+            duration: 0.38,
             delay: isActive ? delay : 0,
             ease: DRAFT_EASE,
           },
-          opacity: { duration: 0.15, delay: isActive ? delay : 0 },
+          opacity: { duration: 0.08, delay: isActive ? delay : 0 },
         }}
       />
     </g>
@@ -281,7 +280,7 @@ function DraftPath({
   strokeDasharray,
   fill = "none",
   delay = 0,
-  duration = 0.65,
+  duration = 0.32,
   isActive,
 }: {
   d: string;
@@ -302,8 +301,8 @@ function DraftPath({
           initial={{ opacity: 0 }}
           animate={{ opacity: isActive ? 1 : 0 }}
           transition={{
-            duration: 0.4,
-            delay: isActive ? delay + duration * 0.45 : 0,
+            duration: 0.2,
+            delay: isActive ? delay + duration * 0.4 : 0,
           }}
         />
       )}
@@ -324,7 +323,7 @@ function DraftPath({
             delay: isActive ? delay : 0,
             ease: DRAFT_EASE,
           },
-          opacity: { duration: 0.12, delay: isActive ? delay : 0 },
+          opacity: { duration: 0.08, delay: isActive ? delay : 0 },
         }}
       />
     </g>
@@ -334,7 +333,7 @@ function DraftPath({
 function DraftFade({
   children,
   delay = 0,
-  yOffset = 4,
+  yOffset = 3,
   isActive,
 }: {
   children: React.ReactNode;
@@ -350,7 +349,7 @@ function DraftFade({
         y: isActive ? 0 : yOffset,
       }}
       transition={{
-        duration: 0.45,
+        duration: 0.24,
         delay: isActive ? delay : 0,
         ease: DRAFT_EASE,
       }}
@@ -444,7 +443,7 @@ export function IndustryArchitecturalSchematic({
           </filter>
         </defs>
 
-        {/* Stage 1: Precision Dot-Matrix & Crosshair Axis Draw When Card Appears */}
+        {/* Stage 1: Precision Dot-Matrix & Crosshair Axis Draw Immediately */}
         <motion.rect
           width="420"
           height="430"
@@ -452,7 +451,7 @@ export function IndustryArchitecturalSchematic({
           mask={`url(#${uid}-grid-mask)`}
           initial={{ opacity: 0 }}
           animate={{ opacity: active ? 1 : 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
         />
 
         <g mask={`url(#${uid}-grid-mask)`}>
@@ -460,16 +459,16 @@ export function IndustryArchitecturalSchematic({
             d="M210 16V414"
             stroke={palette.soft}
             strokeWidth={1}
-            delay={0.05}
-            duration={0.6}
+            delay={0.02}
+            duration={0.3}
             isActive={active}
           />
           <DraftPath
             d="M16 215H404"
             stroke={palette.soft}
             strokeWidth={1}
-            delay={0.1}
-            duration={0.6}
+            delay={0.04}
+            duration={0.3}
             isActive={active}
           />
         </g>
@@ -483,8 +482,8 @@ export function IndustryArchitecturalSchematic({
               stroke={palette.line}
               strokeWidth={1.6}
               strokeDasharray="3 5"
-              delay={0.55 + i * 0.22}
-              duration={0.55}
+              delay={0.26 + i * 0.1}
+              duration={0.28}
               isActive={active}
             />
           ))}
@@ -495,7 +494,7 @@ export function IndustryArchitecturalSchematic({
           <motion.g
             initial={{ opacity: 0 }}
             animate={{ opacity: active ? 1 : 0 }}
-            transition={{ duration: 0.4, delay: active ? 1.25 : 0 }}
+            transition={{ duration: 0.25, delay: active ? 0.58 : 0 }}
           >
             <g stroke={palette.accent} strokeWidth="2.2">
               {palette.flows.map((flow) => (
@@ -510,7 +509,7 @@ export function IndustryArchitecturalSchematic({
                     attributeName="stroke-dashoffset"
                     values="22;-100;-100"
                     keyTimes="0;0.72;1"
-                    dur="2.8s"
+                    dur="2.4s"
                     begin={`${flow.delay}s`}
                     repeatCount="indefinite"
                   />
@@ -528,7 +527,7 @@ export function IndustryArchitecturalSchematic({
                   strokeWidth="1.2"
                 >
                   <animateMotion
-                    dur="2.8s"
+                    dur="2.4s"
                     begin={`${flow.delay}s`}
                     repeatCount="indefinite"
                     path={flow.d}
@@ -540,7 +539,7 @@ export function IndustryArchitecturalSchematic({
         )}
 
         {/* ===============================================================
-            A. RETAILERS & KIRANA STORES (Scratch-to-Complete)
+            A. RETAILERS & KIRANA STORES (Snappy Build)
            =============================================================== */}
         {variant === "retail" && (
           <>
@@ -551,26 +550,26 @@ export function IndustryArchitecturalSchematic({
                 width={122}
                 height={96}
                 stroke={palette.line}
-                delay={0.15}
+                delay={0.06}
                 isActive={active}
               />
               <DraftPath
                 d="M52 62V86M58 62V86M66 62V86M71 62V86M79 62V86M85 62V86M90 62V86M98 62V86M105 62V86M113 62V86M118 62V86M126 62V86M133 62V86"
                 stroke={palette.ink}
                 strokeWidth={1.8}
-                delay={0.42}
-                duration={0.45}
+                delay={0.2}
+                duration={0.24}
                 isActive={active}
               />
               <DraftPath
                 d="M44 74H142"
                 stroke={palette.accent}
                 strokeWidth={2}
-                delay={0.62}
-                duration={0.35}
+                delay={0.3}
+                duration={0.2}
                 isActive={active}
               />
-              <DraftFade delay={0.68} isActive={active}>
+              <DraftFade delay={0.34} isActive={active}>
                 <rect
                   x="48"
                   y="98"
@@ -599,11 +598,11 @@ export function IndustryArchitecturalSchematic({
                 stroke={palette.line}
                 strokeWidth={1.4}
                 fill="white"
-                delay={0.35}
-                duration={0.85}
+                delay={0.16}
+                duration={0.42}
                 isActive={active}
               />
-              <DraftFade delay={0.68} isActive={active}>
+              <DraftFade delay={0.34} isActive={active}>
                 <text
                   x="162"
                   y="138"
@@ -620,19 +619,19 @@ export function IndustryArchitecturalSchematic({
                 d="M162 156H216M162 174H206M162 192H222"
                 stroke={palette.soft}
                 strokeWidth={4}
-                delay={0.75}
-                duration={0.4}
+                delay={0.38}
+                duration={0.22}
                 isActive={active}
               />
               <DraftPath
                 d="M238 156H258M242 174H258M236 192H258"
                 stroke={palette.line}
                 strokeWidth={3.5}
-                delay={0.82}
-                duration={0.4}
+                delay={0.42}
+                duration={0.22}
                 isActive={active}
               />
-              <DraftFade delay={0.9} isActive={active}>
+              <DraftFade delay={0.46} isActive={active}>
                 <rect
                   x="160"
                   y="214"
@@ -665,7 +664,7 @@ export function IndustryArchitecturalSchematic({
               </DraftFade>
             </g>
 
-            <DraftFade delay={1.05} yOffset={-6} isActive={active}>
+            <DraftFade delay={0.52} yOffset={-5} isActive={active}>
               <motion.g {...(!reduceMotion ? floatSlow : {})}>
                 <rect
                   x="244"
@@ -697,10 +696,10 @@ export function IndustryArchitecturalSchematic({
                 width={106}
                 height={132}
                 stroke={palette.line}
-                delay={0.65}
+                delay={0.3}
                 isActive={active}
               />
-              <DraftFade delay={0.95} isActive={active}>
+              <DraftFade delay={0.46} isActive={active}>
                 <rect
                   x="305"
                   y="266"
@@ -780,10 +779,10 @@ export function IndustryArchitecturalSchematic({
                 width={132}
                 height={88}
                 stroke={palette.line}
-                delay={0.8}
+                delay={0.38}
                 isActive={active}
               />
-              <DraftFade delay={1.08} isActive={active}>
+              <DraftFade delay={0.54} isActive={active}>
                 <text
                   x="50"
                   y="326"
@@ -821,7 +820,7 @@ export function IndustryArchitecturalSchematic({
         )}
 
         {/* ===============================================================
-            B. WHOLESALERS & DISTRIBUTORS (Scratch-to-Complete)
+            B. WHOLESALERS & DISTRIBUTORS (Snappy Build)
            =============================================================== */}
         {variant === "wholesale" && (
           <>
@@ -832,10 +831,10 @@ export function IndustryArchitecturalSchematic({
                 width={144}
                 height={122}
                 stroke={palette.line}
-                delay={0.15}
+                delay={0.06}
                 isActive={active}
               />
-              <DraftFade delay={0.45} isActive={active}>
+              <DraftFade delay={0.22} isActive={active}>
                 <text
                   x="48"
                   y="58"
@@ -851,11 +850,11 @@ export function IndustryArchitecturalSchematic({
                 d="M48 76H136M48 90H112"
                 stroke={palette.soft}
                 strokeWidth={4}
-                delay={0.52}
-                duration={0.4}
+                delay={0.26}
+                duration={0.22}
                 isActive={active}
               />
-              <DraftFade delay={0.68} isActive={active}>
+              <DraftFade delay={0.34} isActive={active}>
                 <rect
                   x="48"
                   y="108"
@@ -887,10 +886,10 @@ export function IndustryArchitecturalSchematic({
                 width={172}
                 height={190}
                 stroke={palette.line}
-                delay={0.35}
+                delay={0.16}
                 isActive={active}
               />
-              <DraftFade delay={0.68} isActive={active}>
+              <DraftFade delay={0.34} isActive={active}>
                 <text
                   x="234"
                   y="92"
@@ -934,27 +933,27 @@ export function IndustryArchitecturalSchematic({
                 d="M234 132H372M234 158H372M292 106V184"
                 stroke={palette.line}
                 strokeWidth={1.2}
-                delay={0.75}
-                duration={0.45}
+                delay={0.38}
+                duration={0.24}
                 isActive={active}
               />
               <DraftPath
                 d="M246 119H278M246 145H274M246 171H280"
                 stroke={palette.line}
                 strokeWidth={3}
-                delay={0.82}
-                duration={0.35}
+                delay={0.42}
+                duration={0.2}
                 isActive={active}
               />
               <DraftPath
                 d="M306 119H356M306 145H348M306 171H358"
                 stroke={palette.accent}
                 strokeWidth={3}
-                delay={0.88}
-                duration={0.35}
+                delay={0.45}
+                duration={0.2}
                 isActive={active}
               />
-              <DraftFade delay={0.95} isActive={active}>
+              <DraftFade delay={0.48} isActive={active}>
                 <rect
                   x="234"
                   y="198"
@@ -985,7 +984,7 @@ export function IndustryArchitecturalSchematic({
               </DraftFade>
             </g>
 
-            <DraftFade delay={1.05} yOffset={-6} isActive={active}>
+            <DraftFade delay={0.54} yOffset={-5} isActive={active}>
               <motion.g {...(!reduceMotion ? floatSlow : {})}>
                 <rect
                   x="238"
@@ -1017,10 +1016,10 @@ export function IndustryArchitecturalSchematic({
                 width={168}
                 height={110}
                 stroke={palette.line}
-                delay={0.65}
+                delay={0.3}
                 isActive={active}
               />
-              <DraftFade delay={0.92} isActive={active}>
+              <DraftFade delay={0.46} isActive={active}>
                 <text
                   x="48"
                   y="306"
@@ -1040,8 +1039,8 @@ export function IndustryArchitecturalSchematic({
                   initial={{ width: 0 }}
                   animate={{ width: active ? 108 : 0 }}
                   transition={{
-                    duration: 0.55,
-                    delay: active ? 0.98 : 0,
+                    duration: 0.3,
+                    delay: active ? 0.5 : 0,
                     ease: DRAFT_EASE,
                   }}
                 />
@@ -1054,8 +1053,8 @@ export function IndustryArchitecturalSchematic({
                   initial={{ width: 0 }}
                   animate={{ width: active ? 76 : 0 }}
                   transition={{
-                    duration: 0.5,
-                    delay: active ? 1.06 : 0,
+                    duration: 0.28,
+                    delay: active ? 0.54 : 0,
                     ease: DRAFT_EASE,
                   }}
                 />
@@ -1068,8 +1067,8 @@ export function IndustryArchitecturalSchematic({
                   initial={{ width: 0 }}
                   animate={{ width: active ? 48 : 0 }}
                   transition={{
-                    duration: 0.45,
-                    delay: active ? 1.14 : 0,
+                    duration: 0.25,
+                    delay: active ? 0.58 : 0,
                     ease: DRAFT_EASE,
                   }}
                 />
@@ -1092,10 +1091,10 @@ export function IndustryArchitecturalSchematic({
                 width={154}
                 height={98}
                 stroke={palette.line}
-                delay={0.8}
+                delay={0.38}
                 isActive={active}
               />
-              <DraftFade delay={1.08} isActive={active}>
+              <DraftFade delay={0.54} isActive={active}>
                 <text
                   x="250"
                   y="318"
@@ -1160,7 +1159,7 @@ export function IndustryArchitecturalSchematic({
         )}
 
         {/* ===============================================================
-            C. TRANSPORT & LOGISTICS FLEETS (Scratch-to-Complete)
+            C. TRANSPORT & LOGISTICS FLEETS (Snappy Build)
            =============================================================== */}
         {variant === "transport" && (
           <>
@@ -1171,10 +1170,10 @@ export function IndustryArchitecturalSchematic({
                 width={144}
                 height={138}
                 stroke={palette.line}
-                delay={0.15}
+                delay={0.06}
                 isActive={active}
               />
-              <DraftFade delay={0.45} isActive={active}>
+              <DraftFade delay={0.22} isActive={active}>
                 <text
                   x="48"
                   y="58"
@@ -1192,11 +1191,11 @@ export function IndustryArchitecturalSchematic({
                 stroke={palette.accent}
                 strokeWidth={1.8}
                 strokeDasharray="3 4"
-                delay={0.55}
-                duration={0.45}
+                delay={0.26}
+                duration={0.22}
                 isActive={active}
               />
-              <DraftFade delay={0.68} isActive={active}>
+              <DraftFade delay={0.34} isActive={active}>
                 <circle
                   cx="152"
                   cy="82"
@@ -1245,10 +1244,10 @@ export function IndustryArchitecturalSchematic({
                 width={172}
                 height={160}
                 stroke={palette.line}
-                delay={0.35}
+                delay={0.16}
                 isActive={active}
               />
-              <DraftFade delay={0.68} isActive={active}>
+              <DraftFade delay={0.34} isActive={active}>
                 <text
                   x="234"
                   y="90"
@@ -1264,19 +1263,19 @@ export function IndustryArchitecturalSchematic({
                 d="M234 112H316M234 128H298"
                 stroke={palette.soft}
                 strokeWidth={4}
-                delay={0.74}
-                duration={0.4}
+                delay={0.38}
+                duration={0.2}
                 isActive={active}
               />
               <DraftPath
                 d="M332 112H368M336 128H368"
                 stroke={palette.line}
                 strokeWidth={3.5}
-                delay={0.8}
-                duration={0.35}
+                delay={0.42}
+                duration={0.2}
                 isActive={active}
               />
-              <DraftFade delay={0.88} isActive={active}>
+              <DraftFade delay={0.46} isActive={active}>
                 <rect
                   x="234"
                   y="148"
@@ -1309,7 +1308,7 @@ export function IndustryArchitecturalSchematic({
               </DraftFade>
             </g>
 
-            <DraftFade delay={1.05} yOffset={-6} isActive={active}>
+            <DraftFade delay={0.54} yOffset={-5} isActive={active}>
               <motion.g {...(!reduceMotion ? floatSlow : {})}>
                 <rect
                   x="236"
@@ -1341,10 +1340,10 @@ export function IndustryArchitecturalSchematic({
                 width={154}
                 height={118}
                 stroke={palette.line}
-                delay={0.6}
+                delay={0.28}
                 isActive={active}
               />
-              <DraftFade delay={0.88} isActive={active}>
+              <DraftFade delay={0.44} isActive={active}>
                 <text
                   x="48"
                   y="298"
@@ -1360,11 +1359,11 @@ export function IndustryArchitecturalSchematic({
                 d="M48 318H112M48 336H98"
                 stroke={palette.soft}
                 strokeWidth={4}
-                delay={0.94}
-                duration={0.35}
+                delay={0.48}
+                duration={0.2}
                 isActive={active}
               />
-              <DraftFade delay={1.02} isActive={active}>
+              <DraftFade delay={0.52} isActive={active}>
                 <rect
                   x="48"
                   y="352"
@@ -1393,10 +1392,10 @@ export function IndustryArchitecturalSchematic({
                 width={168}
                 height={112}
                 stroke={palette.line}
-                delay={0.8}
+                delay={0.38}
                 isActive={active}
               />
-              <DraftFade delay={1.08} isActive={active}>
+              <DraftFade delay={0.54} isActive={active}>
                 <text
                   x="238"
                   y="304"
@@ -1442,7 +1441,7 @@ export function IndustryArchitecturalSchematic({
         )}
 
         {/* ===============================================================
-            D. AGENCIES & CONSULTANTS (Scratch-to-Complete)
+            D. AGENCIES & CONSULTANTS (Snappy Build)
            =============================================================== */}
         {variant === "agency" && (
           <>
@@ -1453,10 +1452,10 @@ export function IndustryArchitecturalSchematic({
                 width={144}
                 height={144}
                 stroke={palette.line}
-                delay={0.15}
+                delay={0.06}
                 isActive={active}
               />
-              <DraftFade delay={0.45} isActive={active}>
+              <DraftFade delay={0.22} isActive={active}>
                 <text
                   x="48"
                   y="58"
@@ -1473,19 +1472,19 @@ export function IndustryArchitecturalSchematic({
                 stroke={palette.accent}
                 strokeWidth={1.6}
                 fill={palette.tint}
-                delay={0.5}
-                duration={0.55}
+                delay={0.26}
+                duration={0.28}
                 isActive={active}
               />
               <DraftPath
                 d="M104 88V98L112 103"
                 stroke={palette.ink}
                 strokeWidth={1.8}
-                delay={0.72}
-                duration={0.35}
+                delay={0.36}
+                duration={0.2}
                 isActive={active}
               />
-              <DraftFade delay={0.8} isActive={active}>
+              <DraftFade delay={0.4} isActive={active}>
                 <rect
                   x="48"
                   y="136"
@@ -1532,10 +1531,10 @@ export function IndustryArchitecturalSchematic({
                 width={172}
                 height={180}
                 stroke={palette.line}
-                delay={0.35}
+                delay={0.16}
                 isActive={active}
               />
-              <DraftFade delay={0.68} isActive={active}>
+              <DraftFade delay={0.34} isActive={active}>
                 <text
                   x="234"
                   y="90"
@@ -1551,19 +1550,19 @@ export function IndustryArchitecturalSchematic({
                 d="M234 112H312M234 128H296"
                 stroke={palette.soft}
                 strokeWidth={4}
-                delay={0.74}
-                duration={0.4}
+                delay={0.38}
+                duration={0.2}
                 isActive={active}
               />
               <DraftPath
                 d="M328 112H368M334 128H368"
                 stroke={palette.line}
                 strokeWidth={3.5}
-                delay={0.8}
-                duration={0.35}
+                delay={0.42}
+                duration={0.2}
                 isActive={active}
               />
-              <DraftFade delay={0.88} isActive={active}>
+              <DraftFade delay={0.46} isActive={active}>
                 <rect
                   x="234"
                   y="150"
@@ -1638,7 +1637,7 @@ export function IndustryArchitecturalSchematic({
               </DraftFade>
             </g>
 
-            <DraftFade delay={1.05} yOffset={-6} isActive={active}>
+            <DraftFade delay={0.54} yOffset={-5} isActive={active}>
               <motion.g {...(!reduceMotion ? floatSlow : {})}>
                 <rect
                   x="236"
@@ -1670,10 +1669,10 @@ export function IndustryArchitecturalSchematic({
                 width={154}
                 height={112}
                 stroke={palette.line}
-                delay={0.65}
+                delay={0.3}
                 isActive={active}
               />
-              <DraftFade delay={0.92} isActive={active}>
+              <DraftFade delay={0.46} isActive={active}>
                 <text
                   x="48"
                   y="304"
@@ -1699,16 +1698,16 @@ export function IndustryArchitecturalSchematic({
                 d="M68 328H146M68 350H134"
                 stroke={palette.soft}
                 strokeWidth={4}
-                delay={0.98}
-                duration={0.4}
+                delay={0.5}
+                duration={0.2}
                 isActive={active}
               />
               <DraftPath
                 d="M68 372H122"
                 stroke={palette.line}
                 strokeWidth={4}
-                delay={1.05}
-                duration={0.35}
+                delay={0.53}
+                duration={0.2}
                 isActive={active}
               />
             </g>
@@ -1720,10 +1719,10 @@ export function IndustryArchitecturalSchematic({
                 width={168}
                 height={108}
                 stroke={palette.line}
-                delay={0.8}
+                delay={0.38}
                 isActive={active}
               />
-              <DraftFade delay={1.05} isActive={active}>
+              <DraftFade delay={0.52} isActive={active}>
                 <text
                   x="238"
                   y="308"
@@ -1745,8 +1744,8 @@ export function IndustryArchitecturalSchematic({
                     height: active ? 22 : 0,
                   }}
                   transition={{
-                    duration: 0.45,
-                    delay: active ? 1.08 : 0,
+                    duration: 0.26,
+                    delay: active ? 0.54 : 0,
                     ease: DRAFT_EASE,
                   }}
                 />
@@ -1761,8 +1760,8 @@ export function IndustryArchitecturalSchematic({
                     height: active ? 34 : 0,
                   }}
                   transition={{
-                    duration: 0.5,
-                    delay: active ? 1.15 : 0,
+                    duration: 0.28,
+                    delay: active ? 0.58 : 0,
                     ease: DRAFT_EASE,
                   }}
                 />
@@ -1777,8 +1776,8 @@ export function IndustryArchitecturalSchematic({
                     height: active ? 28 : 0,
                   }}
                   transition={{
-                    duration: 0.48,
-                    delay: active ? 1.22 : 0,
+                    duration: 0.27,
+                    delay: active ? 0.62 : 0,
                     ease: DRAFT_EASE,
                   }}
                 />
@@ -1793,8 +1792,8 @@ export function IndustryArchitecturalSchematic({
                     height: active ? 48 : 0,
                   }}
                   transition={{
-                    duration: 0.55,
-                    delay: active ? 1.28 : 0,
+                    duration: 0.3,
+                    delay: active ? 0.66 : 0,
                     ease: DRAFT_EASE,
                   }}
                 />
@@ -1835,8 +1834,6 @@ function StackCard({
   const reduceMotion = useReducedMotion();
   const cardRef = useRef<HTMLElement>(null);
 
-  // Card 0 triggers as soon as it enters the viewport;
-  // Cards 1..N trigger right when scroll progress brings that specific card up into view.
   const isFirstInView = useInView(cardRef, { once: true, amount: 0.25 });
   const [isRevealed, setIsRevealed] = useState(false);
 
