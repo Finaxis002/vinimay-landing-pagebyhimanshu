@@ -498,6 +498,21 @@ export default function Industries() {
       });
     });
 
+    // On phones the cards form a vertical list, so activate each one as it
+    // passes through the middle of the viewport while the user scrolls.
+    mm.add("(max-width: 1023px)", () => {
+      rowRefs.current.forEach((row, idx) => {
+        if (!row) return;
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 55%",
+          end: "bottom 55%",
+          onEnter: () => transitionTo(idx),
+          onEnterBack: () => transitionTo(idx),
+        });
+      });
+    });
+
     return () => mm.revert();
   }, [transitionTo]);
 
