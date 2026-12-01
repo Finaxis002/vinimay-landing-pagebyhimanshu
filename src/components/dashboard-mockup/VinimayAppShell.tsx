@@ -61,6 +61,11 @@ export function VinimayAppShell({
       icon: Dumbbell,
     },
     {
+      key: "trips",
+      label: "Trips",
+      icon: Sparkles,
+    },
+    {
       key: "poss",
       label: "Restaurant & Cafe",
       icon: UtensilsCrossed,

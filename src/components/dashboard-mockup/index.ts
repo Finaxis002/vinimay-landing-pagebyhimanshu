@@ -8,3 +8,4 @@ export { InventoryScreen } from "./screens/InventoryScreen";
 export { PropertiesScreen } from "./screens/PropertiesScreen";
 export { UsersScreen } from "./screens/UsersScreen";
 export { MobileMockupScreen } from "./mobile/MobileMockupScreen";
+export { TripsScreen } from "./screens/TripsScreen";
