@@ -22,7 +22,9 @@ interface MobileMockupScreenProps {
   activeTabKey: string;
 }
 
-export function MobileMockupScreen({ activeTabKey }: MobileMockupScreenProps) {
+export const MobileMockupScreen = React.memo(function MobileMockupScreen({
+  activeTabKey,
+}: MobileMockupScreenProps) {
   // DASHBOARD
   if (activeTabKey === "dashboard") {
     return (
@@ -499,4 +501,4 @@ export function MobileMockupScreen({ activeTabKey }: MobileMockupScreenProps) {
       </button>
     </div>
   );
-}
+});

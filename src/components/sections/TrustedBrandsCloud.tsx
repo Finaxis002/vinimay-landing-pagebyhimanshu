@@ -41,15 +41,15 @@ function BrandCard({ brand, hidden }: { brand: BrandItem; hidden?: boolean }) {
   return (
     <div
       title={hidden ? undefined : brand.name}
-      className="group flex-none w-28 h-28 sm:w-36 sm:h-24 lg:w-40 lg:h-28 rounded-xl sm:rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-3 sm:p-4 select-none transition-colors duration-200 hover:border-purple-300"
+      className="group flex-none w-32 h-24 sm:w-40 sm:h-28 lg:w-44 lg:h-28 rounded-xl sm:rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1 sm:p-1.5 overflow-hidden select-none transition-colors duration-200 hover:border-purple-300"
     >
       <Image
         src={brand.image}
         alt={hidden ? "" : brand.name}
-        width={110}
-        height={70}
-        loading="lazy"
-        className="w-auto h-auto max-w-ful max-h-full object-contain  opacity-70 transition duration-200 group-hover:grayscale-0 group-hover:opacity-100"
+        width={160}
+        height={160}
+        loading="eager"
+        className="w-full h-full max-w-full max-h-full object-contain scale-125 opacity-95 transition duration-200 group-hover:scale-[1.32] group-hover:opacity-100"
       />
     </div>
   );
@@ -111,7 +111,7 @@ export default function TrustedBrandsMarquee() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-extrabold text-[#232938] tracking-tight text-center mb-8 sm:mb-12">
-          Trusted by <span className="text-purple-700 font-black">40, 000+</span>{" "}
+          Trusted by <span className="text-purple-700 font-black">40,000+</span>{" "}
           Businesses Globally
         </h3>
 
