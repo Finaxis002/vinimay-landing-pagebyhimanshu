@@ -21,6 +21,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
+  XCircle,
   Home,
   FileText,
   PieChart,
@@ -39,7 +40,7 @@ function stripLeadingEmoji(text: string): string {
   return text
     .replace(
       /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\s]+/gu,
-      ""
+      "",
     )
     .trim();
 }
@@ -56,6 +57,7 @@ export interface CapabilityItem {
 
 export interface CapabilitiesSectionData {
   headline: string;
+  subtitle?: string;
   items: CapabilityItem[];
 }
 
@@ -76,6 +78,27 @@ export interface WorkflowSectionData {
   steps: LayoutWorkflowStep[];
 }
 
+export interface ComparisonSectionData {
+  headline: string;
+  subtitle?: string;
+  beforeTitle?: string;
+  afterTitle?: string;
+  points: {
+    before: string;
+    after: string;
+  }[];
+}
+
+export interface CtaSectionData {
+  eyebrow?: string;
+  headline: string;
+  subtitle: string;
+  primaryLabel: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
 export interface FeaturePageLayoutProps {
   badge: string;
   title: string;
@@ -84,6 +107,8 @@ export interface FeaturePageLayoutProps {
   screenComponent?: React.ReactNode;
   capabilities?: CapabilitiesSectionData;
   workflow?: WorkflowSectionData;
+  comparison?: ComparisonSectionData;
+  cta?: CtaSectionData;
   children?: React.ReactNode;
   backgroundImage?: string;
 }
@@ -170,7 +195,6 @@ function PhoneScreenCard({
           : "border-stone-300/50 shadow-md"
       } p-4 flex flex-col justify-between select-none relative overflow-hidden`}
     >
-      {/* Subtle Ambient Architectural Texture Overlay */}
       <div
         className="absolute inset-0 opacity-[0.35] pointer-events-none"
         style={{
@@ -179,7 +203,6 @@ function PhoneScreenCard({
         }}
       />
 
-      {/* Top Row inside Card */}
       <div className="relative z-10 flex items-center justify-between">
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-semibold tracking-wider uppercase border backdrop-blur-md ${theme.pill}`}
@@ -197,7 +220,6 @@ function PhoneScreenCard({
         </button>
       </div>
 
-      {/* Center Editorial Visual Card */}
       <div className="relative z-10 my-auto py-2">
         <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-white p-4 shadow-[0_10px_28px_-6px_rgba(28,25,23,0.08)]">
           <div className="flex items-center justify-between mb-2.5">
@@ -215,7 +237,6 @@ function PhoneScreenCard({
             {item.category}
           </p>
 
-          {/* Mini Live Data Strip */}
           <div className="mt-3 px-2.5 py-1.5 rounded-lg bg-stone-50 border border-stone-200/70 flex items-center justify-between">
             <span className="text-[10px] font-mono text-stone-600 truncate">
               {theme.codeSnippet}
@@ -247,7 +268,6 @@ function PhoneScreenCard({
         </div>
       </div>
 
-      {/* Bottom Frosted Status Pill */}
       <div className="relative z-10 flex items-center justify-between text-[10px] text-stone-700 bg-white/85 backdrop-blur-md border border-white/90 rounded-xl px-3 py-2 shadow-2xs">
         <span className="font-semibold truncate">{item.badgeTag}</span>
         <span className="font-mono text-stone-950 font-bold shrink-0">
@@ -291,9 +311,7 @@ function PhoneWorkflowCarousel({
 
   return (
     <div className="relative w-full py-4 sm:py-8">
-      {/* Full-Bleed Wide Interactive Stage */}
       <div className="relative w-full max-w-[1440px] mx-auto h-[620px] sm:h-[670px] overflow-hidden">
-        {/* Left Navigation Arrow */}
         <button
           type="button"
           onClick={handlePrev}
@@ -303,7 +321,6 @@ function PhoneWorkflowCarousel({
           <ChevronLeft className="w-5 h-5 stroke-[1.75]" />
         </button>
 
-        {/* Right Navigation Arrow */}
         <button
           type="button"
           onClick={handleNext}
@@ -366,21 +383,16 @@ function PhoneWorkflowCarousel({
           })}
         </div>
 
-        {/* LAYER 2: Ultra-Premium Titanium iPhone 16 Pro Mockup Shell */}
+        {/* LAYER 2: Titanium iPhone 16 Pro Mockup Shell */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-          {/* Hardware Side Buttons */}
           <div className="hidden sm:block absolute -left-[3px] top-[115px] w-[3px] h-7 bg-gradient-to-b from-stone-400 via-stone-600 to-stone-400 rounded-l-sm" />
           <div className="hidden sm:block absolute -left-[3px] top-[162px] w-[3px] h-12 bg-gradient-to-b from-stone-400 via-stone-600 to-stone-400 rounded-l-sm" />
           <div className="hidden sm:block absolute -left-[3px] top-[222px] w-[3px] h-12 bg-gradient-to-b from-stone-400 via-stone-600 to-stone-400 rounded-l-sm" />
           <div className="hidden sm:block absolute -right-[3px] top-[178px] w-[3px] h-16 bg-gradient-to-b from-stone-400 via-stone-600 to-stone-400 rounded-r-sm" />
 
-          {/* Outer Brushed Titanium Frame */}
           <div className="w-[314px] sm:w-[334px] h-[605px] sm:h-[645px] rounded-[54px] bg-gradient-to-b from-stone-400 via-stone-700 to-stone-500 p-[3px] shadow-[0_35px_90px_-15px_rgba(28,25,23,0.32),0_12px_30px_-8px_rgba(28,25,23,0.18)]">
-            {/* Inner Obsidian Glass Bezel */}
             <div className="w-full h-full rounded-[51px] bg-stone-950 p-[9px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]">
-              {/* Crisp White OLED Screen */}
               <div className="w-full h-full rounded-[42px] bg-white flex flex-col justify-between overflow-hidden relative">
-                {/* Top Status Bar & Dynamic Island */}
                 <div className="px-7 pt-3.5 pb-2 flex items-center justify-between text-[12px] font-semibold text-stone-950 bg-white z-30">
                   <span className="tracking-tight">9:41</span>
 
@@ -397,7 +409,6 @@ function PhoneWorkflowCarousel({
                   </div>
                 </div>
 
-                {/* App Header Inside Phone */}
                 <div className="px-4 pt-1.5 pb-3 bg-white z-30">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2.5">
@@ -415,7 +426,6 @@ function PhoneWorkflowCarousel({
                     </div>
                   </div>
 
-                  {/* Horizontal Pill Filter Bar */}
                   <div className="flex items-center gap-1.5 overflow-hidden">
                     {steps.slice(0, 3).map((s, i) => {
                       const active = i === activeIndex % 3;
@@ -435,10 +445,8 @@ function PhoneWorkflowCarousel({
                   </div>
                 </div>
 
-                {/* Center Viewport Window */}
                 <div className="flex-1 w-full" />
 
-                {/* Floating Capsule CTA + Bottom App Dock */}
                 <div className="pt-2 bg-white z-30 flex flex-col items-center">
                   <div className="mb-1.5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-stone-200/90 shadow-[0_6px_20px_-4px_rgba(0,0,0,0.08)] text-[11px] font-medium text-stone-800">
                     <Sparkles className="w-3.5 h-3.5 text-stone-700" />
@@ -447,7 +455,6 @@ function PhoneWorkflowCarousel({
 
                   <ChevronDown className="w-3 h-3 text-stone-300 mb-1.5" />
 
-                  {/* Elevated Bottom Tab Navigation Bar */}
                   <div className="w-full pt-2.5 pb-2 px-3 rounded-t-[22px] bg-white border-t border-stone-100 shadow-[0_-6px_20px_rgba(0,0,0,0.03)] flex items-center justify-around text-[9px] font-medium text-stone-400">
                     <div className="flex flex-col items-center gap-1 text-stone-950 font-semibold">
                       <Home className="w-4 h-4 stroke-[2]" />
@@ -473,7 +480,6 @@ function PhoneWorkflowCarousel({
                     </div>
                   </div>
 
-                  {/* iOS Home Indicator Bar */}
                   <div className="w-28 h-1 rounded-full bg-stone-950 mb-2 mt-0.5" />
                 </div>
               </div>
@@ -518,8 +524,6 @@ function PhoneWorkflowCarousel({
    MAIN REUSABLE FEATURE PAGE LAYOUT
    ========================================================================= */
 
-   
-
 export default function FeaturePageLayout({
   badge,
   title,
@@ -532,17 +536,16 @@ export default function FeaturePageLayout({
   screenComponent,
   capabilities,
   workflow,
+  comparison,
+  cta,
   children,
 }: FeaturePageLayoutProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
-  const mediaBlockRef = useRef<HTMLDivElement | null>(null);
-  const outerMediaRef = useRef<HTMLDivElement | null>(null);
-  const innerMediaRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   const validChips = (trustChips || []).filter(
-    (chip) => chip?.trim().length > 0
+    (chip) => chip?.trim().length > 0,
   );
 
   useEffect(() => {
@@ -557,7 +560,7 @@ export default function FeaturePageLayout({
 
     const ctx = gsap.context(() => {
       const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+        "(prefers-reduced-motion: reduce)",
       ).matches;
 
       if (progressBarRef.current) {
@@ -578,7 +581,7 @@ export default function FeaturePageLayout({
           gsap.fromTo(
             metaEl,
             { y: -14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", delay: 0.1 }
+            { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", delay: 0.1 },
           );
         }
 
@@ -593,7 +596,7 @@ export default function FeaturePageLayout({
               duration: 0.85,
               ease: "power3.out",
               delay: 0.18,
-            }
+            },
           );
         }
 
@@ -608,12 +611,12 @@ export default function FeaturePageLayout({
               duration: 0.75,
               ease: "power3.out",
               delay: 0.32,
-            }
+            },
           );
         }
 
         const chipEls = heroRef.current?.querySelectorAll(
-          ".feature-chip-reveal"
+          ".feature-chip-reveal",
         );
         if (chipEls && chipEls.length > 0) {
           gsap.fromTo(
@@ -626,12 +629,12 @@ export default function FeaturePageLayout({
               duration: 0.6,
               ease: "power3.out",
               delay: 0.42,
-            }
+            },
           );
         }
 
         const screenEl = heroRef.current?.querySelector(
-          ".feature-screen-reveal"
+          ".feature-screen-reveal",
         );
         if (screenEl) {
           gsap.fromTo(
@@ -643,7 +646,7 @@ export default function FeaturePageLayout({
               duration: 0.85,
               ease: "power3.out",
               delay: 0.5,
-            }
+            },
           );
         }
       }
@@ -652,9 +655,11 @@ export default function FeaturePageLayout({
     return () => ctx.revert();
   }, []);
 
-
   return (
-    <div className="w-full bg-[#F8F6F1] text-stone-950 min-h-screen overflow-x-clip selection:bg-[#635CB7] selection:text-white">
+    <div
+      ref={containerRef}
+      className="w-full bg-[#F8F6F1] text-stone-950 min-h-screen overflow-x-clip selection:bg-[#635CB7] selection:text-white"
+    >
       {/* Top Reading Progress Bar */}
       <div
         ref={progressBarRef}
@@ -666,13 +671,11 @@ export default function FeaturePageLayout({
         ref={heroRef}
         className="relative w-full bg-[#F8F6F1] text-stone-950 border-b border-stone-900/10 overflow-hidden"
       >
-        {/* Brand Indigo Header Strip for White Fixed Navbar */}
         <div
           aria-hidden="true"
           className="w-full h-24 sm:h-18 bg-[#8B77FF] border-b border-[#8B77FF] shadow-[0_8px_24px_-8px_rgba(99,92,183,0.45)] relative z-10"
         />
 
-        {/* Subtle Architectural Hairlines & Ambient Violet Glow (#8B77FF) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
@@ -800,7 +803,10 @@ export default function FeaturePageLayout({
         {/* SECTION 1: ROYAL INDIGO STAGE — CENTER-PHONE WORKFLOW */}
         {workflow && workflow.steps?.length > 0 && (
           <section className="relative py-24 sm:py-32 bg-gradient-to-b from-[#171333] via-[#1F1A47] to-[#14112B] text-white border-t border-[#8B77FF]/25 overflow-hidden selection:bg-[#8B77FF] selection:text-white">
-            <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+            >
               <div className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[860px] h-[540px] rounded-full bg-[#8B77FF]/30 blur-[140px]" />
               <div className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[440px] h-[440px] rounded-full bg-[#635CB7]/45 blur-[90px]" />
               <div className="max-w-[1380px] mx-auto h-full border-x border-white/[0.06]" />
@@ -850,141 +856,141 @@ export default function FeaturePageLayout({
           </section>
         )}
 
-        {/* SECTION 2: LUMINOUS INDIGO CAPABILITIES BENTO GRID */}
+        {/* SECTION 2: CLEAN MINIMALIST CAPABILITIES SHOWCASE (STICKY RAIL + 2-COL GRID) */}
         {capabilities && capabilities.items?.length > 0 && (
-          <section className="relative py-24 sm:py-32 bg-white border-t border-[#635CB7]/12 overflow-hidden selection:bg-[#635CB7] selection:text-white">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 pointer-events-none"
-            >
-              <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#8B77FF]/14 blur-[130px]" />
-              <div className="max-w-[1380px] mx-auto h-full border-x border-[#635CB7]/[0.07]" />
-            </div>
-
-            <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 mb-14 sm:mb-16 border-b border-[#635CB7]/12">
-                <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F4F2FF] border border-[#8B77FF]/25 mb-5">
-                    <span className="w-2 h-2 rounded-full bg-[#635CB7]" />
-                    <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#635CB7]">
-                      Built For {badge}
-                    </span>
+          <section className="relative py-24 sm:py-32 bg-white text-[#11101D] border-t border-slate-200/70">
+            <div className="max-w-7xl mx-auto px-6 sm:px-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                {/* Left 4 Columns: Sticky Minimal Editorial Header */}
+                <div className="lg:col-span-4 lg:sticky lg:top-32">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#635CB7]/8 text-[#635CB7] text-xs font-semibold tracking-wide mb-5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#635CB7]" />
+                    <span>Built for {badge}</span>
                   </div>
 
                   <ArcHeading
                     as="h2"
-                    className="text-3xl sm:text-4xl md:text-[46px] font-bold text-[#14112B] tracking-[-0.03em] leading-[1.12]"
+                    className="text-3xl sm:text-4xl font-bold text-[#11101D] tracking-[-0.03em] leading-[1.15] mb-5"
                   >
                     {capabilities.headline}
                   </ArcHeading>
+
+                  <p className="text-[15px] text-slate-500 leading-relaxed">
+                    {capabilities.subtitle ||
+                      "Every workflow stays automatically synced across billing, inventory, and GST returns—with zero manual entry."}
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.16em] text-[#6B658E]">
-                  <span>0{capabilities.items.length} Core Modules</span>
-                  <span className="text-[#8B77FF]">/</span>
-                  <span className="text-[#14112B] font-semibold">
-                    Precision Engine
-                  </span>
+                {/* Right 8 Columns: Silky Radial Ink-Bloom Cards */}
+                <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {capabilities.items.map((item, idx) => {
+                    const Icon = MODULE_ICONS[idx % MODULE_ICONS.length];
+
+                    return (
+                      <div
+                        key={item.number}
+                        className="group relative rounded-2xl bg-[#FAFAFC] border border-slate-200/80 hover:border-[#635CB7] p-7 sm:p-8 overflow-hidden flex flex-col justify-between transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                      >
+                        {/* Smooth Radial Ink-Bloom Fill Layer */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#635CB7] via-[#5952AC] to-[#4E479E] [clip-path:circle(0%_at_3.25rem_3.25rem)] group-hover:[clip-path:circle(150%_at_3.25rem_3.25rem)] transition-[clip-path] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        />
+
+                        <div className="relative z-10">
+                          <div className="flex items-center justify-between mb-7">
+                            <div className="w-10 h-10 rounded-xl bg-white group-hover:bg-white/15 border border-slate-200/80 group-hover:border-white/25 text-[#635CB7] group-hover:text-white flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                              <Icon className="w-4.5 h-4.5 stroke-[1.9]" />
+                            </div>
+
+                            <span className="text-xs font-medium text-slate-400 group-hover:text-white/80 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                              {item.number}
+                            </span>
+                          </div>
+
+                          <h3 className="text-lg sm:text-[19px] font-semibold text-[#11101D] group-hover:text-white tracking-[-0.015em] leading-snug mb-2.5 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.title}
+                          </h3>
+
+                          <p className="text-sm text-slate-600 group-hover:text-white/90 leading-[1.65] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.description}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* SECTION 3: OPTIONAL BEFORE vs. AFTER TRANSFORMATION */}
+        {comparison && comparison.points?.length > 0 && (
+          <section className="relative py-24 sm:py-28 bg-[#FAFAFC] text-[#11101D] border-t border-slate-200/70">
+            <div className="max-w-6xl mx-auto px-6 sm:px-10">
+              <div className="max-w-2xl mx-auto text-center mb-14">
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#635CB7] mb-3">
+                  Operational Shift
+                </span>
+                <ArcHeading
+                  as="h2"
+                  className="text-3xl sm:text-4xl font-bold text-[#11101D] tracking-[-0.03em] leading-[1.15] mb-4"
+                >
+                  {comparison.headline}
+                </ArcHeading>
+                {comparison.subtitle && (
+                  <p className="text-sm sm:text-base text-slate-500 leading-relaxed">
+                    {comparison.subtitle}
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                {capabilities.items.map((item, idx) => {
-                  const isFeatured = idx === 0;
+                {/* Left Card: Legacy / Manual Way */}
+                <div className="rounded-3xl bg-white border border-slate-200/80 p-8 sm:p-10">
+                  <div className="flex items-center gap-2.5 pb-5 mb-6 border-b border-slate-100">
+                    <span className="w-2 h-2 rounded-full bg-rose-500" />
+                    <span className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
+                      {comparison.beforeTitle ||
+                        "Manual Registers & Spreadsheets"}
+                    </span>
+                  </div>
 
-                  return (
-                    <div
-                      key={item.number}
-                      className={`group relative rounded-[28px] p-8 sm:p-10 transition-all duration-300 overflow-hidden flex flex-col justify-between hover:-translate-y-1 ${
-                        isFeatured
-                          ? "bg-gradient-to-br from-[#635CB7] via-[#534CA6] to-[#3B3480] text-white shadow-[0_24px_60px_-15px_rgba(99,92,183,0.45)] border border-[#8B77FF]/40"
-                          : "bg-[#F7F5FF] hover:bg-white text-[#14112B] border border-[#635CB7]/15 hover:border-[#8B77FF]/50 shadow-[0_10px_30px_-15px_rgba(99,92,183,0.12)] hover:shadow-[0_24px_50px_-16px_rgba(139,119,255,0.25)]"
-                      }`}
-                    >
-                      {isFeatured ? (
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#8B77FF]/35 blur-3xl"
-                        />
-                      ) : (
-                        <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#635CB7] via-[#8B77FF] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      )}
-
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none select-none absolute -right-3 -bottom-6 text-[115px] font-mono font-bold leading-none transition-colors duration-300 ${
-                          isFeatured
-                            ? "text-white/[0.08]"
-                            : "text-[#635CB7]/[0.06] group-hover:text-[#8B77FF]/[0.12]"
-                        }`}
+                  <ul className="space-y-4">
+                    {comparison.points.map((pt, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed"
                       >
-                        {item.number}
-                      </span>
+                        <XCircle className="w-4.5 h-4.5 text-rose-400 shrink-0 mt-0.5" />
+                        <span>{pt.before}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                      <div>
-                        <div className="flex items-center justify-between mb-8">
-                          <span
-                            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition-all duration-300 ${
-                              isFeatured
-                                ? "bg-white/15 text-white border border-white/25 backdrop-blur-md"
-                                : "bg-white group-hover:bg-[#635CB7] text-[#635CB7] group-hover:text-white border border-[#635CB7]/20 group-hover:border-[#635CB7] shadow-2xs"
-                            }`}
-                          >
-                            <span>MODULE</span>
-                            <span>{item.number}</span>
-                          </span>
+                {/* Right Card: Vinimay Way */}
+                <div className="rounded-3xl bg-[#F6F4FF] border border-[#635CB7]/25 p-8 sm:p-10">
+                  <div className="flex items-center gap-2.5 pb-5 mb-6 border-b border-[#635CB7]/12">
+                    <span className="w-2 h-2 rounded-full bg-[#635CB7]" />
+                    <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#635CB7]">
+                      {comparison.afterTitle || `Automated with Vinimay`}
+                    </span>
+                  </div>
 
-                          <div
-                            className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
-                              isFeatured
-                                ? "bg-white/15 text-white border border-white/20"
-                                : "bg-white border border-[#635CB7]/15 text-[#635CB7] group-hover:bg-[#F4F2FF]"
-                            }`}
-                          >
-                            <span className="text-xs font-mono">↗</span>
-                          </div>
-                        </div>
-
-                        <h3
-                          className={`text-xl sm:text-[24px] font-bold tracking-[-0.02em] leading-snug mb-3.5 transition-colors ${
-                            isFeatured
-                              ? "text-white"
-                              : "text-[#14112B] group-hover:text-[#635CB7]"
-                          }`}
-                        >
-                          {item.title}
-                        </h3>
-
-                        <p
-                          className={`text-sm sm:text-[15.5px] leading-[1.68] relative z-10 max-w-md ${
-                            isFeatured ? "text-indigo-100/90" : "text-[#4A446B]"
-                          }`}
-                        >
-                          {item.description}
-                        </p>
-                      </div>
-
-                      <div
-                        className={`relative z-10 mt-8 pt-5 border-t flex items-center justify-between text-[11px] font-mono uppercase tracking-wider ${
-                          isFeatured
-                            ? "border-white/15 text-indigo-200"
-                            : "border-[#635CB7]/12 text-[#6B658E]"
-                        }`}
+                  <ul className="space-y-4">
+                    {comparison.points.map((pt, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 text-sm sm:text-[15px] text-[#11101D] font-medium leading-relaxed"
                       >
-                        <span>Automated Ledger Sync</span>
-                        <span
-                          className={`font-semibold transition-opacity ${
-                            isFeatured
-                              ? "text-white"
-                              : "text-[#635CB7] opacity-0 group-hover:opacity-100"
-                          }`}
-                        >
-                          Active ✓
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
+                        <CheckCircle2 className="w-4.5 h-4.5 text-[#635CB7] shrink-0 mt-0.5" />
+                        <span>{pt.after}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </section>
@@ -992,6 +998,51 @@ export default function FeaturePageLayout({
 
         {/* EXTRA PAGE-SPECIFIC SECTIONS (e.g. Blogs, FAQ, etc.) */}
         {children}
+
+        {/* SECTION 4: OPTIONAL BOTTOM CONVERSION CTA BANNER */}
+        {cta && (
+          <section className="relative py-20 sm:py-24 bg-[#14112B] text-white border-t border-[#8B77FF]/20 overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[340px] rounded-full bg-[#8B77FF]/25 blur-[120px]"
+            />
+
+            <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-10 text-center">
+              {cta.eyebrow && (
+                <span className="inline-block text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#B5A8FF] mb-4">
+                  {cta.eyebrow}
+                </span>
+              )}
+
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.12] mb-5">
+                {cta.headline}
+              </h2>
+
+              <p className="text-sm sm:text-base text-indigo-200/85 max-w-xl mx-auto leading-relaxed mb-9">
+                {cta.subtitle}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <a
+                  href={cta.primaryHref || "/register"}
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-[#8B77FF] hover:bg-[#7A64F5] text-white text-sm font-semibold tracking-tight transition-all duration-200 shadow-[0_12px_30px_-8px_rgba(139,119,255,0.55)] hover:-translate-y-0.5"
+                >
+                  <span>{cta.primaryLabel}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+
+                {cta.secondaryLabel && (
+                  <a
+                    href={cta.secondaryHref || "/contact"}
+                    className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold tracking-tight transition-all duration-200"
+                  >
+                    <span>{cta.secondaryLabel}</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
