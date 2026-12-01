@@ -89,7 +89,7 @@ export default function VendorsPage() {
           />
 
           {/* Section 3: Live Business Dashboard Overview */}
-          <FeatureDashboardPreview />
+          {/* <FeatureDashboardPreview /> */}
 
           {/* Section 4: Final CTA Banner */}
           <FeatureCtaBanner

@@ -923,8 +923,6 @@ export default function FeaturesOrbital() {
             </div>
           </div>
         </div>
-
-       
       </div>
     </section>
   );

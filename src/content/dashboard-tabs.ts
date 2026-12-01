@@ -40,6 +40,16 @@ export const DASHBOARD_TABS: Record<string, DashboardTab> = {
     badgeText: "Tax & WhatsApp Invoicing Engine",
     iconName: "file-text",
   },
+  trips: {
+    id: "trips",
+    tabLabel: "Trips",
+    screenTitle: "Trips, Fleet & Logistics",
+    heading: "Track trips, freight billing & fleet dispatch.",
+    desc: "Manage LR/bilty records, vehicle & driver logs, route distances, advance payouts, and live trip status.",
+    ctaText: "Explore Trips & Fleet",
+    badgeText: "Fleet & Logistics Dispatch",
+    iconName: "truck",
+  },
   attendo: {
     id: "attendo",
     tabLabel: "Gym & Fitness",

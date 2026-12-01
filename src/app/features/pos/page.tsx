@@ -89,7 +89,7 @@ export default function PosBillingPage() {
           />
 
           {/* Section 3: Live Sales & Invoices Dashboard Preview */}
-          <FeatureDashboardPreview />
+          {/* <FeatureDashboardPreview /> */}
 
           {/* Section 4: Final CTA Banner */}
           <FeatureCtaBanner
