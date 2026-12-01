@@ -27,6 +27,7 @@ const TAB_KEYS = [
   "dashboard",
   "companies",
   "invoice",
+  "trips",
   "attendo",
   "poss",
   "inventory",
@@ -39,6 +40,7 @@ export default function Hero() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [isHeroVisible, setIsHeroVisible] = useState<boolean>(true);
+  const [isInShowcase, setIsInShowcase] = useState<boolean>(false);
   const activeTabKeyRef = useRef<string>("dashboard");
   const heroOuterRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
@@ -99,9 +101,9 @@ export default function Hero() {
     return () => io.disconnect();
   }, []);
 
-  // Self-animation: Auto-play cycling through tabs every 4 seconds (Desktop & Visible Only)
+  // Self-animation: Auto-play cycling through tabs every 4 seconds (Desktop & Hero Visible Only)
   useEffect(() => {
-    if (isPaused || !isHeroVisible) return;
+    if (isPaused || !isHeroVisible || isInShowcase) return;
     if (typeof window !== "undefined" && window.innerWidth < 768) return;
 
     const interval = setInterval(() => {
@@ -121,7 +123,7 @@ export default function Hero() {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isPaused, isHeroVisible]);
+  }, [isPaused, isHeroVisible, isInShowcase]);
 
   // Clean up timeouts on unmount
   useEffect(() => {
@@ -150,9 +152,15 @@ export default function Hero() {
       if (hero.querySelector("#hero-badge")) {
         tl.from("#hero-badge", { scale: 0.8, opacity: 0, duration: 0.5 });
       }
-      tl.from(state1Ref.current, { y: 40, opacity: 0, duration: 0.9 }, "-=0.2")
-        .from("#hero-ctas", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
-        .from("#hero-trust", { opacity: 0, duration: 0.6 }, "-=0.3");
+      if (state1Ref.current) {
+        tl.from(state1Ref.current, { y: 40, opacity: 0, duration: 0.9 }, "-=0.2");
+      }
+      if (hero.querySelector("#hero-ctas")) {
+        tl.from("#hero-ctas", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4");
+      }
+      if (hero.querySelector("#hero-trust")) {
+        tl.from("#hero-trust", { opacity: 0, duration: 0.6 }, "-=0.3");
+      }
       if (window.innerWidth >= 768 && laptopEntrance) {
         tl.from(laptopEntrance, { y: 40, opacity: 0, duration: 0.6 }, "-=0.3");
       }
@@ -291,12 +299,8 @@ export default function Hero() {
           });
         };
 
-        // 3D tilt-to-flat initial resting pitch on desktop Hero
         gsap.set(heroMockup, {
           transformOrigin: "top left",
-          transformPerspective: 1400,
-          transformStyle: "preserve-3d",
-          rotateX: 11,
           force3D: true,
         });
         syncVisibility(false);
@@ -319,12 +323,11 @@ export default function Hero() {
               if (p > 0.02 && !isScrollPaused) {
                 isScrollPaused = true;
                 setIsPaused(true);
-                if (activeTabKeyRef.current !== "dashboard") {
-                  setActiveTabKey("dashboard");
-                }
+                setIsInShowcase(true);
               } else if (p <= 0.02 && isScrollPaused) {
                 isScrollPaused = false;
                 setIsPaused(false);
+                setIsInShowcase(false);
               }
 
               const shouldHandOff = p >= 0.999;
@@ -364,7 +367,6 @@ export default function Hero() {
             {
               x: () => getMetrics().x,
               scale: () => getMetrics().scale,
-              rotateX: 0,
               duration: 1,
               ease: "power2.out",
             },
@@ -449,13 +451,13 @@ export default function Hero() {
     <>
       <div
         ref={heroOuterRef}
-        className="relative z-20 w-full px-2 sm:px-4 md:px-6 lg:px-8 pt-2 pb-6 mx-auto"
+        className="relative z-20 w-full  pb-6 mx-auto"
       >
         {/* Hero Interactive Content & Mockup */}
         <section
           id="hero"
           ref={heroRef}
-          className="relative z-10 w-full rounded-[2.5rem] bg-[#8077EC] text-white flex flex-col items-center text-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-28 md:pt-36 pb-14 sm:pb-18 md:pb-0 md:justify-start shadow-2xl border border-white/20"
+          className="relative z-10 w-full rounded-[2.5r] bg-[#8077EC] text-white flex flex-col items-center text-center px-4 sm:px-6 md:px-8 pt-24 sm:pt-28 md:pt-36 pb-14 sm:pb-18 md:pb-0 md:justify-start shadow-2xl border border-white/20"
         >
           {/* 3D Waving Flag Background Canvas (Clipped inside rounded purple card matching index.html) */}
           <div
@@ -648,7 +650,7 @@ export default function Hero() {
             </div>
 
             {/* Trust Badges */}
-            <div
+            {/* <div
               id="hero-trust"
               className="mt-5 sm:mt-6 text-xs text-white/95 font-medium z-10 max-w-sm sm:max-w-xl mx-auto"
               style={{
@@ -674,13 +676,13 @@ export default function Hero() {
                 <Check className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                 <span>English &amp; Hindi Support</span>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* 3D HARDWARE SHOWCASE: LAPTOP & SMARTPHONE MOCKUP (Desktop Only - Hidden on Mobile) */}
           <div
             id="dashboard-trigger"
-            className="hidden md:block dashboard-perspective-wrapper [perspective:1400px] mt-6 sm:mt-8 md:mt-10 w-full max-w-5xl mx-auto px-2 sm:px-4 relative z-30 -mb-28 sm:-mb-36 md:-mb-52 lg:-mb-60"
+            className="hidden md:block dashboard-perspective-wrapper mt-6 sm:mt-8 md:mt-10 w-full max-w-5xl mx-auto px-2 sm:px-4 relative z-30 -mb-28 sm:-mb-36 md:-mb-52 lg:-mb-60"
           >
             {/* Ambient Glow */}
             <div ref={glowRef} className="ambient-glow" />
@@ -717,7 +719,8 @@ export default function Hero() {
                           companyName={
                             activeTabKey === "poss" ||
                             activeTabKey === "properties" ||
-                            activeTabKey === "companies"
+                            activeTabKey === "companies" ||
+                            activeTabKey === "trips"
                               ? "All Companies"
                               : "Dhurandhar Fitness"
                           }
@@ -820,6 +823,9 @@ export default function Hero() {
         targetRef={pinnedTargetRef}
         stageRef={pinnedStageRef}
         copyWrapRef={pinnedCopyWrapRef}
+        activeKey={activeTabKey}
+        isLoading={isLoading}
+        onNavigate={handleNavigate}
       />
       <section
         id="laptop-showcase"

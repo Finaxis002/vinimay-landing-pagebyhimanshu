@@ -2,12 +2,8 @@
 
 /**
  * PinnedShowcase (desktop, lg+ only)
- * Demo 4 from the mockup experiments:
- *  - section pins while you scroll
- *  - scroll progress picks the dashboard tab (laptop + phone + text stay in sync)
- *  - laptop drifts slowly, phone drifts fast = depth parallax
- *
- * Put it in the same folder as Hero.tsx (imports below match your Hero imports).
+ * Interactive desktop + mobile mockup showcase synced with module copy.
+ * Switches tabs strictly via user interaction (sidebar, phone tap, or indicator dots).
  */
 
 import React, { useEffect, useRef, useState, type RefObject } from "react";
@@ -47,6 +43,9 @@ export interface PinnedShowcaseProps {
   targetRef?: RefObject<HTMLDivElement | null>;
   stageRef?: RefObject<HTMLDivElement | null>;
   copyWrapRef?: RefObject<HTMLDivElement | null>;
+  activeKey?: string;
+  isLoading?: boolean;
+  onNavigate?: (key: string) => void;
 }
 
 export default function PinnedShowcase({
@@ -54,8 +53,15 @@ export default function PinnedShowcase({
   targetRef: externalTargetRef,
   stageRef: externalStageRef,
   copyWrapRef: externalCopyWrapRef,
+  activeKey: controlledActiveKey,
+  isLoading: controlledIsLoading,
+  onNavigate: controlledOnNavigate,
 }: PinnedShowcaseProps) {
-  const [activeKey, setActiveKey] = useState<string>("dashboard");
+  const [internalActiveKey, setInternalActiveKey] = useState<string>("dashboard");
+  const [internalIsLoading, setInternalIsLoading] = useState<boolean>(false);
+
+  const activeKey = controlledActiveKey ?? internalActiveKey;
+  const isLoading = controlledIsLoading ?? internalIsLoading;
 
   const internalSectionRef = useRef<HTMLElement | null>(null);
   const internalTargetRef = useRef<HTMLDivElement | null>(null);
@@ -66,65 +72,74 @@ export default function PinnedShowcase({
   const stageRef = externalStageRef ?? internalStageRef;
   const copyWrapRef = externalCopyWrapRef ?? internalCopyWrapRef;
 
-  const laptopRef = useRef<HTMLDivElement | null>(null);
-  const phoneRef = useRef<HTMLDivElement | null>(null);
   const copyRef = useRef<HTMLDivElement | null>(null);
   const isFirstCopyRender = useRef(true);
-  const lastIdx = useRef(0);
+  const loadingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const tab: DashboardTab = DASHBOARD_TABS[activeKey] || DASHBOARD_TABS.dashboard;
   const currentIdx = TAB_KEYS.indexOf(activeKey as (typeof TAB_KEYS)[number]);
 
-  // Text swaps in with a small slide each time the tab changes (skip initial mount so summoned scroll reveal stays clean)
-  useEffect(() => {
-    if (isFirstCopyRender.current) {
-      isFirstCopyRender.current = false;
+  const handleNavigate = (key: string) => {
+    if (controlledOnNavigate) {
+      controlledOnNavigate(key);
       return;
     }
-    if (!copyRef.current) return;
-    gsap.fromTo(
-      copyRef.current,
-      { y: 18, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", force3D: true },
-    );
-  }, [activeKey]);
+    if (key === activeKey) return;
+    setInternalIsLoading(true);
+    setInternalActiveKey(key);
 
+    if (loadingTimeoutRef.current) clearTimeout(loadingTimeoutRef.current);
+    loadingTimeoutRef.current = setTimeout(() => {
+      setInternalIsLoading(false);
+    }, 220);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (loadingTimeoutRef.current) clearTimeout(loadingTimeoutRef.current);
+    };
+  }, []);
+
+  // Pin the showcase cleanly once the hero mockup lands on the right (no scroll-driven tab changes or parallax)
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      const n = TAB_KEYS.length;
-
-      const goTo = (i: number) => {
-        if (i === lastIdx.current) return;
-        lastIdx.current = i;
-        setActiveKey(TAB_KEYS[i]);
-      };
-
-      gsap
-        .timeline({
-          defaults: { ease: "none", force3D: true },
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: `+=${n * 80}%`, // 80% of a screen of scrolling per tab
-            pin: true,
-            scrub: 0.6,
-            anticipatePin: 1,
-            refreshPriority: 0,
-            onUpdate: (self) => goTo(Math.min(n - 1, Math.floor(self.progress * n))),
-          },
-        })
-        // Start at 0 so the hero handoff aligns pixel-for-pixel, then drift for depth parallax
-        .fromTo(laptopRef.current, { yPercent: 0 }, { yPercent: 16, duration: 1 }, 0)
-        .fromTo(phoneRef.current, { yPercent: 0 }, { yPercent: -42, duration: 1 }, 0);
+      if (!sectionRef.current) return;
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: "top top",
+        end: "+=100%",
+        pin: true,
+        anticipatePin: 1,
+        refreshPriority: 0,
+      });
     });
 
     return () => {
       mm.revert();
     };
   }, [sectionRef]);
+
+  // Text swaps in with a small slide each time the user picks a new tab
+  useEffect(() => {
+    if (isFirstCopyRender.current) {
+      isFirstCopyRender.current = false;
+      return;
+    }
+    if (!copyRef.current) return;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    gsap.fromTo(
+      copyRef.current,
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", force3D: true },
+    );
+  }, [activeKey]);
 
   const getSlideClass = (key: string) => {
     const idx = TAB_KEYS.indexOf(key as (typeof TAB_KEYS)[number]);
@@ -142,7 +157,7 @@ export default function PinnedShowcase({
       className="relative z-10 hidden h-screen items-center overflow-hidden bg-white text-slate-900 lg:flex"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-10 px-8">
-        {/* LEFT: text that follows the screen */}
+        {/* LEFT: text synced with the active screen */}
         <div ref={copyWrapRef}>
           <div ref={copyRef} className="text-left">
             <h2 className="mb-4 text-4xl font-extrabold leading-tight tracking-tight xl:text-5xl">
@@ -161,9 +176,7 @@ export default function PinnedShowcase({
           </div>
         </div>
 
-        {/* RIGHT: laptop + phone.
-            Outer box is a fixed size; the inner 992px stage is scaled down with
-            a plain CSS scale (static), so GSAP can freely animate y on the children. */}
+        {/* RIGHT: laptop + phone */}
         <div className="relative h-[380px] xl:h-[430px] 2xl:h-[460px] w-full">
           <div
             ref={stageRef}
@@ -171,7 +184,7 @@ export default function PinnedShowcase({
           >
             <div ref={targetRef} className="relative">
               {/* Laptop */}
-              <div ref={laptopRef} className="relative will-change-transform">
+              <div className="relative">
                 <div className="rounded-t-[2.2rem] border border-slate-700/80 bg-[#181a20] px-4 pb-4 pt-3.5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.75)] ring-1 ring-white/10">
                   <div className="mb-2.5 flex items-center justify-center gap-2">
                     <div className="flex h-2.5 w-2.5 items-center justify-center rounded-full border border-slate-700 bg-slate-900 shadow-inner">
@@ -187,9 +200,9 @@ export default function PinnedShowcase({
                           ? "All Companies"
                           : "Dhurandhar Fitness"
                       }
-                      isLoading={false}
+                      isLoading={isLoading}
                       isPaused={true}
-                      onNavigate={() => {}}
+                      onNavigate={handleNavigate}
                     >
                       {activeKey === "dashboard" && <DashboardScreen />}
                       {activeKey === "companies" && <CompaniesScreen />}
@@ -212,9 +225,26 @@ export default function PinnedShowcase({
                 </div>
               </div>
 
-              {/* Phone (moves faster than the laptop) */}
-              <div ref={phoneRef} className="absolute bottom-0 right-4 z-30 w-52 xl:right-6 will-change-transform">
-                <div className="rounded-[2.2rem] border-[3px] border-slate-700/80 bg-[#111318] p-2 shadow-2xl ring-1 ring-white/10">
+              {/* Phone (click to cycle screens) */}
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  const nextIdx = (currentIdx + 1) % TAB_KEYS.length;
+                  handleNavigate(TAB_KEYS[nextIdx]);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    const nextIdx = (currentIdx + 1) % TAB_KEYS.length;
+                    handleNavigate(TAB_KEYS[nextIdx]);
+                  }
+                }}
+                title="Click to view next screen"
+                aria-label="Next dashboard screen on mobile preview"
+                className="absolute bottom-0 right-4 z-30 w-52 xl:right-6 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-[2.2rem]"
+              >
+                <div className="rounded-[2.2rem] border-[3px] border-slate-700/80 bg-[#111318] p-2 shadow-2xl ring-1 ring-white/10 hover:border-purple-400/60 transition-colors">
                   <div className="relative flex aspect-[9/19] flex-col overflow-hidden rounded-[1.8rem] bg-white">
                     <div className="absolute left-1/2 top-1.5 z-30 flex h-3 w-16 -translate-x-1/2 items-center justify-end rounded-full bg-black px-2">
                       <div className="h-1 w-1 rounded-full border border-slate-800 bg-slate-900" />
@@ -240,16 +270,26 @@ export default function PinnedShowcase({
         </div>
       </div>
 
-      {/* Progress dots */}
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 gap-2">
-        {TAB_KEYS.map((key, i) => (
-          <span
-            key={key}
-            className={`h-1.5 rounded-full transition-all ${
-              i === currentIdx ? "w-8 bg-violet-500" : "w-1.5 bg-slate-300"
-            }`}
-          />
-        ))}
+      {/* Interactive module indicator dots */}
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2">
+        {TAB_KEYS.map((key, i) => {
+          const isActive = i === currentIdx;
+          const label = DASHBOARD_TABS[key]?.heading || key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleNavigate(key)}
+              aria-label={`View ${label}`}
+              aria-current={isActive ? "true" : undefined}
+              className={`h-2 rounded-full transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+                isActive
+                  ? "w-8 bg-violet-500"
+                  : "w-2 bg-slate-300 hover:bg-slate-400"
+              }`}
+            />
+          );
+        })}
       </div>
     </section>
   );

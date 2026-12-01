@@ -16,6 +16,7 @@ import {
   Building2,
   Users,
   Copy,
+  Truck,
 } from "lucide-react";
 
 interface MobileMockupScreenProps {
@@ -324,6 +325,66 @@ export const MobileMockupScreen = React.memo(function MobileMockupScreen({
         >
           <Download className="w-3 h-3" />
           <span>Download Invoice PDF</span>
+        </button>
+      </div>
+    );
+  }
+
+  // TRIPS SCREEN
+  if (activeTabKey === "trips") {
+    return (
+      <div className="flex-1 flex flex-col justify-between text-slate-800 text-left pt-6 p-2 text-[9px]">
+        <div>
+          <div className="flex justify-between items-center pb-1.5 border-b border-slate-200 mb-1.5">
+            <div className="flex items-center gap-1.5">
+              <div className="w-5 h-5 rounded-md bg-[#7c5cfc] text-white flex items-center justify-center">
+                <Truck className="w-3 h-3" />
+              </div>
+              <div>
+                <b className="text-[10px] text-slate-900 block leading-tight">Trips &amp; Fleet</b>
+                <span className="text-[7.5px] text-slate-400">3 Active • 2,034 km</span>
+              </div>
+            </div>
+            <span className="px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 font-bold text-[7.5px]">
+              In Transit
+            </span>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs space-y-0.5">
+              <div className="flex justify-between items-center">
+                <b className="text-[9px] text-slate-900">Bhopal → Delhi</b>
+                <span className="px-1 py-0.2 rounded bg-emerald-50 text-emerald-700 text-[7px] font-bold">
+                  Completed
+                </span>
+              </div>
+              <div className="flex justify-between text-[7.5px] text-slate-500">
+                <span>Steel Rods • 779 km</span>
+                <b className="font-mono text-slate-800">₹9,448</b>
+              </div>
+            </div>
+
+            <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs space-y-0.5">
+              <div className="flex justify-between items-center">
+                <b className="text-[9px] text-slate-900">Indore → Mumbai</b>
+                <span className="px-1 py-0.2 rounded bg-blue-50 text-blue-700 text-[7px] font-bold">
+                  In Transit
+                </span>
+              </div>
+              <div className="flex justify-between text-[7.5px] text-slate-500">
+                <span>Textiles • 585 km</span>
+                <b className="font-mono text-slate-800">₹18,500</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="w-full py-1.5 rounded-xl bg-[#7c5cfc] text-white font-bold text-[8.5px] flex items-center justify-center gap-1 shadow-xs"
+        >
+          <Plus className="w-3 h-3" />
+          <span>New Trip LR</span>
         </button>
       </div>
     );

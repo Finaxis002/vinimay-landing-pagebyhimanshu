@@ -83,7 +83,7 @@ export default function GstBillingPage() {
           />
 
           {/* Section 3: Your whole business on one screen (Dark Dashboard) */}
-          <FeatureDashboardPreview />
+          {/* <FeatureDashboardPreview /> */}
 
           {/* Section 4: Ready to simplify your GST billing? (CTA Banner) */}
           <FeatureCtaBanner

@@ -108,21 +108,21 @@ const POS_TABS_DATA: POSTabItem[] = [
     ctaText: "View Cash Controls",
     ctaHref: "https://vinimay.sharda.co.in/client-signup",
   },
-  {
-    id: "offline",
-    label: "OFFLINE & THERMAL",
-    badge: "FAIL-SAFE RESILIENCE",
-    title: "100% Offline Resilience & High-Speed Thermal Receipts",
-    description:
-      "Keep ringing up sales even when your internet drops completely. Invoices are stored in local storage and sync silently to the cloud the moment connectivity returns.",
-    bullets: [
-      "Continuous offline cashier billing with local SQLite cache and auto-sync on reconnect",
-      "High-speed printing to 2-inch (58mm) and 3-inch (80mm) ESC/POS thermal printers",
-      "Instant paperless dispatch: auto-sends GST tax invoices directly via WhatsApp & SMS",
-    ],
-    ctaText: "Experience Offline POS",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
-  },
+  // {
+  //   id: "offline",
+  //   label: "OFFLINE & THERMAL",
+  //   badge: "FAIL-SAFE RESILIENCE",
+  //   title: "100% Offline Resilience & High-Speed Thermal Receipts",
+  //   description:
+  //     "Keep ringing up sales even when your internet drops completely. Invoices are stored in local storage and sync silently to the cloud the moment connectivity returns.",
+  //   bullets: [
+  //     "Continuous offline cashier billing with local SQLite cache and auto-sync on reconnect",
+  //     "High-speed printing to 2-inch (58mm) and 3-inch (80mm) ESC/POS thermal printers",
+  //     "Instant paperless dispatch: auto-sends GST tax invoices directly via WhatsApp & SMS",
+  //   ],
+  //   ctaText: "Experience Offline POS",
+  //   ctaHref: "https://vinimay.sharda.co.in/client-signup",
+  // },
 ];
 
 export default function POSTabsSection() {

@@ -24,19 +24,17 @@ export interface GSTTabItem {
   ctaText: string;
   ctaHref: string;
 }
-
 const GST_TABS_DATA: GSTTabItem[] = [
   {
     id: "custom",
     label: "Custom Invoice",
     badge: "BESPOKE BRANDING",
-    title: "Tailored Invoice Templates with Your Custom Brand Identity",
+    title: "Invoices That Match Your Brand",
     description:
-      "Design professional bills that match your brand. Customize company logos, typography, accent color palettes, and seamlessly switch between multi-format layouts (A4, A5, and thermal) with instant real-time preview.",
+      "Add your logo, pick your brand colors, and switch between A4, A5, and thermal layouts with a live preview.",
     bullets: [
-      "Upload high-resolution business logo and define custom brand accent colors (e.g. Teal, Indigo, Rose)",
-      "1-click A4 / A5 template switcher with instant live preview and zero formatting distortion",
-      "Professional layout complete with authorized signatory, bank details, and customizable terms",
+      "Upload your logo and set custom accent colors",
+      "1-click A4 / A5 switcher with instant preview",
     ],
     ctaText: "Customize Your Template",
     ctaHref: "https://vinimay.sharda.co.in/client-signup",
@@ -44,14 +42,13 @@ const GST_TABS_DATA: GSTTabItem[] = [
   {
     id: "gst",
     label: "GST & Non-GST Invoices",
-    badge: "100% STATUTORY COMPLIANCE",
-    title: "Statutory Tax Invoices with Automated CGST & SGST Splits",
+    badge: "100% COMPLIANT",
+    title: "GST Invoices with Automatic CGST & SGST Split",
     description:
-      "Generate 100% compliant GST and non-GST tax invoices in seconds. Vinimay validates the buyer's GSTIN, verifies state codes to automatically split CGST and SGST (or IGST), and generates accurate HSN/SAC statutory tables.",
+      "Create compliant GST and non-GST invoices in seconds. GSTIN validation, automatic CGST/SGST/IGST split, and HSN/SAC tables are built in.",
     bullets: [
-      "Automatic CGST (9%) & SGST (9%) split with item-wise HSN/SAC breakdown table",
-      "Real-time tax calculation audit (e.g. ₹1,715 taxable + ₹130.50 tax = ₹1,845.50)",
-      "Embedded dynamic UPI QR code on every printed & PDF invoice for instant settlements",
+      "Auto CGST (9%) & SGST (9%) split with HSN/SAC breakdown",
+      "Dynamic UPI QR code on every invoice for instant payment",
     ],
     ctaText: "Generate GST Invoice",
     ctaHref: "https://vinimay.sharda.co.in/client-signup",
@@ -59,14 +56,13 @@ const GST_TABS_DATA: GSTTabItem[] = [
   {
     id: "tracking",
     label: "Payment Tracking",
-    badge: "AUDIT-READY RECEIVABLES",
-    title: "Real-Time Customer Ledger & Outstanding Receivables",
+    badge: "AUDIT-READY",
+    title: "Live Customer Ledger & Receivables",
     description:
-      "Track exactly who owes what across all customers in real time. Full ledger dashboard with net receivables, total sales, discounts, receipts, and individual customer status badges.",
+      "See who owes what in real time, with total sales, receipts, discounts, and per-customer status in one dashboard.",
     bullets: [
-      "Live tracking of Net Receivables (₹17,125.57) and customer balances in one screen",
-      "Instant status badges: 'Owes ₹1,845.50', 'Advance ₹-2,500', or 'Settled ₹0'",
-      "1-click customer ledger drill-down, receipt logs, and CSV export for complete audit readiness",
+      "Track net receivables and customer balances on one screen",
+      "Status badges (Owes, Advance, Settled) with CSV export",
     ],
     ctaText: "View Customer Ledger",
     ctaHref: "https://vinimay.sharda.co.in/client-signup",
@@ -77,8 +73,12 @@ const GST_TABS_DATA: GSTTabItem[] = [
    MOCKUP 1: CUSTOM INVOICE TEMPLATE BUILDER
    ========================================================================= */
 function CustomInvoiceMockup() {
-  const [selectedFormat, setSelectedFormat] = useState<"a4" | "a5" | "thermal">("a4");
-  const [accentColor, setAccentColor] = useState<"teal" | "indigo" | "purple">("teal");
+  const [selectedFormat, setSelectedFormat] = useState<"a4" | "a5" | "thermal">(
+    "a4",
+  );
+  const [accentColor, setAccentColor] = useState<"teal" | "indigo" | "purple">(
+    "teal",
+  );
 
   const colors = {
     teal: {
@@ -108,12 +108,18 @@ function CustomInvoiceMockup() {
       {/* Studio Header Toolbar */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <div className={`w-6 h-6 rounded-lg ${currentTheme.bg} flex items-center justify-center text-white text-xs font-black shadow-xs`}>
+          <div
+            className={`w-6 h-6 rounded-lg ${currentTheme.bg} flex items-center justify-center text-white text-xs font-black shadow-xs`}
+          >
             P
           </div>
           <div>
-            <div className="font-extrabold text-xs text-slate-900 tracking-tight">PrimeFit Studio • Template Studio</div>
-            <div className="text-[10px] text-slate-500">Live Branded A4 &amp; Multi-Format Preview</div>
+            <div className="font-extrabold text-xs text-slate-900 tracking-tight">
+              PrimeFit Studio • Template Studio
+            </div>
+            <div className="text-[10px] text-slate-500">
+              Live Branded A4 &amp; Multi-Format Preview
+            </div>
           </div>
         </div>
 
@@ -128,8 +134,8 @@ function CustomInvoiceMockup() {
                 colorKey === "teal"
                   ? "bg-teal-600"
                   : colorKey === "indigo"
-                  ? "bg-indigo-600"
-                  : "bg-purple-600"
+                    ? "bg-indigo-600"
+                    : "bg-purple-600"
               } ${accentColor === colorKey ? "scale-125 ring-2 ring-white ring-offset-1" : "opacity-70 hover:opacity-100"}`}
               aria-label={`Select ${colorKey} theme`}
             />
@@ -139,7 +145,9 @@ function CustomInvoiceMockup() {
 
       {/* Format Selector Pills */}
       <div className="flex items-center gap-2 text-[11px] font-bold">
-        <span className="text-slate-500 text-[10px] uppercase tracking-wider">Format:</span>
+        <span className="text-slate-500 text-[10px] uppercase tracking-wider">
+          Format:
+        </span>
         {(["a4", "a5", "thermal"] as const).map((fmt) => (
           <button
             key={fmt}
@@ -151,25 +159,43 @@ function CustomInvoiceMockup() {
                 : "bg-slate-100 text-slate-600 hover:text-slate-900"
             }`}
           >
-            {fmt === "a4" ? "A4 Standard" : fmt === "a5" ? "A5 Compact" : "3\" Thermal POS"}
+            {fmt === "a4"
+              ? "A4 Standard"
+              : fmt === "a5"
+                ? "A5 Compact"
+                : '3" Thermal POS'}
           </button>
         ))}
       </div>
 
       {/* Simulated Live Invoice Sheet */}
-      <div className={`p-4 rounded-xl border ${currentTheme.border} ${currentTheme.light} space-y-3 transition-colors duration-300 font-sans`}>
+      <div
+        className={`p-4 rounded-xl border ${currentTheme.border} ${currentTheme.light} space-y-3 transition-colors duration-300 font-sans`}
+      >
         {/* Invoice Top Header */}
         <div className="flex items-start justify-between border-b border-slate-200/80 pb-2.5">
           <div>
-            <div className={`text-base font-black ${currentTheme.text} tracking-tight`}>PrimeFit Studio</div>
-            <div className="text-[10px] text-slate-600">Fitness &amp; Wellness Hub, Plot 42, Commercial Zone, Bhopal</div>
-            <div className="text-[10px] font-mono text-slate-500">GSTIN: 23AABCP8921M1Z4</div>
+            <div
+              className={`text-base font-black ${currentTheme.text} tracking-tight`}
+            >
+              PrimeFit Studio
+            </div>
+            <div className="text-[10px] text-slate-600">
+              Fitness &amp; Wellness Hub, Plot 42, Commercial Zone, Bhopal
+            </div>
+            <div className="text-[10px] font-mono text-slate-500">
+              GSTIN: 23AABCP8921M1Z4
+            </div>
           </div>
           <div className="text-right">
-            <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${currentTheme.bg} text-white tracking-wider`}>
+            <span
+              className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${currentTheme.bg} text-white tracking-wider`}
+            >
               CUSTOM INVOICE
             </span>
-            <div className="text-[10px] font-mono font-bold text-slate-800 mt-1">#PF26-100019</div>
+            <div className="text-[10px] font-mono font-bold text-slate-800 mt-1">
+              #PF26-100019
+            </div>
             <div className="text-[9px] text-slate-500">Date: 25/11/2026</div>
           </div>
         </div>
@@ -177,13 +203,21 @@ function CustomInvoiceMockup() {
         {/* Bill To */}
         <div className="bg-white p-2.5 rounded-lg border border-slate-200/80 text-[11px] flex justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Billed To</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              Billed To
+            </span>
             <span className="font-bold text-slate-800">Vikram Malhotra</span>
-            <span className="text-[10px] text-slate-500 block">+91 98260 44120 • Regular VIP</span>
+            <span className="text-[10px] text-slate-500 block">
+              +91 98260 44120 • Regular VIP
+            </span>
           </div>
           <div className="text-right">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Payment Terms</span>
-            <span className="font-semibold text-emerald-700">Due On Receipt</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              Payment Terms
+            </span>
+            <span className="font-semibold text-emerald-700">
+              Due On Receipt
+            </span>
           </div>
         </div>
 
@@ -197,16 +231,28 @@ function CustomInvoiceMockup() {
           </div>
           <div className="divide-y divide-slate-100">
             <div className="grid grid-cols-12 p-1.5 text-slate-700">
-              <span className="col-span-6 font-medium">VIP Annual Membership</span>
-              <span className="col-span-2 text-center font-mono text-slate-500">9997</span>
+              <span className="col-span-6 font-medium">
+                VIP Annual Membership
+              </span>
+              <span className="col-span-2 text-center font-mono text-slate-500">
+                9997
+              </span>
               <span className="col-span-2 text-center font-mono">1 Yr</span>
-              <span className="col-span-2 text-right font-mono font-bold">₹18,000</span>
+              <span className="col-span-2 text-right font-mono font-bold">
+                ₹18,000
+              </span>
             </div>
             <div className="grid grid-cols-12 p-1.5 text-slate-700">
-              <span className="col-span-6 font-medium">Personal Training (24 Sessions)</span>
-              <span className="col-span-2 text-center font-mono text-slate-500">9993</span>
+              <span className="col-span-6 font-medium">
+                Personal Training (24 Sessions)
+              </span>
+              <span className="col-span-2 text-center font-mono text-slate-500">
+                9993
+              </span>
               <span className="col-span-2 text-center font-mono">1 Pk</span>
-              <span className="col-span-2 text-right font-mono font-bold">₹12,000</span>
+              <span className="col-span-2 text-right font-mono font-bold">
+                ₹12,000
+              </span>
             </div>
           </div>
         </div>
@@ -214,12 +260,18 @@ function CustomInvoiceMockup() {
         {/* Totals & Signature */}
         <div className="flex items-end justify-between pt-1 text-[11px]">
           <div className="text-[10px] text-slate-500">
-            <div className="font-semibold text-slate-700">Authorized Digital Signatory:</div>
-            <div className="italic text-slate-600">PrimeFit Technologies Pvt Ltd</div>
+            <div className="font-semibold text-slate-700">
+              Authorized Digital Signatory:
+            </div>
+            <div className="italic text-slate-600">
+              PrimeFit Technologies Pvt Ltd
+            </div>
           </div>
           <div className="text-right bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs font-mono">
             <div className="text-[10px] text-slate-500">Total Payable:</div>
-            <div className={`text-sm font-extrabold ${currentTheme.text}`}>₹30,000.00</div>
+            <div className={`text-sm font-extrabold ${currentTheme.text}`}>
+              ₹30,000.00
+            </div>
           </div>
         </div>
       </div>
@@ -240,8 +292,12 @@ function PaymentTrackingMockup() {
             <Building2 className="w-3.5 h-3.5" />
           </div>
           <div>
-            <div className="font-extrabold text-xs text-slate-900 tracking-tight">Customer Accounts Receivable Ledger</div>
-            <div className="text-[10px] text-slate-500">Live Running Balances &amp; Debtors Audit</div>
+            <div className="font-extrabold text-xs text-slate-900 tracking-tight">
+              Customer Accounts Receivable Ledger
+            </div>
+            <div className="text-[10px] text-slate-500">
+              Live Running Balances &amp; Debtors Audit
+            </div>
           </div>
         </div>
         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">
@@ -252,18 +308,30 @@ function PaymentTrackingMockup() {
       {/* 3 Metric Tiles */}
       <div className="grid grid-cols-3 gap-2 text-xs">
         <div className="p-2 rounded-lg bg-rose-50 border border-rose-200">
-          <div className="text-[10px] text-rose-700 font-semibold">Net Receivables</div>
-          <div className="font-mono font-bold text-rose-900 text-xs mt-0.5">₹17,125.57</div>
+          <div className="text-[10px] text-rose-700 font-semibold">
+            Net Receivables
+          </div>
+          <div className="font-mono font-bold text-rose-900 text-xs mt-0.5">
+            ₹17,125.57
+          </div>
           <div className="text-[9px] text-rose-600">2 Overdue</div>
         </div>
         <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
-          <div className="text-[10px] text-slate-600 font-semibold">Total Invoiced</div>
-          <div className="font-mono font-bold text-slate-900 text-xs mt-0.5">₹1,84,500</div>
+          <div className="text-[10px] text-slate-600 font-semibold">
+            Total Invoiced
+          </div>
+          <div className="font-mono font-bold text-slate-900 text-xs mt-0.5">
+            ₹1,84,500
+          </div>
           <div className="text-[9px] text-slate-500">This Month</div>
         </div>
         <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
-          <div className="text-[10px] text-emerald-700 font-semibold">Total Collected</div>
-          <div className="font-mono font-bold text-emerald-900 text-xs mt-0.5">₹1,67,374</div>
+          <div className="text-[10px] text-emerald-700 font-semibold">
+            Total Collected
+          </div>
+          <div className="font-mono font-bold text-emerald-900 text-xs mt-0.5">
+            ₹1,67,374
+          </div>
           <div className="text-[9px] text-emerald-600">90.7% Cleared</div>
         </div>
       </div>
@@ -277,8 +345,12 @@ function PaymentTrackingMockup() {
         </div>
         <div className="divide-y divide-slate-100">
           <div className="grid grid-cols-12 p-2 items-center text-slate-700">
-            <span className="col-span-5 font-semibold text-slate-900 truncate">Apex Traders</span>
-            <span className="col-span-4 text-center font-mono font-bold text-rose-600">₹1,845.50</span>
+            <span className="col-span-5 font-semibold text-slate-900 truncate">
+              Apex Traders
+            </span>
+            <span className="col-span-4 text-center font-mono font-bold text-rose-600">
+              ₹1,845.50
+            </span>
             <span className="col-span-3 text-right">
               <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-100 text-rose-800">
                 Owes
@@ -286,8 +358,12 @@ function PaymentTrackingMockup() {
             </span>
           </div>
           <div className="grid grid-cols-12 p-2 items-center text-slate-700">
-            <span className="col-span-5 font-semibold text-slate-900 truncate">Sharma Traders</span>
-            <span className="col-span-4 text-center font-mono font-bold text-slate-400">₹0.00</span>
+            <span className="col-span-5 font-semibold text-slate-900 truncate">
+              Sharma Traders
+            </span>
+            <span className="col-span-4 text-center font-mono font-bold text-slate-400">
+              ₹0.00
+            </span>
             <span className="col-span-3 text-right">
               <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800">
                 Settled ✓
@@ -295,8 +371,12 @@ function PaymentTrackingMockup() {
             </span>
           </div>
           <div className="grid grid-cols-12 p-2 items-center text-slate-700">
-            <span className="col-span-5 font-semibold text-slate-900 truncate">PrimeFit Studio</span>
-            <span className="col-span-4 text-center font-mono font-bold text-blue-600">-₹2,500.00</span>
+            <span className="col-span-5 font-semibold text-slate-900 truncate">
+              PrimeFit Studio
+            </span>
+            <span className="col-span-4 text-center font-mono font-bold text-blue-600">
+              -₹2,500.00
+            </span>
             <span className="col-span-3 text-right">
               <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-800">
                 Advance
@@ -304,8 +384,12 @@ function PaymentTrackingMockup() {
             </span>
           </div>
           <div className="grid grid-cols-12 p-2 items-center text-slate-700">
-            <span className="col-span-5 font-semibold text-slate-900 truncate">Patel Logistics</span>
-            <span className="col-span-4 text-center font-mono font-bold text-amber-600">₹15,280.00</span>
+            <span className="col-span-5 font-semibold text-slate-900 truncate">
+              Patel Logistics
+            </span>
+            <span className="col-span-4 text-center font-mono font-bold text-amber-600">
+              ₹15,280.00
+            </span>
             <span className="col-span-3 text-right">
               <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-800">
                 Due in 6d
@@ -317,7 +401,9 @@ function PaymentTrackingMockup() {
 
       {/* Action Footer */}
       <div className="flex items-center justify-between text-[11px] pt-1">
-        <span className="text-slate-500 text-[10px]">1-click automated ledger reconciliation</span>
+        <span className="text-slate-500 text-[10px]">
+          1-click automated ledger reconciliation
+        </span>
         <button
           type="button"
           className="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] cursor-pointer"
@@ -348,7 +434,7 @@ export default function GSTComplianceTabsSection() {
     if (!content) return;
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReducedMotion) return;
@@ -356,44 +442,40 @@ export default function GSTComplianceTabsSection() {
     gsap.fromTo(
       content,
       { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
     );
   }, [activeTabIdx, gstSubtype]);
 
   const isGstTab = activeTab.id === "gst";
-
   const displayBadge = isGstTab
     ? gstSubtype === "gst"
-      ? "100% STATUTORY COMPLIANCE"
-      : "CLEAN COMMERCIAL BILLING"
+      ? "100% COMPLIANT"
+      : "CLEAN BILLING"
     : activeTab.badge;
 
   const displayTitle = isGstTab
     ? gstSubtype === "gst"
-      ? "Statutory Tax Invoices with Automated CGST & SGST Splits"
-      : "Non-GST Invoices & Bills of Supply with Zero Tax Friction"
+      ? "GST Invoices with Automatic CGST & SGST Split"
+      : "Non-GST Invoices & Bills of Supply, No Tax Clutter"
     : activeTab.title;
 
   const displayDescription = isGstTab
     ? gstSubtype === "gst"
-      ? "Generate 100% compliant GST tax invoices in seconds. Vinimay validates the buyer's GSTIN, verifies state codes to automatically split CGST and SGST (or IGST), and generates accurate HSN/SAC statutory tables so your buyers can claim full Input Tax Credit (ITC)."
-      : "Ideal for composition scheme dealers, unregistered retailers, or exempt goods and services. Issue crisp commercial invoices without tax calculation clutter, while retaining full inventory deduction, customer ledger tracking, and instant QR payments."
+      ? "Create compliant GST invoices in seconds. GSTIN validation, automatic CGST/SGST/IGST split, and HSN/SAC tables are built in, so buyers can claim full Input Tax Credit (ITC)."
+      : "Ideal for composition dealers, unregistered retailers, and exempt supplies. Issue clean commercial invoices with inventory deduction, ledger tracking, and QR payments intact."
     : activeTab.description;
 
   const displayBullets = isGstTab
     ? gstSubtype === "gst"
       ? [
-          "Automatic CGST (9%) & SGST (9%) split with item-wise HSN/SAC breakdown table",
-          "Statutory tax calculation audit (₹1,715 taxable + ₹130.50 tax = ₹1,845.50)",
-          "100% Input Tax Credit (ITC) eligible for B2B business customers",
+          "Auto CGST (9%) & SGST (9%) split with HSN/SAC breakdown",
+          "100% ITC eligible for B2B customers",
         ]
       : [
-          "Clean Bill of Supply / Commercial format with zero tax calculations or rates",
-          "Ideal for composition scheme sellers, unregistered vendors & exempt supplies",
-          "Embedded Dynamic UPI QR code & bank details for instant one-scan payment",
+          "Clean Bill of Supply format with no tax calculations",
+          "Dynamic UPI QR code & bank details for one-scan payment",
         ]
     : activeTab.bullets;
-
   // Render the dedicated interactive mockup for the active tab
   // When Non-GST Invoice is selected on the GST tab, show the Custom Invoice Mockup as requested
   const renderMockup = () => {
@@ -401,7 +483,11 @@ export default function GSTComplianceTabsSection() {
       case "custom":
         return <CustomInvoiceMockup />;
       case "gst":
-        return gstSubtype === "gst" ? <GstInvoiceMockupSheet /> : <CustomInvoiceMockup />;
+        return gstSubtype === "gst" ? (
+          <GstInvoiceMockupSheet />
+        ) : (
+          <CustomInvoiceMockup />
+        );
       case "tracking":
         return <PaymentTrackingMockup />;
       default:
@@ -428,7 +514,8 @@ export default function GSTComplianceTabsSection() {
               </ArcHeading>
             </div>
             <p className="mt-4 text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              From bespoke custom invoice templates and automated CGST/SGST tax splits to live customer ledgers.
+              From bespoke custom invoice templates and automated CGST/SGST tax
+              splits to live customer ledgers.
             </p>
           </div>
         </div>
@@ -524,8 +611,8 @@ export default function GSTComplianceTabsSection() {
               {isGstTab && (
                 <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200 space-y-2.5">
                   <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 pb-1 border-b border-slate-200">
-                    <span>Key Differences at a Glance</span>
-                    <span className="text-emerald-600 font-semibold">Live Comparison</span>
+                    <span>Key Differences</span>
+                    <span className="text-emerald-600 font-semibold">Live</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     {/* GST Tax Invoice Card */}
@@ -542,10 +629,14 @@ export default function GSTComplianceTabsSection() {
                         <span>GST Tax Invoice</span>
                       </div>
                       <ul className="text-[10px] text-slate-600 mt-1.5 space-y-1 leading-snug">
-                        <li>• Mandatory 15-digit GSTIN</li>
-                        <li>• Item-wise HSN/SAC table</li>
-                        <li>• CGST (9%) + SGST (9%) split</li>
-                        <li>• <strong className="text-emerald-700">Buyer can claim ITC ✓</strong></li>
+                        <li>• GSTIN & HSN/SAC table</li>
+                        <li>• CGST + SGST split</li>
+                        <li>
+                          •{" "}
+                          <strong className="text-emerald-700">
+                            Buyer can claim ITC ✓
+                          </strong>
+                        </li>
                       </ul>
                     </div>
 
@@ -563,16 +654,19 @@ export default function GSTComplianceTabsSection() {
                         <span>Non-GST Invoice</span>
                       </div>
                       <ul className="text-[10px] text-slate-600 mt-1.5 space-y-1 leading-snug">
-                        <li>• Custom Branded Template</li>
-                        <li>• Zero tax calculation (flat)</li>
-                        <li>• Multi-format layout support</li>
-                        <li>• <strong className="text-blue-700">Composition friendly ✓</strong></li>
+                        <li>• Flat pricing, no tax calc</li>
+                        <li>• Branded multi-format layout</li>
+                        <li>
+                          •{" "}
+                          <strong className="text-blue-700">
+                            Composition friendly ✓
+                          </strong>
+                        </li>
                       </ul>
                     </div>
                   </div>
                 </div>
               )}
-
               {/* Action Button with OsmoRoll */}
               <div className="pt-2">
                 <a
@@ -581,7 +675,13 @@ export default function GSTComplianceTabsSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-md shadow-emerald-600/20 transition-all active:scale-95 group cursor-pointer"
                 >
-                  <OsmoRoll>{isGstTab ? (gstSubtype === "gst" ? "Generate GST Invoice" : "Generate Custom Bill") : activeTab.ctaText}</OsmoRoll>
+                  <OsmoRoll>
+                    {isGstTab
+                      ? gstSubtype === "gst"
+                        ? "Generate GST Invoice"
+                        : "Generate Custom Bill"
+                      : activeTab.ctaText}
+                  </OsmoRoll>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>
