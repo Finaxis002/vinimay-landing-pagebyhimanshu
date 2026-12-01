@@ -82,7 +82,11 @@ export default function PageTransition({
     }
 
     // Always reset scroll to the top under the cover
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
 
     slideOut(0.55);
   }, [pathname, slideOut, hideLayers]);
@@ -105,7 +109,11 @@ export default function PageTransition({
       const accent = accentRef.current;
 
       if (prefersReducedMotion || !wipe || !accent) {
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        if (window.__lenis) {
+          window.__lenis.scrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
         if (!isSamePage) {
           router.push(href, { scroll: true });
         }
@@ -135,7 +143,11 @@ export default function PageTransition({
           delay: 0.12,
           ease: "power3.inOut",
           onComplete: () => {
-            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            if (window.__lenis) {
+              window.__lenis.scrollTo(0, { immediate: true });
+            } else {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            }
 
             if (isSamePage) {
               // Already on this page: Next.js won't fire a pathname change,

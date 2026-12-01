@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Caveat, Bricolage_Grotesque } from "next/font/google";
 import ScrollToTop from "@/components/common/ScrollToTop";
+import SmoothScroll from "@/components/common/SmoothScroll";
 import PageTransition from "@/components/common/PageTransition";
 import "./globals.css";
 
@@ -41,7 +42,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${caveat.variable} ${bricolageGrotesque.variable}`}
     >
@@ -49,6 +49,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="bg-mesh text-slate-800 font-sans antialiased selection:bg-primary selection:text-white min-h-screen overflow-x-clip"
       >
+        <SmoothScroll />
         <ScrollToTop />
         <PageTransition>{children}</PageTransition>
       </body>

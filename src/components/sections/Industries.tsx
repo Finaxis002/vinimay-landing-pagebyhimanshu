@@ -1,7 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Utensils,
   Dumbbell,
@@ -9,433 +12,735 @@ import {
   Truck,
   Factory,
   Building2,
-  ArrowRight,
+  ArrowUpRight,
   Sparkles,
   Printer,
   Radio,
   MessageSquare,
   MapPin,
   Layers,
+  CheckCircle2,
+  type LucideIcon,
 } from "lucide-react";
 import ArcHeading from "@/components/common/ArcHeading";
 
-export default function Industries() {
-  return (
-    <section
-      id="industries"
-        className="relative py-20 sm:py-28 md:py-36 bg-white text-slate-900 overflow-hidden border-t border-slate-100"
-      >
-        {/* Subtle Ambient Radial Glow */}
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(128,119,236,0.06),transparent_70%)]" />
+/* ------------------------------------------------------------------ */
+/* Industry Data & Theme Configurations                               */
+/* ------------------------------------------------------------------ */
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
-          {/* Centered Header */}
-          <div className="relative max-w-4xl mx-auto text-center mb-14 sm:mb-20">
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 text-purple-700 text-xs font-bold tracking-wider uppercase mb-5 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-600 animate-pulse" />
-                <span>industries</span>
-              </div>
+interface IndustryConfig {
+  id: string;
+  num: string;
+  title: string;
+  badge: string;
+  description: string;
+  ctaLabel: string;
+  href: string;
+  accent: string;
+  accentBg: string;
+  accentBorder: string;
+  accentText: string;
+  glowGradient: string;
+  icon: LucideIcon;
+  highlights: string[];
+}
 
+const INDUSTRIES: IndustryConfig[] = [
+  {
+    id: "restaurant",
+    num: "01",
+    title: "Restaurants & Cafes",
+    badge: "Dining & Kitchen OS",
+    description:
+      "Table layout, live POS, kitchen order tickets, Zomato & Swiggy sync, and automatic recipe-based stock deduction.",
+    ctaLabel: "Explore Kitchen Solutions",
+    href: "/industries/restaurant",
+    accent: "#7c3aed",
+    accentBg: "bg-purple-50",
+    accentBorder: "border-purple-200",
+    accentText: "text-purple-700",
+    glowGradient: "from-purple-500/12 via-indigo-500/5 to-transparent",
+    icon: Utensils,
+    highlights: ["Live Table & KOT Routing", "Aggregator Order Sync", "Recipe BOM Deduction"],
+  },
+  {
+    id: "gyms",
+    num: "02",
+    title: "Gyms & Fitness Clubs",
+    badge: "Memberships & Access",
+    description:
+      "Automated recurring billing, lead pipeline tracking, trainer commissions, and instant short-code front-desk attendance.",
+    ctaLabel: "Explore Fitness Suite",
+    href: "/industries/gyms",
+    accent: "#db2777",
+    accentBg: "bg-pink-50",
+    accentBorder: "border-pink-200",
+    accentText: "text-pink-700",
+    glowGradient: "from-pink-500/12 via-rose-500/5 to-transparent",
+    icon: Dumbbell,
+    highlights: ["Short-Code Punch-In", "Auto Renewal Reminders", "Trainer Commission Splits"],
+  },
+  {
+    id: "kirana",
+    num: "03",
+    title: "Shops & Traders",
+    badge: "High-Speed Retail POS",
+    description:
+      "0.3-second barcode GST billing, real-time low-stock alerts, rapid purchase entries, and party-wise credit ledgers.",
+    ctaLabel: "Explore Retail Billing",
+    href: "/industries/kirana",
+    accent: "#059669",
+    accentBg: "bg-emerald-50",
+    accentBorder: "border-emerald-200",
+    accentText: "text-emerald-700",
+    glowGradient: "from-emerald-500/12 via-teal-500/5 to-transparent",
+    icon: ShoppingBag,
+    highlights: ["0.3s Laser Barcode Scan", "1-Tap WhatsApp PDF Bill", "Party Udhaar Tracking"],
+  },
+  {
+    id: "transportation",
+    num: "04",
+    title: "Transport & Logistics",
+    badge: "Fleet & E-Way Suite",
+    description:
+      "Manage vehicles, drivers, LR/bilti trip sheets, GST freight invoicing, and per-trip diesel, FASTag, and toll expenses.",
+    ctaLabel: "Explore Route & Trips",
+    href: "/industries/transportation",
+    accent: "#2563eb",
+    accentBg: "bg-blue-50",
+    accentBorder: "border-blue-200",
+    accentText: "text-blue-700",
+    glowGradient: "from-blue-500/12 via-sky-500/5 to-transparent",
+    icon: Truck,
+    highlights: ["Live Trip Profitability", "Instant LR / Bilti & E-Way", "Diesel & Toll Settlement"],
+  },
+  {
+    id: "manufacturing",
+    num: "05",
+    title: "Manufacturing",
+    badge: "BOM & Production",
+    description:
+      "Multi-level bill of materials, batch production orders, scrap variance tracking, and exact unit landed cost calculation.",
+    ctaLabel: "Explore BOM & Batches",
+    href: "/industries/manufacturing",
+    accent: "#d97706",
+    accentBg: "bg-amber-50",
+    accentBorder: "border-amber-200",
+    accentText: "text-amber-700",
+    glowGradient: "from-amber-500/12 via-orange-500/5 to-transparent",
+    icon: Factory,
+    highlights: ["Auto Raw-Stock Deduction", "Scrap & Wastage Control", "Real-Time Landed Cost"],
+  },
+  {
+    id: "properties",
+    num: "06",
+    title: "Property & Rentals",
+    badge: "Leases & Utilities",
+    description:
+      "Manage commercial & residential units, tenant leases, automated monthly GST rent invoices, and metered utility billing.",
+    ctaLabel: "Explore Property Suite",
+    href: "/industries/properties",
+    accent: "#0891b2",
+    accentBg: "bg-cyan-50",
+    accentBorder: "border-cyan-200",
+    accentText: "text-cyan-700",
+    glowGradient: "from-cyan-500/12 via-sky-500/5 to-transparent",
+    icon: Building2,
+    highlights: ["Recurring Lease Invoicing", "Metered Utility Calculation", "Scheduled WhatsApp Receipts"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Interactive Live UI Showcase for Each Industry                     */
+/* ------------------------------------------------------------------ */
+
+function IndustryStagePreview({ idx }: { idx: number }) {
+  switch (idx) {
+    case 0:
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              </span>
               <div>
-                <ArcHeading
-                  as="h2"
-                  className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4"
-                >
-                  {/* Tools for your industry, in any country */}
-                  Why You should choose VINIMAY ?
-                </ArcHeading>
+                <p className="text-sm font-bold text-slate-900">Table #04 • Main Dining</p>
+                <p className="text-[11px] text-slate-400">4 Guests • Active 24m</p>
               </div>
+            </div>
+            <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-[11px] font-bold text-amber-800">
+              KOT #108
+            </span>
+          </div>
 
-              <p className="text-slate-600 text-sm sm:text-xl leading-relaxed max-w-2xl mx-auto font-normal">
-               Because we built this for every business in any country.
-              </p>
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 text-center">
+            <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+              Running Table Total
+            </span>
+            <div className="mt-1 font-mono text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              ₹1,240<span className="text-base font-normal text-slate-400">.00</span>
             </div>
           </div>
 
-          {/* Bento Grid: 6 Industries in 3 Rhythmic Alternating Rows (7+5, 5+7, 7+5) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-            {/* Card 1: Restaurants & Cafes (7 cols) */}
-            <Link
-              href="/industries/restaurant"
-              className="group lg:col-span-7 bg-white hover:bg-slate-50/50 rounded-3xl p-6 sm:p-9 border border-slate-200/80 hover:border-purple-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden"
-            >
-              <div className="absolute -right-16 -top-16 w-48 h-48 bg-purple-500/5 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 z-10">
-                <div className="md:w-1/2 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="w-7 h-7 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center">
-                        <Utensils className="w-4 h-4" />
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">
-                        Dining &amp; Kitchen OS
-                      </span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 group-hover:text-purple-600 transition-colors">
-                      Restaurants and cafes
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                      Table layout, live POS, kitchen order tickets, Zomato and Swiggy orders, and recipe-based stock deduction.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform">
-                    <span>Explore Kitchen Solutions</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
+          <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-2.5 text-xs font-semibold text-emerald-900">
+            <span className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 shrink-0 text-emerald-600" />
+              <span>Recipe Auto-Deducted: -2 Buns, -2 Patties, -40g Cheese</span>
+            </span>
+          </div>
 
-                {/* Right Illustration: Table 04 & KOT */}
-                <div className="md:w-1/2 w-full">
-                  <div className="relative w-full max-w-[310px] mx-auto p-4 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-xs space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] border-b border-slate-200 pb-2">
-                      <span className="flex items-center gap-1.5 text-slate-800 font-bold">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                        Table #04 (Dine-in)
-                      </span>
-                      <span className="font-mono text-amber-800 text-[10px] bg-amber-100 px-2 py-0.5 rounded border border-amber-300 font-bold">
-                        KOT #108
-                      </span>
-                    </div>
-                    <div className="text-center py-2.5 bg-white rounded-xl border border-slate-200 shadow-xs">
-                      <span className="text-[9px] text-slate-500 uppercase tracking-widest font-semibold block">
-                        Total Bill
-                      </span>
-                      <span className="text-xl font-black text-slate-900 font-mono">
-                        ₹1,240<span className="text-xs text-slate-400 font-normal">.00</span>
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 bg-emerald-50 text-emerald-800 text-[10px] px-2.5 py-1.5 rounded-lg border border-emerald-200 font-semibold">
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>-2 Buns, -2 Patties, -40g Cheese</span>
-                    </div>
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
-                      <span className="flex items-center gap-1 text-emerald-700 font-medium">
-                        <Printer className="w-3 h-3 text-emerald-600" /> Thermal KOT Printed
-                      </span>
-                      <span className="font-mono text-slate-400">0.2s</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            {/* Card 2: Gyms & Fitness (5 cols) */}
-            <Link
-              href="/industries/gyms"
-              className="group lg:col-span-5 bg-white hover:bg-slate-50/50 rounded-3xl p-6 sm:p-9 border border-slate-200/80 hover:border-pink-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden"
-            >
-              <div className="absolute -right-16 -top-16 w-48 h-48 bg-pink-500/5 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-              <div className="z-10">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-7 h-7 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center">
-                    <Dumbbell className="w-4 h-4" />
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-pink-700 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full">
-                    Hardware IoT &amp; Pricing
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 group-hover:text-pink-600 transition-colors">
-                  Gyms and fitness clubs
-                </h3>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                  Memberships, recurring billing, lead tracking, trainer commissions and short code attendance.
-                </p>
-              </div>
-
-              {/* Gym Pass & Short Code Attendance Illustration */}
-              <div className="relative mt-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2.5 z-10">
-                <div className="bg-gradient-to-tr from-purple-600 via-pink-600 to-amber-500 p-3.5 rounded-xl shadow-md text-white relative overflow-hidden border border-white/20">
-                  <div className="flex items-center justify-between text-xs mb-2.5">
-                    <span className="font-extrabold tracking-wider text-[10px] uppercase">Vinimay Gym Pass</span>
-                    <Radio className="w-3.5 h-3.5 text-white/90" />
-                  </div>
-                  <div className="flex items-end justify-between">
-                    <div>
-                      <p className="text-[8px] uppercase tracking-wider text-purple-100 font-semibold">Member</p>
-                      <p className="font-bold text-xs tracking-wide">Mr Himanshu D.</p>
-                    </div>
-                    <span className="text-[8px] bg-white/25 px-2 py-0.5 rounded-full font-bold">CODE #108</span>
-                  </div>
-                </div>
-
-                <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between text-[11px]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                    <span className="text-slate-800 font-medium">Front Desk Punch #01</span>
-                  </div>
-                  <span className="text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[10px]">
-                    ✔ Attendance Logged
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Card 3: Shops and Traders (5 cols) */}
-            <Link
-              href="/industries/kirana"
-              className="group lg:col-span-5 bg-white hover:bg-slate-50/50 rounded-3xl p-6 sm:p-9 border border-slate-200/80 hover:border-emerald-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden"
-            >
-              <div className="absolute -right-16 -top-16 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-              <div className="z-10">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                    <ShoppingBag className="w-4 h-4" />
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                    Fast GST Billing
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 group-hover:text-emerald-600 transition-colors">
-                  Shops and traders
-                </h3>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                  Fast GST billing, stock alerts, purchase entries and party-wise outstanding.
-                </p>
-              </div>
-
-              {/* Barcode Scanner with Red Laser & WhatsApp Receipt */}
-              <div className="relative mt-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2.5 z-10">
-                <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-xs relative overflow-hidden text-center">
-                  <div className="animate-laser" />
-                  <div className="flex items-center justify-center gap-1 h-9 mb-1.5 opacity-90">
-                    <span className="w-1 h-full bg-slate-800" />
-                    <span className="w-2 h-full bg-slate-800" />
-                    <span className="w-0.5 h-full bg-slate-800" />
-                    <span className="w-3 h-full bg-slate-800" />
-                    <span className="w-1 h-full bg-slate-800" />
-                    <span className="w-0.5 h-full bg-slate-800" />
-                    <span className="w-2 h-full bg-slate-800" />
-                    <span className="w-1 h-full bg-slate-800" />
-                    <span className="w-3 h-full bg-slate-800" />
-                  </div>
-                  <div className="flex justify-between items-center text-[10px]">
-                    <span className="font-mono text-slate-600 font-semibold">8 901030 452912</span>
-                    <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                      0.3s Scan
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bg-emerald-50/90 border border-emerald-200 p-2.5 rounded-xl flex items-center justify-between text-[11px]">
-                  <div className="flex items-center gap-2">
-                    <div className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center">
-                      <MessageSquare className="w-3 h-3" />
-                    </div>
-                    <span className="font-bold text-slate-800 text-[10px]">INV-1092.pdf sent</span>
-                  </div>
-                  <span className="text-emerald-700 font-mono font-bold text-[10px]">✓✓ 0.8s</span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Card 4: Transport and Logistics (7 cols) */}
-            <Link
-              href="/industries/transportation"
-              className="group lg:col-span-7 bg-white hover:bg-slate-50/50 rounded-3xl p-6 sm:p-9 border border-slate-200/80 hover:border-blue-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden"
-            >
-              <div className="absolute -right-16 -top-16 w-48 h-48 bg-blue-500/5 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 z-10">
-                <div className="md:w-1/2 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
-                        <Truck className="w-4 h-4" />
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
-                        Fleet &amp; Logistics
-                      </span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">
-                      Transport and logistics
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                      Vehicles, drivers, trip sheets, freight billing, and fuel and toll expenses.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-blue-600 group-hover:translate-x-1 transition-transform">
-                    <span>Explore Route &amp; Trips</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-
-                {/* Right Illustration: Highway Route Simulation */}
-                <div className="md:w-1/2 w-full">
-                  <div className="relative w-full max-w-[310px] mx-auto p-4 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-xs space-y-2.5">
-                    <div className="flex items-center justify-between text-xs border-b border-slate-200 pb-2">
-                      <div className="flex items-center gap-1.5 font-bold text-slate-800 text-[11px]">
-                        <MapPin className="w-3.5 h-3.5 text-blue-600" />
-                        <span>Delhi › Mumbai Highway</span>
-                      </div>
-                      <span className="font-mono font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded border border-blue-200 text-[10px]">
-                        1,420 KM
-                      </span>
-                    </div>
-
-                    <div className="relative w-full h-12 py-1">
-                      <svg className="w-full h-full" viewBox="0 0 240 50" fill="none">
-                        <path
-                          d="M 15 35 Q 75 10, 130 28 T 225 15"
-                          stroke="#cbd5e1"
-                          strokeWidth="3.5"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M 15 35 Q 75 10, 130 28 T 225 15"
-                          stroke="#2563eb"
-                          strokeWidth="3.5"
-                          strokeLinecap="round"
-                          className="animate-highway"
-                        />
-                        <circle cx="15" cy="35" r="4" fill="#2563eb" />
-                        <circle cx="130" cy="28" r="4.5" fill="#9333ea" className="animate-ping opacity-75" />
-                        <circle cx="130" cy="28" r="4" fill="#9333ea" />
-                        <circle cx="225" cy="15" r="4" fill="#16a34a" />
-                      </svg>
-                    </div>
-
-                    <div className="text-[10px] text-slate-600 space-y-1.5 bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs">
-                      <div className="flex justify-between text-slate-600">
-                        <span>Freight Invoice Total:</span>
-                        <span className="font-mono text-emerald-700 font-bold">₹42,800</span>
-                      </div>
-                      <div className="flex justify-between text-slate-600 pt-1 border-t border-slate-100">
-                        <span>Fuel &amp; Toll Disbursed:</span>
-                        <span className="font-mono text-blue-700 font-bold">₹11,450 (Settled)</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            {/* Card 5: Manufacturing (7 cols) */}
-            <Link
-              href="/industries/manufacturing"
-              className="group lg:col-span-7 bg-white hover:bg-slate-50/50 rounded-3xl p-6 sm:p-9 border border-slate-200/80 hover:border-amber-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden"
-            >
-              <div className="absolute -right-16 -top-16 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 z-10">
-                <div className="md:w-1/2 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                        <Factory className="w-4 h-4" />
-                      </span>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
-                        BOM &amp; Production
-                      </span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 group-hover:text-amber-600 transition-colors">
-                      Manufacturing
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                      Bill of materials, batch production orders and scrap tracking, from raw stock to finished goods.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-700 group-hover:translate-x-1 transition-transform">
-                    <span>Explore BOM &amp; Batches</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-
-                {/* Right Illustration: BOM & Scrap */}
-                <div className="md:w-1/2 w-full">
-                  <div className="relative w-full max-w-[310px] mx-auto p-4 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-xs space-y-2.5">
-                    <div className="flex items-center justify-between text-xs border-b border-slate-200 pb-2">
-                      <div className="flex items-center gap-1.5 font-bold text-slate-800 text-[11px]">
-                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                        <span>Batch #BOM-2026</span>
-                      </div>
-                      <span className="font-mono text-emerald-800 text-[10px] bg-emerald-100 px-2 py-0.5 rounded border border-emerald-300 font-bold">
-                        In Production
-                      </span>
-                    </div>
-
-                    <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs space-y-1.5 text-[10px]">
-                      <div className="flex justify-between items-center text-slate-700">
-                        <span>Raw Steel + Resin (85%)</span>
-                        <span className="text-amber-600 font-bold">Deducted</span>
-                      </div>
-                      <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                        <div className="bg-amber-500 h-full rounded-full w-4/5 animate-pulse" />
-                      </div>
-                      <div className="flex justify-between items-center text-slate-500 text-[9px]">
-                        <span>
-                          Scrap Rate: <strong className="text-emerald-700 font-bold">0.8% (Optimal)</strong>
-                        </span>
-                        <span>
-                          Finished: <strong className="text-slate-900 font-bold">1,200 Units</strong>
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
-                      <span className="flex items-center gap-1 text-slate-700 font-medium">
-                        <Layers className="w-3 h-3 text-amber-600" />
-                        Unit Landed Cost
-                      </span>
-                      <span className="font-mono text-emerald-700 font-bold">₹485.50/pc</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            {/* Card 6: Property & Rentals (5 cols) */}
-            <Link
-              href="/industries/properties"
-              className="group lg:col-span-5 bg-white hover:bg-slate-50/50 rounded-3xl p-6 sm:p-9 border border-slate-200/80 hover:border-cyan-300 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden block"
-            >
-              <div className="absolute -right-16 -top-16 w-48 h-48 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-              <div className="z-10">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center">
-                    <Building2 className="w-4 h-4" />
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-700 bg-cyan-50 border border-cyan-200 px-2.5 py-0.5 rounded-full">
-                    Leases &amp; Rentals
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 group-hover:text-cyan-600 transition-colors">
-                  Property and rentals
-                </h3>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 font-normal">
-                  Units, tenant leases, recurring rent invoices and utility billing.
-                </p>
-              </div>
-
-              {/* Lease & Rent Utility Card */}
-              <div className="relative mt-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2.5 z-10">
-                <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs flex items-center justify-between text-[11px]">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span className="text-slate-800 font-bold">Tower B • Suite 402</span>
-                  </div>
-                  <span className="text-cyan-700 font-mono text-[10px] font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">
-                    Active Lease
-                  </span>
-                </div>
-
-                <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs text-[10px] space-y-1">
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-500">Monthly Rent:</span>
-                    <span className="font-mono text-emerald-700 font-bold">₹65,000 / mo</span>
-                  </div>
-                  <div className="flex justify-between items-center text-slate-500 pt-1 border-t border-slate-100">
-                    <span>Meter Utilities:</span>
-                    <span className="font-mono text-slate-800 font-medium">340 kWh Electricity</span>
-                  </div>
-                </div>
-
-                <div className="bg-cyan-50/90 border border-cyan-200 p-2 rounded-xl flex items-center justify-between text-[10px]">
-                  <span className="text-cyan-900 font-medium">Auto WhatsApp Rent Receipt</span>
-                  <span className="text-emerald-700 font-mono font-bold">Scheduled</span>
-                </div>
-              </div>
-            </Link>
+          <div className="flex items-center justify-between pt-1 text-xs text-slate-500">
+            <span className="flex items-center gap-1.5 font-semibold text-emerald-700">
+              <Printer className="h-3.5 w-3.5" /> Kitchen Thermal KOT Printed
+            </span>
+            <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-600">
+              0.2s latency
+            </span>
           </div>
         </div>
-      </section>
+      );
+
+    case 1:
+      return (
+        <div className="space-y-4">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-purple-950 to-pink-900 p-5 text-white shadow-lg">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-pink-200">
+                Vinimay Digital Gym Pass
+              </span>
+              <Radio className="h-4 w-4 animate-pulse text-pink-300" />
+            </div>
+
+            <div className="mt-6 flex items-end justify-between">
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-white/60">Active Member</p>
+                <p className="mt-0.5 text-lg font-bold tracking-tight">Himanshu Deshmukh</p>
+                <p className="mt-0.5 text-[11px] font-medium text-emerald-300">
+                  Annual Pro Plan • Valid till Dec 2026
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-right backdrop-blur-md">
+                <span className="block text-[9px] uppercase text-white/60">Short Code</span>
+                <span className="font-mono text-sm font-black">#108</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-xs">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 animate-ping rounded-full bg-emerald-500" />
+              <span className="font-bold text-slate-800">Front Desk Turnstile #01</span>
+            </div>
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700">
+              ✔ Attendance &amp; SMS Logged
+            </span>
+          </div>
+        </div>
+      );
+
+    case 2:
+      return (
+        <div className="space-y-4">
+          <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 text-center">
+            <div className="pointer-events-none absolute inset-x-6 top-1/2 h-[2px] -translate-y-1/2 animate-pulse bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.85)]" />
+
+            <div className="mx-auto mb-3 flex h-14 max-w-[220px] items-center justify-center gap-1.5 opacity-90">
+              <span className="h-full w-1 bg-slate-900" />
+              <span className="h-full w-2.5 bg-slate-900" />
+              <span className="h-full w-0.5 bg-slate-900" />
+              <span className="h-full w-3 bg-slate-900" />
+              <span className="h-full w-1 bg-slate-900" />
+              <span className="h-full w-0.5 bg-slate-900" />
+              <span className="h-full w-2 bg-slate-900" />
+              <span className="h-full w-1 bg-slate-900" />
+              <span className="h-full w-3 bg-slate-900" />
+              <span className="h-full w-1.5 bg-slate-900" />
+            </div>
+
+            <div className="flex items-center justify-between border-t border-slate-200/80 pt-3 text-xs">
+              <span className="font-mono font-bold text-slate-700">EAN 8 901030 452912</span>
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700">
+                0.3s Instant Scan
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-xs">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white">
+                <MessageSquare className="h-3.5 w-3.5" />
+              </div>
+              <div>
+                <p className="font-bold text-slate-900">GST Invoice INV-1092.pdf</p>
+                <p className="text-[11px] text-emerald-800">Dispatched to Customer WhatsApp</p>
+              </div>
+            </div>
+            <span className="font-mono text-xs font-extrabold text-emerald-700">✓✓ 0.8s</span>
+          </div>
+        </div>
+      );
+
+    case 3:
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <MapPin className="h-4 w-4 text-blue-600" />
+              <span>Delhi › Mumbai Freight Corridor</span>
+            </div>
+            <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-mono text-[11px] font-bold text-blue-700">
+              1,420 KM
+            </span>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 px-4 py-3">
+            <svg className="h-14 w-full" viewBox="0 0 280 56" fill="none">
+              <path
+                d="M 16 40 Q 90 8, 150 32 T 264 16"
+                stroke="#cbd5e1"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 16 40 Q 90 8, 150 32 T 264 16"
+                stroke="#2563eb"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeDasharray="6 6"
+              />
+              <circle cx="16" cy="40" r="5" fill="#2563eb" />
+              <circle cx="150" cy="32" r="7" fill="#9333ea" className="animate-ping opacity-40" />
+              <circle cx="150" cy="32" r="5" fill="#9333ea" />
+              <circle cx="264" cy="16" r="5" fill="#16a34a" />
+            </svg>
+            <div className="flex justify-between font-mono text-[10px] font-bold text-slate-500">
+              <span>ORIGIN: DELHI HUB</span>
+              <span className="text-purple-700">IN TRANSIT • LR #441</span>
+              <span>DEST: JNPT MUMBAI</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="rounded-xl border border-slate-200/80 bg-white p-3">
+              <span className="block text-[10px] font-semibold uppercase text-slate-400">
+                Freight Bill Total
+              </span>
+              <span className="mt-0.5 block font-mono text-base font-black text-emerald-700">
+                ₹42,800
+              </span>
+            </div>
+            <div className="rounded-xl border border-slate-200/80 bg-white p-3">
+              <span className="block text-[10px] font-semibold uppercase text-slate-400">
+                Diesel &amp; Toll Log
+              </span>
+              <span className="mt-0.5 block font-mono text-base font-black text-blue-700">
+                ₹11,450
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 4:
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-amber-500" />
+              <span>Production Batch #BOM-2026</span>
+            </div>
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-bold text-emerald-800">
+              85% Complete
+            </span>
+          </div>
+
+          <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs">
+            <div className="flex items-center justify-between font-semibold text-slate-700">
+              <span>Raw Steel Coil + Polymer Resin</span>
+              <span className="font-bold text-amber-700">Auto-Issued</span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="h-full w-[85%] rounded-full bg-gradient-to-r from-amber-500 to-orange-500" />
+            </div>
+            <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
+              <span>
+                Scrap Variance: <strong className="text-emerald-700">0.8% (Optimal)</strong>
+              </span>
+              <span>
+                Output: <strong className="text-slate-900">1,200 Units</strong>
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-xs">
+            <span className="flex items-center gap-2 font-semibold text-slate-700">
+              <Layers className="h-4 w-4 text-amber-600" />
+              Calculated Unit Landed Cost
+            </span>
+            <span className="font-mono text-sm font-black text-emerald-700">₹485.50 / pc</span>
+          </div>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-xs">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <div>
+                <p className="font-bold text-slate-900">Tower B • Commercial Suite 402</p>
+                <p className="text-[11px] text-slate-500">Tenant: Apex Advisory LLP</p>
+              </div>
+            </div>
+            <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 font-mono text-[11px] font-bold text-cyan-800">
+              Active Lease
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5">
+              <span className="block text-[10px] font-semibold uppercase text-slate-400">
+                Monthly GST Rent
+              </span>
+              <span className="mt-1 block font-mono text-base font-black text-emerald-700">
+                ₹65,000 / mo
+              </span>
+            </div>
+            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5">
+              <span className="block text-[10px] font-semibold uppercase text-slate-400">
+                Sub-Meter Utilities
+              </span>
+              <span className="mt-1 block font-mono text-base font-black text-slate-800">
+                340 kWh
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between rounded-xl border border-cyan-200 bg-cyan-50/80 px-4 py-2.5 text-xs">
+            <span className="font-semibold text-cyan-950">Auto WhatsApp Rent Invoice</span>
+            <span className="font-mono font-bold text-emerald-700">Scheduled • 1st of Mo</span>
+          </div>
+        </div>
+      );
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Main Editorial Split-Stage Component                               */
+/* ------------------------------------------------------------------ */
+
+export default function Industries() {
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const activeIdxRef = useRef<number>(0);
+  const transitionLockRef = useRef<number>(0);
+  const isScrollingRef = useRef<boolean>(false);
+  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activeIndustry = INDUSTRIES[activeIdx];
+  const ActiveIcon = activeIndustry.icon;
+
+  // Unified transition handler with debounce lock against rapid double-firing
+  const transitionTo = useCallback((nextIdx: number) => {
+    const current = activeIdxRef.current;
+    if (nextIdx === current) return;
+
+    const now = Date.now();
+    if (now - transitionLockRef.current < 120) return;
+    transitionLockRef.current = now;
+
+    setDirection(nextIdx > current ? 1 : -1);
+    activeIdxRef.current = nextIdx;
+    setActiveIdx(nextIdx);
+  }, []);
+
+  // Track active user scroll so accidental pointer hover doesn't fight ScrollTrigger
+  useEffect(() => {
+    const onScroll = () => {
+      isScrollingRef.current = true;
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+      scrollTimeoutRef.current = setTimeout(() => {
+        isScrollingRef.current = false;
+      }, 150);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
+  }, []);
+
+  // Scroll-driven synchronization with fixed-height rows (zero layout shift)
+  useEffect(() => {
+    if (typeof window === "undefined" || !sectionRef.current) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      rowRefs.current.forEach((row, idx) => {
+        if (!row) return;
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 46%",
+          end: "bottom 46%",
+          onEnter: () => transitionTo(idx),
+          onEnterBack: () => transitionTo(idx),
+        });
+      });
+    });
+
+    return () => mm.revert();
+  }, [transitionTo]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 4,
+      ry: (px - 0.5) * 5,
+    });
+  };
+
+  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
+
+  return (
+    <section
+      id="industries"
+      ref={sectionRef}
+      className="relative overflow-x-clip border-t border-slate-100 bg-[#FAFAFC] py-20 text-slate-900 sm:py-28 lg:py-32"
+    >
+      {/* Dynamic Ambient Wash */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${activeIndustry.glowGradient} transition-all duration-700`}
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Clean Editorial Header */}
+        <header className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-200/80 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-purple-700 shadow-2xs">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-600" />
+            <span>Built For Every Sector</span>
+          </div>
+
+          <ArcHeading
+            as="h2"
+            className="mb-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl"
+          >
+            Why You Should Choose VINIMAY?
+          </ArcHeading>
+
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-500 sm:text-lg">
+            Because we engineered tailored workflows for every business model—in any country, at zero cost.
+          </p>
+        </header>
+
+        {/* Split Stage: Scrollable Left Column + Sticky Fixed Right Column */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* LEFT COLUMN (6 Cols): Fixed-Height Rows Prevent Scroll Layout Shift */}
+          <div className="space-y-4 lg:col-span-6">
+            {INDUSTRIES.map((item, idx) => {
+              const isActive = idx === activeIdx;
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.id}
+                  ref={(el) => {
+                    rowRefs.current[idx] = el;
+                  }}
+                  onMouseEnter={() => {
+                    if (!isScrollingRef.current) transitionTo(idx);
+                  }}
+                  onClick={() => transitionTo(idx)}
+                  className={`group relative cursor-pointer overflow-hidden rounded-3xl border p-6 transition-all duration-500 sm:p-7 ${
+                    isActive
+                      ? "border-slate-300/90 bg-white shadow-[0_18px_40px_-15px_rgba(15,23,42,0.08)]"
+                      : "border-slate-200/70 bg-white/55 opacity-60 hover:bg-white/90 hover:opacity-90"
+                  }`}
+                >
+                  {/* Active Left Accent Indicator Pill */}
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      backgroundColor: isActive ? item.accent : "transparent",
+                    }}
+                    className={`absolute inset-y-5 left-0 w-1 rounded-r-full transition-all duration-500 ${
+                      isActive ? "scale-y-100 opacity-100" : "scale-y-50 opacity-0"
+                    }`}
+                  />
+
+                  {/* Top Row */}
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        className={`font-mono text-xs font-bold tracking-wider transition-colors duration-300 ${
+                          isActive ? item.accentText : "text-slate-400"
+                        }`}
+                      >
+                        {item.num}
+                      </span>
+
+                      <h3
+                        className={`text-xl font-bold tracking-tight transition-colors duration-300 sm:text-2xl ${
+                          isActive ? "text-slate-950" : "text-slate-700"
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`hidden rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 sm:inline-block ${
+                          isActive
+                            ? `${item.accentBg} ${item.accentBorder} ${item.accentText}`
+                            : "border-slate-200 bg-slate-100/80 text-slate-500"
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                          isActive
+                            ? "rotate-0 border-slate-900 bg-slate-900 text-white"
+                            : "-rotate-45 border-slate-200 bg-white text-slate-400 group-hover:border-slate-300 group-hover:text-slate-700"
+                        }`}
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Always-Mounted Description & Tags (No Height Jumping) */}
+                  <div className="mt-3.5 pl-8">
+                    <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
+                      {item.description}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.highlights.map((tag) => (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center gap-1 rounded-md bg-slate-100/90 px-2 py-1 text-[11px] font-semibold text-slate-700"
+                          >
+                            <CheckCircle2
+                              style={{ color: isActive ? item.accent : "#94a3b8" }}
+                              className="h-3 w-3 shrink-0 transition-colors duration-300"
+                            />
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <Link
+                        href={item.href}
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          backgroundColor: isActive ? item.accent : "#f1f5f9",
+                          color: isActive ? "#ffffff" : "#475569",
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-2xs transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
+                      >
+                        <Icon className="h-3.5 w-3.5" />
+                        <span>{item.ctaLabel}</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* RIGHT COLUMN (6 Cols): Pinned / Sticky Dual-Layer Crossfade Stage */}
+          <div className="lg:sticky lg:top-28 lg:self-start lg:col-span-6">
+            <div
+              onPointerMove={handlePointerMove}
+              onPointerLeave={resetTilt}
+              style={{
+                transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              }}
+              className="relative flex min-h-[500px] flex-col justify-between overflow-hidden rounded-[2rem] border border-slate-200/90 bg-white px-6 py-8 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.08)] transition-transform duration-200 ease-out sm:min-h-[540px] sm:px-8 sm:py-10"
+            >
+              {/* Window Top Chrome Bar */}
+              <div className="mb-6 flex items-center justify-between border-b border-slate-100 pb-4">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                  <span className="ml-2 font-mono text-[11px] font-semibold text-slate-400 transition-all duration-300">
+                    vinimay.app / {activeIndustry.id}
+                  </span>
+                </div>
+
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors duration-300 ${activeIndustry.accentBg} ${activeIndustry.accentBorder} ${activeIndustry.accentText}`}
+                >
+                  <ActiveIcon className="h-3.5 w-3.5" />
+                  <span>{activeIndustry.badge}</span>
+                </span>
+              </div>
+
+              {/* Stage Preview (Vertically Centered Inside Taller Card) */}
+              <div className="relative my-auto py-4">
+                <motion.div
+                  key={activeIdx}
+                  initial={{ opacity: 0, y: direction * 14, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <IndustryStagePreview idx={activeIdx} />
+                </motion.div>
+              </div>
+
+              {/* Bottom Stage Footer + Step Progress Dots */}
+              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-[11px] font-semibold text-slate-400">
+                    {activeIndustry.num} / 06
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {INDUSTRIES.map((ind, i) => (
+                      <button
+                        key={ind.id}
+                        type="button"
+                        aria-label={`Preview ${ind.title}`}
+                        onClick={() => transitionTo(i)}
+                        style={{
+                          backgroundColor: i === activeIdx ? activeIndustry.accent : "#e2e8f0",
+                        }}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          i === activeIdx ? "w-5" : "w-1.5 hover:bg-slate-300"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <Link
+                  href={activeIndustry.href}
+                  className={`inline-flex items-center gap-1 font-bold transition-colors duration-300 ${activeIndustry.accentText} hover:underline`}
+                >
+                  <span>Open Workspace</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

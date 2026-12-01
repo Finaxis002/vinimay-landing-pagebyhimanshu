@@ -141,7 +141,11 @@ export default function Navbar() {
 
     const section = document.getElementById("the-features");
     if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(section);
+      } else {
+        section.scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     if (cardIndex >= 0) {
@@ -541,6 +545,7 @@ export default function Navbar() {
       {/* Mobile Dropdown Navigation Drawer */}
       <div
         id="mobile-nav"
+        data-lenis-prevent
         className={`md:hidden overflow-hidden mt-2 bg-slate-950/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-300 max-h-[85vh] overflow-y-auto ${
           isMobileMenuOpen ? "opacity-100 py-3" : "!max-h-0 opacity-0 py-0 pointer-events-none"
         }`}

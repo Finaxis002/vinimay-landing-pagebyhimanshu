@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import HeroWaveCanvas from "../common/HeroWaveCanvas";
 import { OsmoRoll } from "../common/OsmoRoll";
+import BlurText from "../common/BlurText";
 import { DASHBOARD_TABS, type DashboardTab } from "@/content/dashboard-tabs";
 import { ArrowUpRight, Play, Check, ArrowRight } from "lucide-react";
 import gsap from "gsap";
@@ -244,26 +245,50 @@ export default function Hero() {
             >
               <defs>
                 {/* Ribbon 1 Gradient (Top Arc) */}
-                <linearGradient id="hero-ribbon-top-arc" x1="100%" y1="100%" x2="30%" y2="0%">
+                <linearGradient
+                  id="hero-ribbon-top-arc"
+                  x1="100%"
+                  y1="100%"
+                  x2="30%"
+                  y2="0%"
+                >
                   <stop offset="0%" stopColor="#ffffff" stopOpacity="0.08" />
                   <stop offset="100%" stopColor="#c4b5fd" stopOpacity="0.22" />
                 </linearGradient>
 
                 {/* Ribbon 2 Gradient (Bottom-Left Arc) */}
-                <linearGradient id="hero-ribbon-bottom-arc" x1="0%" y1="0%" x2="90%" y2="100%">
+                <linearGradient
+                  id="hero-ribbon-bottom-arc"
+                  x1="0%"
+                  y1="0%"
+                  x2="90%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="#ffffff" stopOpacity="0.06" />
                   <stop offset="100%" stopColor="#c4b5fd" stopOpacity="0.20" />
                 </linearGradient>
 
                 {/* Ribbon 3 Gradient (Main Serpentine S-Curve) */}
-                <linearGradient id="hero-ribbon-main-scurve" x1="20%" y1="0%" x2="80%" y2="100%">
+                <linearGradient
+                  id="hero-ribbon-main-scurve"
+                  x1="20%"
+                  y1="0%"
+                  x2="80%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.28" />
                   <stop offset="45%" stopColor="#ffffff" stopOpacity="0.16" />
                   <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.26" />
                 </linearGradient>
 
                 {/* Ribbon Interlacing Depth Shadow */}
-                <filter id="hero-ribbon-depth" x="-20%" y="-20%" width="140%" height="140%">
+                <filter
+                  id="hero-ribbon-depth"
+                  x="-20%"
+                  y="-20%"
+                  width="140%"
+                  height="140%"
+                >
                   <feDropShadow
                     dx="-8"
                     dy="14"
@@ -329,7 +354,7 @@ export default function Hero() {
                 </span>
                 <span className="block font- text-white/95 mt-1">
                   for 100%{" "}
-                  <span className=" group cursor-pointer free-text inline-block font-black -translate-y-1 sm:-translate-y-3" >
+                  <span className=" group cursor-pointer free-text inline-block font-black -translate-y-1 sm:-translate-y-3">
                     <OsmoRoll>Free !</OsmoRoll>
                   </span>
                 </span>
@@ -553,14 +578,17 @@ export default function Hero() {
       >
         <div className="max-w-6xl mx-auto text-center">
           <div className="max-w-3xl mx-auto mb-14 sm:mb-16">
-            <h2
-              key={activeTabKey}
-              className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4 transition-all duration-300"
-            >
-              {activeTab.heading}
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4 md:min-h-[2.5em]">
+              <BlurText key={activeTab.id} text={activeTab.heading} />
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-6">
-              {activeTab.desc}
+
+            <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-6 md:min-h-[3.25em]">
+              <BlurText
+                key={activeTab.id}
+                text={activeTab.desc}
+                delay={0.25}
+                stagger={0.025}
+              />
             </p>
             <a
               href="https://vinimay.sharda.co.in/knowledge-base"
