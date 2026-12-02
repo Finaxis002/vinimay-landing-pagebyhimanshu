@@ -163,7 +163,7 @@ export default function Hero() {
         tl.from("#hero-badge", { scale: 0.8, opacity: 0, duration: 0.5 });
       }
       if (state1Ref.current) {
-        tl.from(state1Ref.current, { y: 40, opacity: 0, duration: 0.9 }, "-=0.2");
+        tl.from(state1Ref.current, { y: 16, opacity: 0, duration: 0.35 }, "-=0.15");
       }
       if (hero.querySelector("#hero-ctas")) {
         tl.from("#hero-ctas", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4");
@@ -701,7 +701,7 @@ export default function Hero() {
           {/* 3D HARDWARE SHOWCASE: LAPTOP & SMARTPHONE MOCKUP (Desktop Only) */}
           <div
             id="dashboard-trigger"
-            className="hidden md:block dashboard-perspective-wrapper mt-6 sm:mt-8 md:mt-10 w-full max-w-5xl mx-auto px-2 sm:px-4 relative z-30 -mb-28 sm:-mb-36 md:-mb-52 lg:-mb-60"
+            className="hidden md:block dashboard-perspective-wrapper mt-2 sm:mt-3 md:mt-4 w-full max-w-5xl mx-auto px-2 sm:px-4 relative z-30 -mb-28 sm:-mb-36 md:-mb-52 lg:-mb-60"
           >
             <div ref={glowRef} className="ambient-glow" />
 
