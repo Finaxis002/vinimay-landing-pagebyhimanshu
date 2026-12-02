@@ -639,7 +639,7 @@ function StickySplitLayout({
     <section
       id="sticky-steps"
       ref={containerRef}
-      className={`relative w-full bg-slate-50/60 border-t border-slate-200/80 ${className}`}
+      className={`relative w-full bg-slate-50 border-t border-slate-200/80 ${className}`}
     >
       {/* Section Header */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-4 sm:pb-8 text-center">

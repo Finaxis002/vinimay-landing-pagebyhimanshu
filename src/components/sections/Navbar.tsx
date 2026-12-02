@@ -17,7 +17,10 @@ import {
   ArrowRight,
   Truck,
 } from "lucide-react";
-import { IndustriesMegaMenu, IndustriesMobileList } from "../common/IndustriesMegaMenu";
+import {
+  IndustriesMegaMenu,
+  IndustriesMobileList,
+} from "../common/IndustriesMegaMenu";
 
 interface FeatureMenuItem {
   title: string;
@@ -83,7 +86,8 @@ const FEATURE_ITEMS: FeatureMenuItem[] = [
   },
   {
     title: "Transaction Management",
-    description: "Double-entry books, journal vouchers & automated reconciliation",
+    description:
+      "Double-entry books, journal vouchers & automated reconciliation",
     icon: ArrowLeftRight,
     color: "text-indigo-300",
     bgLight: "bg-indigo-500/20",
@@ -123,7 +127,7 @@ export default function Navbar() {
   const handleFeatureClick = (
     e: React.MouseEvent,
     cardIndex: number,
-    href?: string
+    href?: string,
   ) => {
     e.preventDefault();
     setIsFeaturesHovered(false);
@@ -150,7 +154,8 @@ export default function Navbar() {
 
     if (cardIndex >= 0) {
       setTimeout(() => {
-        const tabBtns = document.querySelectorAll<HTMLButtonElement>(".feature-tab-btn");
+        const tabBtns =
+          document.querySelectorAll<HTMLButtonElement>(".feature-tab-btn");
         if (tabBtns && tabBtns[cardIndex]) {
           tabBtns[cardIndex].click();
         }
@@ -167,7 +172,13 @@ export default function Navbar() {
     handleScroll();
 
     if (pathname === "/") {
-      const sections = ["hero", "industries", "testimonials", "the-features", "faq"];
+      const sections = [
+        "hero",
+        "industries",
+        "testimonials",
+        "the-features",
+        "faq",
+      ];
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -176,7 +187,7 @@ export default function Navbar() {
             }
           });
         },
-        { rootMargin: "-30% 0px -50% 0px" }
+        { rootMargin: "-30% 0px -50% 0px" },
       );
 
       sections.forEach((id) => {
@@ -235,8 +246,8 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    // { href: "/", label: "Home", id: "hero" },
-    { href: "#industries", label: "Solutions", id: "industries" },
+    { href: "/about", label: "About", id: "hero" },
+    { href: "#industries", label: "Industries", id: "industries" },
     { href: "#the-features", label: "Features", id: "the-features" },
     { href: "/pricing", label: "Pricing", id: "pricing" },
     // { href: "#faq", label: "FAQ", id: "faq" },
@@ -247,81 +258,94 @@ export default function Navbar() {
       id="navbar"
       className={`w-full fixed top-0 left-0 z-[100] transition-all duration-300 px-3 sm:px-6 md:px-8 lg:px-12 ${
         pathname !== "/"
-          ? "bg-[#8270EF] backdrop-blur-md border-b border-white/20 shadow-lg py-2.5 sm:py-3"
+          ? "bg-[#8270EF] backdrop-blur-md border-b border-white/20 shadow-lg  sm:py-3"
           : isScrolled
-          ? "bg-primary/90 backdrop-blur-md shadow-xl border-b border-white/20 py-2.5 sm:py-3"
-          : "py-3 sm:py-4"
+            ? "bg-primary/90 backdrop-blur-md shadow-xl border-b border-white/20  sm:py-3"
+            : "py-3 sm:py-4"
       }`}
     >
       {/* DESKTOP 2-STAGE MORPHING EXPANDABLE INDUSTRIES CAPSULE (Increases length first, then height) */}
-      <IndustriesMegaMenu open={isIndustriesOpen} onClose={() => setIsIndustriesOpen(false)} />
+      <IndustriesMegaMenu
+        open={isIndustriesOpen}
+        onClose={() => setIsIndustriesOpen(false)}
+      />
 
       {/* MOBILE FLOATING HEADER */}
-      <div className={`flex md:hidden items-center justify-between w-full backdrop-blur-xl border rounded-2xl px-3.5 py-2 shadow-xl shadow-purple-950/10 ${
-        pathname !== "/"
-          ? "bg-[#8270EF] border-white/25"
-          : "bg-white/15 border-white/25"
-      }`}>
+      <div
+        className={`
+    grid md:hidden grid-cols-[1fr_auto_1fr]  items-center w-full
+    rounded-2xl px-3 py-2
+    backdrop-blur-xl ${isScrolled ? "mt-4": ""}
+    ${pathname !== "/" ? "bg-transparent" : ""}
+  `}
+      >
         {/* Left: Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          id="mobile-menu-btn"
-          aria-label="Toggle navigation menu"
-          className="flex items-center gap-2 text-white hover:text-white/80 active:scale-95 transition-all py-1 px-1 rounded-lg focus:outline-none"
-        >
-          <span className="flex flex-col justify-center gap-1 w-4" id="mobile-menu-bars">
+        <div className="flex justify-start">
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition-all hover:bg-white/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          >
             <span
-              className={`block h-[2px] w-4 bg-white rounded-full transition-all duration-300 ${
-                isMobileMenuOpen ? "rotate-45 translate-y-[3px]" : ""
-              }`}
-            />
-            <span
-              className={`block h-[2px] w-4 bg-white rounded-full transition-all duration-300 ${
-                isMobileMenuOpen ? "-rotate-45 -translate-y-[3px]" : ""
-              }`}
-            />
-          </span>
-          <span id="mobile-menu-text" className="text-sm font-semibold tracking-tight text-white select-none">
-            {isMobileMenuOpen ? "Close" : ""}
-          </span>
-        </button>
+              className="flex flex-col justify-center gap-1 w-[18px]"
+              id="mobile-menu-bars"
+            >
+              <span
+                className={`block h-0.5 w-[18px] rounded-full bg-white transition-all duration-300 ${
+                  isMobileMenuOpen ? "translate-y-[3px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`block h-0.5 w-[18px] rounded-full bg-white transition-all duration-300 ${
+                  isMobileMenuOpen ? "-translate-y-[3px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
 
         {/* Center: Brand Logo */}
-        <Link href="/" className="flex items-center gap-1 group">
-          <div className="w-7 h-7 flex items-center justify-center shrink-0">
+        <Link
+          href="/"
+          className="flex items-center gap-2 group"
+          aria-label="Vinimay home"
+        >
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white p-1">
             <Image
               src="/vinimay_v_logo.png"
-              alt="Vinimay Logo"
-              width={28}
-              height={28}
-              className="w-full h-full object-contain"
+              alt=""
+              width={56}
+              height={56}
+              quality={100}
+              className="h-full w-full object-contain"
             />
           </div>
-          <span className="text-base sm:text-lg font-normal tracking-[0.22em] text-white uppercase font-sans">
-            INIMAY
+          <span className="text-[15px] font-extrabold uppercase tracking-[0.12em] text-white">
+            Vinimay
           </span>
         </Link>
 
         {/* Right: Login Button */}
-        <a
-          href="https://vinimay.sharda.co.in/client-login"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-slate-950 hover:bg-black text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-xl shadow-md transition-all active:scale-95 inline-flex items-center justify-center text-center"
-        >
-          Login
-        </a>
+        <div className="flex justify-end">
+          <a
+            href="https://vinimay.sharda.co.in/client-login"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-9 items-center justify-center rounded-xl bg-slate-950 px-4 text-xs font-bold text-white transition-all hover:bg-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          >
+            Login
+          </a>
+        </div>
       </div>
-
       {/* DESKTOP TOP BAR (md and above) */}
       <div className="hidden md:flex max-w-7xl mx-auto items-center justify-between">
         {/* Brand Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-1.5 group bg-white/90 backdrop-blur-md border border-white rounded-full px-3.5 py-1.5 shadow-sm"
-        >
-          <div className="w-7 h-7 flex items-center justify-center shrink-0">
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-9 h-9 rounded-xl bg-purple-100 overflow-hidden  p-1 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 shadow-sm">
             <Image
               src="/vinimay_v_logo.png"
               alt="Vinimay Logo"
@@ -330,8 +354,8 @@ export default function Navbar() {
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="text-lg font-medium tracking-[0.25em] text-slate-900 uppercase font-sans">
-            INIMAY
+          <span className="text-xl font-bold uppercase tracking-tight text-white">
+            Vinimay
           </span>
         </Link>
 
@@ -435,7 +459,8 @@ export default function Navbar() {
                                   e.preventDefault();
                                   setIsFeaturesHovered(false);
                                   setIsMobileMenuOpen(false);
-                                  if (item.href) navigateWithTransition(item.href);
+                                  if (item.href)
+                                    navigateWithTransition(item.href);
                                 }}
                                 className="group/item flex items-start gap-3 p-3 rounded-xl border border-[#2e2a3d] bg-[#211d2e] hover:border-[#4a4466] hover:bg-[#282336] transition-all text-left w-full cursor-pointer"
                               >
@@ -463,7 +488,9 @@ export default function Navbar() {
                             <button
                               key={item.title}
                               type="button"
-                              onClick={(e) => handleFeatureClick(e, item.cardIndex, item.href)}
+                              onClick={(e) =>
+                                handleFeatureClick(e, item.cardIndex, item.href)
+                              }
                               className="group/item flex items-start gap-3 p-3 rounded-xl border border-[#2e2a3d] bg-[#211d2e] hover:border-[#4a4466] hover:bg-[#282336] transition-all text-left w-full cursor-pointer"
                             >
                               <div
@@ -557,10 +584,15 @@ export default function Navbar() {
         id="mobile-nav"
         data-lenis-prevent
         className={`md:hidden overflow-hidden mt-2 bg-slate-950/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-300 max-h-[85vh] overflow-y-auto ${
-          isMobileMenuOpen ? "opacity-100 py-3" : "!max-h-0 opacity-0 py-0 pointer-events-none"
+          isMobileMenuOpen
+            ? "opacity-100 py-3"
+            : "!max-h-0 opacity-0 py-0 pointer-events-none"
         }`}
       >
-        <div id="mobile-nav-content" className="p-4 sm:p-5 flex flex-col gap-1 text-sm font-semibold text-white/95">
+        <div
+          id="mobile-nav-content"
+          className="p-4 sm:p-5 flex flex-col gap-1 text-sm font-semibold text-white/95"
+        >
           {navLinks.map((link) => {
             const isActive = link.id === "pricing" ? pathname === "/pricing" : effectiveActiveSection === link.id;
 
@@ -573,14 +605,18 @@ export default function Navbar() {
                     onClick={() => setIsMobileIndustriesOpen((prev) => !prev)}
                     className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl hover:bg-white/15 text-white/90 hover:text-white transition-all text-left cursor-pointer"
                   >
-                    <span className="font-semibold text-white/95">{link.label}</span>
+                    <span className="font-semibold text-white/95">
+                      {link.label}
+                    </span>
                     <span className="flex items-center gap-1.5 text-xs text-white/70">
                       <span className="text-[11px] font-medium opacity-80">
                         {isMobileIndustriesOpen ? "Hide" : "12 Solutions"}
                       </span>
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-200 ${
-                          isMobileIndustriesOpen ? "rotate-180 text-white" : "text-white/80"
+                          isMobileIndustriesOpen
+                            ? "rotate-180 text-white"
+                            : "text-white/80"
                         }`}
                       />
                     </span>
@@ -589,7 +625,9 @@ export default function Navbar() {
                   {/* Expanded Mobile Industries Submenu */}
                   {isMobileIndustriesOpen && (
                     <div className="py-1 my-1">
-                      <IndustriesMobileList onNavigate={() => setIsMobileMenuOpen(false)} />
+                      <IndustriesMobileList
+                        onNavigate={() => setIsMobileMenuOpen(false)}
+                      />
                     </div>
                   )}
                 </div>
@@ -605,14 +643,18 @@ export default function Navbar() {
                     onClick={() => setIsMobileFeaturesOpen((prev) => !prev)}
                     className="flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl hover:bg-white/15 text-white/90 hover:text-white transition-all text-left cursor-pointer"
                   >
-                    <span className="font-semibold text-white/95">{link.label}</span>
+                    <span className="font-semibold text-white/95">
+                      {link.label}
+                    </span>
                     <span className="flex items-center gap-1.5 text-xs text-white/70">
                       <span className="text-[11px] font-medium opacity-80">
                         {isMobileFeaturesOpen ? "Hide" : "More"}
                       </span>
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-200 ${
-                          isMobileFeaturesOpen ? "rotate-180 text-white" : "text-white/80"
+                          isMobileFeaturesOpen
+                            ? "rotate-180 text-white"
+                            : "text-white/80"
                         }`}
                       />
                     </span>
@@ -632,7 +674,8 @@ export default function Navbar() {
                                 e.preventDefault();
                                 setIsFeaturesHovered(false);
                                 setIsMobileMenuOpen(false);
-                                if (item.href) navigateWithTransition(item.href);
+                                if (item.href)
+                                  navigateWithTransition(item.href);
                               }}
                               className="flex items-center justify-between px-3 py-2 rounded-xl text-xs text-white/85 hover:text-white hover:bg-white/15 text-left transition-all cursor-pointer"
                             >
@@ -642,7 +685,9 @@ export default function Navbar() {
                                 >
                                   <IconComponent className="w-3.5 h-3.5" />
                                 </span>
-                                <span className="font-medium text-slate-100">{item.title}</span>
+                                <span className="font-medium text-slate-100">
+                                  {item.title}
+                                </span>
                               </div>
                               <span className="text-[10px] text-purple-300 font-bold bg-white/10 px-1.5 py-0.5 rounded">
                                 View Page →
@@ -655,7 +700,9 @@ export default function Navbar() {
                           <button
                             key={item.title}
                             type="button"
-                            onClick={(e) => handleFeatureClick(e, item.cardIndex, item.href)}
+                            onClick={(e) =>
+                              handleFeatureClick(e, item.cardIndex, item.href)
+                            }
                             className="flex items-center justify-between px-3 py-2 rounded-xl text-xs text-white/85 hover:text-white hover:bg-white/15 text-left transition-all cursor-pointer"
                           >
                             <div className="flex items-center gap-3">
@@ -664,7 +711,9 @@ export default function Navbar() {
                               >
                                 <IconComponent className="w-3.5 h-3.5" />
                               </span>
-                              <span className="font-medium text-slate-100">{item.title}</span>
+                              <span className="font-medium text-slate-100">
+                                {item.title}
+                              </span>
                             </div>
                             <span className="text-[10px] text-white/50">
                               Explore
@@ -691,7 +740,9 @@ export default function Navbar() {
                 href={getHref(link.href)}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`px-3.5 py-2.5 rounded-xl hover:bg-white/15 transition-all ${
-                  isActive ? "bg-white/15 text-white font-bold" : "text-white/90 hover:text-white"
+                  isActive
+                    ? "bg-white/15 text-white font-bold"
+                    : "text-white/90 hover:text-white"
                 }`}
               >
                 {link.label}

@@ -11,6 +11,8 @@ import { VENDOR_STACKING_CARDS } from "@/content/stackingCardsData";
 import FeatureTestimonialCard from "@/components/features/FeatureTestimonialCard";
 import FeatureDashboardPreview from "@/components/features/FeatureDashboardPreview";
 import FeatureCtaBanner from "@/components/features/FeatureCtaBanner";
+import ScrollThisSection from "@/components/common/ScrollThisSection";
+import { VelocityMarquee } from "@/components/common/VelocityMarquee";
 
 export const metadata: Metadata = {
   title: "Vendor Management & Supplier Payables – Vinimay",
@@ -59,6 +61,23 @@ export default function VendorsPage() {
           //   />
           // }
         >
+          <ScrollThisSection>
+            <div className="bg-[#1d1953]  text-purple-50   sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+              <VelocityMarquee
+                className="py-6"
+                trackClassName="text-lg font-bold uppercase tracking-tight  sm:text-[110px]"
+              >
+                <span className="pr-10"> Easy </span>
+                <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10">Purchase Orders</span>
+                <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10">  Payment Alerts</span>
+                <span className="pr-10 text-purple-300">→</span>
+              </VelocityMarquee>
+            </div>
+            {/* Section 0: Procurement & Accounts Payable Automation */}
+            <VendorTabsSection />
+          </ScrollThisSection>
           {/* Section 0: Procurement & Accounts Payable Automation */}
           <VendorTabsSection />
 

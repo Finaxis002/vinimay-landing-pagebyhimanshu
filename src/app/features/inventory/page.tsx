@@ -11,6 +11,8 @@ import { INVENTORY_STACKING_CARDS } from "@/content/stackingCardsData";
 import FeatureTestimonialCard from "@/components/features/FeatureTestimonialCard";
 import FeatureDashboardPreview from "@/components/features/FeatureDashboardPreview";
 import FeatureCtaBanner from "@/components/features/FeatureCtaBanner";
+import ScrollThisSection from "@/components/common/ScrollThisSection";
+import { VelocityMarquee } from "@/components/common/VelocityMarquee";
 
 export const metadata: Metadata = {
   title: "Inventory Management & Stock Control – Vinimay",
@@ -59,11 +61,24 @@ export default function InventoryPage() {
           //   />
           // }
         >
-          {/* Section 0: What makes Vinimay Inventory GST Compliant (Reusable Tabs) */}
-          <ComplianceTabsSection
-            title="What makes Vinimay Inventory GST / VAT Compliant"
-            tagline="100% STATUTORY GST/VAT COMPLIANCE"
-          />
+          <ScrollThisSection>
+            <div className="bg-[#1d1953]  text-purple-50  sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+              <VelocityMarquee
+                className="py-6"
+                trackClassName="text-lg sm:text-7xl font-bold uppercase tracking-tighter  sm:text-[110px]"
+              >
+                <span className="pr-10"> Low-Stock Alerts</span>
+                <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10"> Multi-Warehouse Stock </span>
+                <span className="pr-10 text-purple-300">→</span>
+              </VelocityMarquee>
+            </div>
+            {/* Section 0: What makes Vinimay Inventory GST Compliant (Reusable Tabs) */}
+            <ComplianceTabsSection
+              title="What makes Vinimay Inventory GST / VAT Compliant"
+              tagline="100% STATUTORY GST/VAT COMPLIANCE"
+            />
+          </ScrollThisSection>
 
           {/* Section 1: Watch stock move in real time (Inventory Scroll Story) */}
           <InventoryScrollStory />

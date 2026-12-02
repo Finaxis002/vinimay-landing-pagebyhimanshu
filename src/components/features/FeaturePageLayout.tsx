@@ -33,6 +33,9 @@ import {
   Bell,
   ChevronDown,
 } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Reveal } from "../common/Reveal";
+import { ShopCounterIllustration } from "../common/ShopCounterIllustration";
 
 const MODULE_ICONS = [Layers, Cpu, ShieldCheck, Sparkles];
 
@@ -561,7 +564,10 @@ export default function FeaturePageLayout({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
-
+  const pathname = usePathname();
+  console.log("Current Pathname:", pathname);
+  const isFeaturePage = pathname.includes("feature"); // Debugging line to check the current pathname
+  const isAboutPage = pathname.includes("about"); // Debugging line to check the current pathname
   const validChips = (trustChips || []).filter(
     (chip) => chip?.trim().length > 0,
   );
@@ -689,9 +695,10 @@ export default function FeaturePageLayout({
         ref={heroRef}
         className="relative w-full bg-[#F8F6F1] text-stone-950 border-b border-stone-900/10 overflow-hidden"
       >
+        {/* Fixed navbar clearance spacer (no visible strip below #navbar) */}
         <div
           aria-hidden="true"
-          className="w-full h-24 sm:h-18 bg-[#8B77FF] border-b border-[#8B77FF] shadow-[0_8px_24px_-8px_rgba(99,92,183,0.45)] relative z-10"
+          className="w-full h-[68px] md:h-[62px] relative z-10"
         />
 
         <div
@@ -717,7 +724,7 @@ export default function FeaturePageLayout({
                 {badge}
               </span>
             </div>
-
+    {isFeaturePage && (
             <div className="flex items-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-stone-500 shrink-0">
               <span className="hidden sm:inline-flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
@@ -726,6 +733,8 @@ export default function FeaturePageLayout({
               <span className="hidden sm:inline text-stone-400">/</span>
               <span className="text-stone-800 font-semibold">{editionText}</span>
             </div>
+
+    )}
           </div>
 
           {/* 2. Asymmetric Split-Rail Editorial Core */}
@@ -737,7 +746,7 @@ export default function FeaturePageLayout({
               </h1>
 
               {/* Tactile Architectural Module Cards */}
-              {validChips.length > 0 && (
+              {isFeaturePage && validChips.length > 0 && (
                 <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
                   {validChips.map((chip, idx) => {
                     const Icon = MODULE_ICONS[idx % MODULE_ICONS.length];
@@ -769,44 +778,67 @@ export default function FeaturePageLayout({
                   })}
                 </div>
               )}
+
+              {isAboutPage && (
+                <Reveal className="lg:col-span-2 lg:pr-16 mt-3">
+                      <p className="mt-8 max-w-2xl text-lg leading-relaxed text-black/60">
+                    Vinimay helps businesses move from scattered records to one
+                    organized financial workspace. From GST invoices and
+                    inventory to customers, vendors, ledgers, payments,
+                    expenses, reports, and PDFs, every important workflow stays
+                    connected.
+                  </p>
+                </Reveal>
+              )}
             </div>
 
             {/* Right 4 Columns: Editorial Lead + Tactile Action Card */}
-            <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between h-full">
-              <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-stone-900/10 p-7 sm:p-8 shadow-[0_20px_50px_-20px_rgba(139,119,255,0.2)]">
-                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-stone-400 mb-5">
-                  <span>Executive Brief</span>
-                  <span className="text-[#635CB7] font-semibold">● Live</span>
-                </div>
+            {isFeaturePage && (
+              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between h-full">
+                <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-stone-900/10 p-7 sm:p-8 shadow-[0_20px_50px_-20px_rgba(139,119,255,0.2)]">
+                  <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-stone-400 mb-5">
+                    <span>Executive Brief</span>
+                    <span className="text-[#635CB7] font-semibold">● Live</span>
+                  </div>
 
-                {lead && (
-                  <p className="feature-lead-reveal text-[15px] sm:text-base text-stone-700 leading-[1.68] mb-8">
-                    {lead}
-                  </p>
-                )}
+                  {lead && (
+                    <p className="feature-lead-reveal text-[15px] sm:text-base text-stone-700 leading-[1.68] mb-8">
+                      {lead}
+                    </p>
+                  )}
 
-                <div className="flex flex-col gap-3">
-                  <a
-                    href="#content-start"
-                    className="group w-full inline-flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-stone-950 hover:bg-[#635CB7] text-white text-sm font-semibold tracking-tight transition-all duration-300 shadow-[0_12px_28px_-8px_rgba(139,119,255,0.45)] hover:-translate-y-0.5"
-                  >
-                    <span className="text-left">
-                      {ctaLabel || `Explore ${badge} Flow`}
+                  <div className="flex flex-col gap-3">
+                    <a
+                      href="#content-start"
+                      className="group w-full inline-flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-stone-950 hover:bg-[#635CB7] text-white text-sm font-semibold tracking-tight transition-all duration-300 shadow-[0_12px_28px_-8px_rgba(139,119,255,0.45)] hover:-translate-y-0.5"
+                    >
+                      <span className="text-left">
+                        {ctaLabel || `Explore ${badge} Flow`}
+                      </span>
+                      <span className="w-7 h-7 shrink-0 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-0.5">
+                        <ArrowDown className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t border-stone-200/70 flex items-center justify-between text-[11px] text-stone-500">
+                    <span>{briefBottomLeft}</span>
+                    <span className="font-mono font-semibold text-stone-900">
+                      {briefBottomRight}
                     </span>
-                    <span className="w-7 h-7 shrink-0 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-0.5">
-                      <ArrowDown className="w-3.5 h-3.5" />
-                    </span>
-                  </a>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-stone-200/70 flex items-center justify-between text-[11px] text-stone-500">
-                  <span>{briefBottomLeft}</span>
-                  <span className="font-mono font-semibold text-stone-900">
-                    {briefBottomRight}
-                  </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
+
+            
+            {
+              isAboutPage && (
+                <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between h-full">
+                  <ShopCounterIllustration/>
+                </div>
+              )
+            }
           </div>
 
           {/* 3. Optional Screen Mockup Stage */}

@@ -2,8 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  
    allowedDevOrigins: ['192.168.29.131'],
   images: {
+    qualities: [75, 100],
     remotePatterns: [
       {
         protocol: "https",

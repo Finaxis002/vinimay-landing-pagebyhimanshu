@@ -283,7 +283,7 @@ export default function GstInvoiceStory({
     <section
       id="invoice-story"
       aria-labelledby="story-title"
-      className={`relative w-full bg-slate-50/70 border-t border-slate-200/80 ${className}`}
+      className={`relative w-full bg-slate-50 border-t border-slate-200/80 ${className}`}
     >
       <style>{`
         @keyframes vm-stamp{0%{opacity:0;transform:scale(2.4) rotate(-24deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}

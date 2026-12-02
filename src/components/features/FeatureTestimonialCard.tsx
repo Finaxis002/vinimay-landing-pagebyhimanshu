@@ -26,7 +26,7 @@ export default function FeatureTestimonialCard({
     : authorRole;
 
   return (
-    <section className="w-full py-16 sm:py-20 lg:py-24 relative">
+    <section className="w-full py-16 bg-white sm:py-20 lg:py-24 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end gap-8 lg:gap-14 xl:gap-16">
           {/* Left Column: Opening Quote Mark & Wide Proportional Quote */}

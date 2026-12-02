@@ -11,6 +11,8 @@ import { CUSTOMER_STACKING_CARDS } from "@/content/stackingCardsData";
 import FeatureTestimonialCard from "@/components/features/FeatureTestimonialCard";
 import FeatureDashboardPreview from "@/components/features/FeatureDashboardPreview";
 import FeatureCtaBanner from "@/components/features/FeatureCtaBanner";
+import { VelocityMarquee } from "@/components/common/VelocityMarquee";
+import ScrollThisSection from "@/components/common/ScrollThisSection";
 
 export const metadata: Metadata = {
   title: "Customer Management & CRM – Vinimay",
@@ -59,8 +61,22 @@ export default function CustomersPage() {
           //   />
           // }
         >
-          {/* Section 0: Centralized CRM & Khata Governance */}
+            <ScrollThisSection>
+                      <div className="bg-[#1d1953]  text-purple-50  sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+                        <VelocityMarquee
+                          className="py-6"
+                          trackClassName="text-lg  font-bold uppercase tracking-tighter sm:text-[110px]"
+                        >
+                          <span className="pr-10">Receivables</span>
+                          <span className="pr-10 text-purple-300">→</span>
+                          <span className="pr-10">Ledger Tracking</span>
+                          <span className="pr-10 text-purple-300">→</span>
+                        </VelocityMarquee>
+                      </div>
+                       {/* Section 0: Centralized CRM & Khata Governance */}
           <CustomerTabsSection />
+                    </ScrollThisSection>
+        
 
           {/* Section 1: Customer Lifecycle & Profile Scroll Story */}
           <CustomerScrollStory />

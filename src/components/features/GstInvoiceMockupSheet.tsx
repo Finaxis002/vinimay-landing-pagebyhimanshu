@@ -107,18 +107,18 @@ export default function GstInvoiceMockupSheet({
       {/* Invoice Sheet Body */}
       <div className="relative flex-1 p-3 sm:p-3.5 border border-zinc-200 bg-white text-zinc-900 flex flex-col justify-between overflow-hidden text-[10px] leading-tight select-text ">
         {/* Step Badge */}
-        <div className="mb-1.5 p-1 px-2.5 rounded-md bg-emerald-50 border border-emerald-300 flex items-center justify-between text-[9px] text-emerald-900 ">
+        <div className="mb-1.5 p-1 px-2 sm:px-2.5 rounded-md bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-1 text-[9px] text-emerald-900">
           <div className="flex items-center gap-1.5 font-bold">
-            <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="size-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
             <span>Step 3: Print Ready · A4 Laser &amp; 2&quot;/3&quot; Thermal Format</span>
           </div>
-          <span className="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-emerald-800">
+          <span className="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200 text-emerald-800 shrink-0">
             Rule 46 Compliant
           </span>
         </div>
 
         {/* Company Header */}
-        <div className="pb-2 border-b border-zinc-200 flex items-start justify-between">
+        <div className="pb-2 border-b border-zinc-200 flex flex-wrap items-start justify-between gap-2">
           <div>
             <h4 className="text-base sm:text-lg font-black text-[#0088CC] tracking-tight">
               Vinimay Technologies Pvt. Ltd.
@@ -212,7 +212,8 @@ export default function GstInvoiceMockupSheet({
             </div>
           )}
 
-          <table className="w-full text-left text-[9px]">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[460px] text-left text-[9px]">
             <thead className="bg-[#E0F2FE] border-b border-[#0088CC]/40 text-[#0369A1] font-bold">
               <tr>
                 <th className="py-1 px-1.5 text-center w-7 border-r border-[#0088CC]/30">Sr.</th>
@@ -275,6 +276,7 @@ export default function GstInvoiceMockupSheet({
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         {/* Total In Words */}
