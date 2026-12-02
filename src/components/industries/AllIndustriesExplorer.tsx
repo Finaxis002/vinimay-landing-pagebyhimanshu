@@ -45,13 +45,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Transportation & Freight",
     category: "logistics",
     categoryLabel: "Logistics & Fleet",
-    badge: "TRIP SHEETS",
+    badge: "Trip billing",
     badgeColor: "bg-indigo-100 text-indigo-800 border-indigo-200",
     icon: Truck,
     accentColor: "indigo",
-    tags: "TRIP SHEETS • DIESEL • FASTAG • RCM 5%",
+    tags: "TRIPS / FREIGHT / EXPENSES",
     description:
-      "Manage trip sheets, highway routes, vehicle diesel logs, driver allowances, and statutory SAC 996511 RCM freight invoicing.",
+      "Record trip, route, cargo and freight details, then prepare customer invoices for transport services.",
     image:
       "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&auto=format&fit=crop&q=80",
   },
@@ -61,13 +61,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Marble, Granite & Tiles",
     category: "production",
     categoryLabel: "Materials & Stones",
-    badge: "SQ. FT. CALC",
+    badge: "Slab billing",
     badgeColor: "bg-teal-100 text-teal-800 border-teal-200",
     icon: Layers,
     accentColor: "teal",
-    tags: "SLAB SIZES • SQ. FT. CALC • TRUCK NO",
+    tags: "SLAB SIZES / AREA / INVOICES",
     description:
-      "Multi-row slab size entries (Length × Width in inches or feet) with instant square footage calculation, transport details, and GST.",
+      "Enter slab dimensions and quantities, review area-based amounts, and include delivery details on the customer invoice.",
     image:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=80",
   },
@@ -77,13 +77,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Courier & Parcel Delivery",
     category: "logistics",
     categoryLabel: "Logistics & Fleet",
-    badge: "VOLUMETRIC WT",
+    badge: "Courier billing",
     badgeColor: "bg-blue-100 text-blue-800 border-blue-200",
     icon: Package,
     accentColor: "blue",
-    tags: "SENDER & RECEIVER • L × W × H • SAC 996812",
+    tags: "BOOKINGS / PARCELS / CUSTOMER BILLS",
     description:
-      "Automated volumetric weight calculation (L × W × H cm), complete sender & receiver profiles, docket charges, and WhatsApp billing.",
+      "Keep sender, recipient, parcel and charge details together for each courier booking and invoice.",
     image:
       "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&auto=format&fit=crop&q=80",
   },
@@ -93,13 +93,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Tours & Travel Operators",
     category: "logistics",
     categoryLabel: "Logistics & Fleet",
-    badge: "TOUR PACKAGES",
+    badge: "Travel billing",
     badgeColor: "bg-purple-100 text-purple-800 border-purple-200",
     icon: Plane,
     accentColor: "purple",
-    tags: "ODOMETER • FIXED + KM • TOLLS • SAC 9985",
+    tags: "ROUTES / VEHICLES / TRIP CHARGES",
     description:
-      "Tour itineraries, vehicle booking sheets, start/end odometer readings, extra km/hr charges, driver allowances, and 5% tour operator GST.",
+      "Organize travel dates, routes, vehicle details and trip charges before preparing a customer invoice.",
     image:
       "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&auto=format&fit=crop&q=80",
   },
@@ -109,13 +109,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Manufacturing & Assembly",
     category: "production",
     categoryLabel: "Materials & Stones",
-    badge: "BOM & PRODUCTION",
+    badge: "BOM & production",
     badgeColor: "bg-rose-100 text-rose-800 border-rose-200",
     icon: Factory,
     accentColor: "rose",
-    tags: "BILL OF MATERIALS • BATCH RUNS • COSTING",
+    tags: "MATERIALS / PRODUCTION / STOCK",
     description:
-      "Create finished products via Bill of Materials (BOM), automate raw materials batch deductions with shortage warnings, and track true landed unit costs.",
+      "Define product materials, record production quantities, and keep raw-material and finished-goods inventory connected.",
     image:
       "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&auto=format&fit=crop&q=80",
   },
@@ -125,13 +125,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Real Estate & Builders",
     category: "services",
     categoryLabel: "Hospitality & Services",
-    badge: "RERA COMPLIANT",
+    badge: "Property billing",
     badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
     icon: Building2,
     accentColor: "amber",
-    tags: "TOWERS & FLATS • CARPET AREA • RERA 5%",
+    tags: "PROPERTY / BUYER / TRANSACTIONS",
     description:
-      "Manage residential & commercial projects, towers, floor units, carpet area rate/sqft, statutory RERA registration numbers, and 5% construction GST.",
+      "Keep property and buyer information with transaction, payment and billing records.",
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=80",
   },
@@ -141,13 +141,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Restaurant & Cafe POS",
     category: "services",
     categoryLabel: "Hospitality & Services",
-    badge: "KOT & TABLE POS",
+    badge: "Restaurant billing",
     badgeColor: "bg-orange-100 text-orange-800 border-orange-200",
     icon: UtensilsCrossed,
     accentColor: "orange",
-    tags: "TABLE STATUS • KOT TICKETS • RECIPES",
+    tags: "MENU ITEMS / SALES / BILLS",
     description:
-      "Live table grid status, wireless kitchen order tickets (KOT), real-time recipe ingredient inventory deductions, and 5% restaurant GST billing.",
+      "Record food and beverage sales, create customer bills, and keep product and transaction details organized.",
     image:
       "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80",
   },
@@ -157,13 +157,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Gyms & Fitness Centers",
     category: "services",
     categoryLabel: "Hospitality & Services",
-    badge: "MEMBER CODE",
+    badge: "Membership billing",
     badgeColor: "bg-teal-100 text-teal-800 border-teal-200",
     icon: Dumbbell,
     accentColor: "teal",
-    tags: "SHORT CODE CHECK-IN • MEMBER ID • EXPIRY",
+    tags: "MEMBERS / PLANS / PAYMENTS",
     description:
-      "Rapid 4-digit short member code punch terminal, automated membership expiry alerts, trainer session payouts, and WhatsApp renewals.",
+      "Organize member and plan details, record payments, and prepare bills for memberships and fitness services.",
     image:
       "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&auto=format&fit=crop&q=80",
   },
@@ -173,13 +173,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Kirana & Grocery Retail",
     category: "retail",
     categoryLabel: "Retail & Commerce",
-    badge: "0.3s BARCODE POS",
+    badge: "Grocery billing",
     badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
     icon: ShoppingBasket,
     accentColor: "emerald",
-    tags: "BARCODE SCAN • UDHAAR KHATA • SPLIT PAY",
+    tags: "ITEMIZED BILLS / PRODUCTS / CUSTOMER RECORDS",
     description:
-      "Lightning-speed 0.3s barcode gun checkout, customer Udhaar Khata ledger balance tracking, split payment (Cash + UPI QR), and thermal receipts.",
+      "Create itemized grocery bills, record purchases and product quantities, and review customer balances.",
     image:
       "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80",
   },
@@ -189,13 +189,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Wholesale & B2B Trading",
     category: "retail",
     categoryLabel: "Retail & Commerce",
-    badge: "B2B WHOLESALE",
+    badge: "Wholesale billing",
     badgeColor: "bg-violet-100 text-violet-800 border-violet-200",
     icon: ArrowLeftRight,
     accentColor: "violet",
-    tags: "CREDIT LIMIT • NET 30 • RULE 46 GST",
+    tags: "GST BILLS / PURCHASES / PARTY RECORDS",
     description:
-      "B2B sales invoices, customer credit term enforcement (Net 30/60), live ledger accounting, multi-slab wholesale pricing, and Rule 46 E-Invoice QR.",
+      "Create customer sales bills, record supplier purchases, and keep product and party records organized.",
     image:
       "https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&auto=format&fit=crop&q=80",
   },
@@ -205,13 +205,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "Professional & Repair Services",
     category: "services",
     categoryLabel: "Hospitality & Services",
-    badge: "JOB CARDS",
+    badge: "Service billing",
     badgeColor: "bg-cyan-100 text-cyan-800 border-cyan-200",
     icon: Wrench,
     accentColor: "cyan",
-    tags: "SAC 9987 • SPARE PARTS • AMC BILLING",
+    tags: "SERVICES / CHARGES / INVOICES",
     description:
-      "Create job cards for maintenance & repair, bill labor hours under statutory SAC 9987 alongside spare parts (HSN), and handle annual AMC contracts.",
+      "Record services and related charges, then prepare customer invoices with the transaction details.",
     image:
       "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&auto=format&fit=crop&q=80",
   },
@@ -221,13 +221,13 @@ const ALL_INDUSTRIES: IndustryCardItem[] = [
     title: "General Business & Retail",
     category: "retail",
     categoryLabel: "Retail & Commerce",
-    badge: "ALL-IN-ONE",
+    badge: "Business billing",
     badgeColor: "bg-purple-100 text-purple-800 border-purple-200",
     icon: Store,
     accentColor: "purple",
-    tags: "RETAIL POS • INVENTORY • GST INVOICING",
+    tags: "BILLING / STOCK / BUSINESS RECORDS",
     description:
-      "All-in-one counter sales, product & service catalog, inventory tracking, customer ledgers, and zero-setup GST/non-GST billing for any business.",
+      "Bring invoicing, product records, purchases, customer balances and business reports together.",
     image:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&auto=format&fit=crop&q=80",
   },
@@ -262,14 +262,14 @@ export default function AllIndustriesExplorer() {
             Find Your Trade. Start Free.
           </ArcHeading>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Every trade vertical comes with pre-configured GST/SAC rates, specialized entry forms, and hardware support ready on day one.
+            Explore industry-specific workflows for billing, inventory, purchases and customer records. Open a solution to see how its business transactions can be organized in Vinimay.
           </p>
         </div>
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-14">
           {[
-            { id: "all", label: "All 12+ Verticals" },
+            { id: "all", label: "All Solutions" },
             { id: "logistics", label: "Fleet & Transport" },
             { id: "production", label: "Manufacturing & Stone" },
             { id: "retail", label: "Retail & Kirana" },
@@ -350,7 +350,7 @@ export default function AllIndustriesExplorer() {
             Don&apos;t see your exact business type listed?
           </h3>
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto mb-6">
-            Vinimay&apos;s modular setup allows you to combine product tracking, services, custom tax fields, and barcode scanners for any custom business workflow.
+            Explore the general business solution for billing, product records and customer accounts, or contact us to discuss whether Vinimay supports your workflow.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link

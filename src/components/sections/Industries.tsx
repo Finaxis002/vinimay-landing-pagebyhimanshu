@@ -20,6 +20,7 @@ import {
   MapPin,
   Layers,
   CheckCircle2,
+  Package,
   type LucideIcon,
 } from "lucide-react";
 import ArcHeading from "@/components/common/ArcHeading";
@@ -49,11 +50,11 @@ const INDUSTRIES: IndustryConfig[] = [
   {
     id: "restaurant",
     num: "01",
-    title: "Restaurants & Cafes",
-    badge: "Dining & Kitchen OS",
+    title: "Restaurant & Cafe Billing Software",
+    badge: "RESTAURANT POS & KITCHEN OS",
     description:
-      "Table layout, live POS, kitchen order tickets, Zomato & Swiggy sync, and automatic recipe-based stock deduction.",
-    ctaLabel: "Explore Kitchen Solutions",
+      "Fast table billing, thermal KOT printing, and automated recipe-based inventory deduction.",
+    ctaLabel: "Explore Restaurant POS →",
     href: "/industries/restaurant",
     accent: "#7c3aed",
     accentBg: "bg-purple-50",
@@ -66,11 +67,11 @@ const INDUSTRIES: IndustryConfig[] = [
   {
     id: "gyms",
     num: "02",
-    title: "Gyms & Fitness Clubs",
-    badge: "Memberships & Access",
+    title: "Gym & Fitness Club Management",
+    badge: "GYM & MEMBERSHIP SOFTWARE",
     description:
-      "Automated recurring billing, lead pipeline tracking, trainer commissions, and instant short-code front-desk attendance.",
-    ctaLabel: "Explore Fitness Suite",
+      "Automate membership renewals, recurring GST invoices, member check-ins, lead tracking, and trainer commissions.",
+    ctaLabel: "Explore Gym Software →",
     href: "/industries/gyms",
     accent: "#db2777",
     accentBg: "bg-pink-50",
@@ -83,11 +84,11 @@ const INDUSTRIES: IndustryConfig[] = [
   {
     id: "kirana",
     num: "03",
-    title: "Shops & Traders",
-    badge: "High-Speed Retail POS",
+    title: "Retail & Kirana Billing Software",
+    badge: "RETAIL & WHOLESALE POS",
     description:
-      "0.3-second barcode GST billing, real-time low-stock alerts, rapid purchase entries, and party-wise credit ledgers.",
-    ctaLabel: "Explore Retail Billing",
+      "Fast barcode billing, low-stock alerts, purchase entries, WhatsApp invoices, and party-wise ledger tracking.",
+    ctaLabel: "Explore Retail Billing →",
     href: "/industries/kirana",
     accent: "#059669",
     accentBg: "bg-emerald-50",
@@ -100,11 +101,11 @@ const INDUSTRIES: IndustryConfig[] = [
   {
     id: "transportation",
     num: "04",
-    title: "Transport & Logistics",
-    badge: "Fleet & E-Way Suite",
+    title: "Transport, Travels & Trip Billing",
+    badge: "FLEET & TRIP BILLING",
     description:
-      "Manage vehicles, drivers, LR/bilti trip sheets, GST freight invoicing, and per-trip diesel, FASTag, and toll expenses.",
-    ctaLabel: "Explore Route & Trips",
+      "Manage fleet trips, From–To passenger or freight routes, fixed + per-km pricing, driver & fuel expenses, and GST e-way bills.",
+    ctaLabel: "Explore Fleet & Trips →",
     href: "/industries/transportation",
     accent: "#2563eb",
     accentBg: "bg-blue-50",
@@ -112,16 +113,16 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-blue-700",
     glowGradient: "from-blue-500/12 via-sky-500/5 to-transparent",
     icon: Truck,
-    highlights: ["Live Trip Profitability", "Instant LR / Bilti & E-Way", "Diesel & Toll Settlement"],
+    highlights: ["Route & Trip Sheets", "Fixed + Per-Km Billing", "Diesel, Toll & E-Way"],
   },
   {
     id: "manufacturing",
     num: "05",
-    title: "Manufacturing",
-    badge: "BOM & Production",
+    title: "Manufacturing & Production",
+    badge: "BOM & PRODUCTION",
     description:
-      "Multi-level bill of materials, batch production orders, scrap variance tracking, and exact unit landed cost calculation.",
-    ctaLabel: "Explore BOM & Batches",
+      "Track Bill of Materials (BOM), raw material consumption, batch production logs, and finished-goods stock costing.",
+    ctaLabel: "Explore Manufacturing ERP →",
     href: "/industries/manufacturing",
     accent: "#d97706",
     accentBg: "bg-amber-50",
@@ -129,16 +130,16 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-amber-700",
     glowGradient: "from-amber-500/12 via-orange-500/5 to-transparent",
     icon: Factory,
-    highlights: ["Auto Raw-Stock Deduction", "Scrap & Wastage Control", "Real-Time Landed Cost"],
+    highlights: ["Auto Raw-Stock Deduction", "Batch Production Logs", "Real-Time Landed Cost"],
   },
   {
     id: "properties",
     num: "06",
-    title: "Property & Rentals",
-    badge: "Leases & Utilities",
+    title: "Real Estate & Property Billing",
+    badge: "REAL ESTATE & UNIT MATRIX",
     description:
-      "Manage commercial & residential units, tenant leases, automated monthly GST rent invoices, and metered utility billing.",
-    ctaLabel: "Explore Property Suite",
+      "Manage projects, floor-by-floor unit availability, booking proformas, and GST invoices with automatic inventory sync.",
+    ctaLabel: "Explore Property Suite →",
     href: "/industries/properties",
     accent: "#0891b2",
     accentBg: "bg-cyan-50",
@@ -146,7 +147,24 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-cyan-700",
     glowGradient: "from-cyan-500/12 via-sky-500/5 to-transparent",
     icon: Building2,
-    highlights: ["Recurring Lease Invoicing", "Metered Utility Calculation", "Scheduled WhatsApp Receipts"],
+    highlights: ["Visual Unit Matrix", "Floor Layout Cloning", "Booking & GST Invoices"],
+  },
+  {
+    id: "courier",
+    num: "07",
+    title: "Courier & Parcel Billing Software",
+    badge: "VOLUMETRIC & PARCEL POS",
+    description:
+      "Calculate L × W × H volumetric weight automatically, capture sender-receiver details, and send SAC 996812 GST bills on WhatsApp.",
+    ctaLabel: "Explore Courier Billing →",
+    href: "/industries/courier",
+    accent: "#4f46e5",
+    accentBg: "bg-indigo-50",
+    accentBorder: "border-indigo-200",
+    accentText: "text-indigo-700",
+    glowGradient: "from-indigo-500/12 via-violet-500/5 to-transparent",
+    icon: Package,
+    highlights: ["Auto Volumetric Weight", "Sender & Receiver Logs", "SAC 996812 GST"],
   },
 ];
 
@@ -384,44 +402,78 @@ function IndustryStagePreview({ idx }: { idx: number }) {
         </div>
       );
 
-    default:
+    case 5:
       return (
         <div className="space-y-4">
           <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-xs">
             <div className="flex items-center gap-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
               <div>
-                <p className="font-bold text-slate-900">Tower B • Commercial Suite 402</p>
-                <p className="text-[11px] text-slate-500">Tenant: Apex Advisory LLP</p>
+                <p className="font-bold text-slate-900">Tower B • Unit 402 (3BHK)</p>
+                <p className="text-[11px] text-slate-500">1,480 sq. ft. • Booking Contract</p>
               </div>
             </div>
             <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 font-mono text-[11px] font-bold text-cyan-800">
-              Active Lease
+              Booked
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5">
-              <span className="block text-[10px] font-semibold uppercase text-slate-400">
-                Monthly GST Rent
-              </span>
-              <span className="mt-1 block font-mono text-base font-black text-emerald-700">
-                ₹65,000 / mo
-              </span>
+          <div className="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 py-2.5 text-emerald-700">
+              12 Available
             </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white p-3.5">
-              <span className="block text-[10px] font-semibold uppercase text-slate-400">
-                Sub-Meter Utilities
-              </span>
-              <span className="mt-1 block font-mono text-base font-black text-slate-800">
-                340 kWh
-              </span>
+            <div className="rounded-xl border border-amber-200 bg-amber-50 py-2.5 text-amber-700">
+              8 Booked
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-100 py-2.5 text-slate-700">
+              24 Sold
             </div>
           </div>
 
           <div className="flex items-center justify-between rounded-xl border border-cyan-200 bg-cyan-50/80 px-4 py-2.5 text-xs">
-            <span className="font-semibold text-cyan-950">Auto WhatsApp Rent Invoice</span>
-            <span className="font-mono font-bold text-emerald-700">Scheduled • 1st of Mo</span>
+            <span className="font-semibold text-cyan-950">Proforma → GST Tax Invoice</span>
+            <span className="font-mono font-bold text-emerald-700">Inventory Synced ✓</span>
+          </div>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <Package className="h-4 w-4 text-indigo-600" />
+              <span>Docket #COUR-2026 • SAC 996812</span>
+            </div>
+            <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 font-mono text-[11px] font-bold text-indigo-700">
+              3.2 kg Vol.
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3">
+              <span className="block text-[10px] font-semibold uppercase text-slate-400">
+                Sender
+              </span>
+              <span className="mt-0.5 block font-bold text-slate-900">
+                Apex Traders, Delhi
+              </span>
+            </div>
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3">
+              <span className="block text-[10px] font-semibold uppercase text-slate-400">
+                Receiver
+              </span>
+              <span className="mt-0.5 block font-bold text-slate-900">
+                Kiran Retail, Pune
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50/80 px-4 py-2.5 text-xs">
+            <span className="font-semibold text-indigo-950">
+              Dimensions: 40 × 30 × 13 cm (L×W×H)
+            </span>
+            <span className="font-mono font-bold text-emerald-700">WhatsApp Sent ✓✓</span>
           </div>
         </div>
       );
@@ -441,8 +493,6 @@ export default function Industries() {
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const activeIdxRef = useRef<number>(0);
   const transitionLockRef = useRef<number>(0);
-  const isScrollingRef = useRef<boolean>(false);
-  const scrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeIndustry = INDUSTRIES[activeIdx];
   const ActiveIcon = activeIndustry.icon;
@@ -459,23 +509,6 @@ export default function Industries() {
     setDirection(nextIdx > current ? 1 : -1);
     activeIdxRef.current = nextIdx;
     setActiveIdx(nextIdx);
-  }, []);
-
-  // Track active user scroll so accidental pointer hover doesn't fight ScrollTrigger
-  useEffect(() => {
-    const onScroll = () => {
-      isScrollingRef.current = true;
-      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-      scrollTimeoutRef.current = setTimeout(() => {
-        isScrollingRef.current = false;
-      }, 150);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-    };
   }, []);
 
   // Scroll-driven synchronization with fixed-height rows (zero layout shift)
@@ -570,23 +603,23 @@ export default function Industries() {
         className={`pointer-events-none absolute inset-0 bg-linear-to-br ${activeIndustry.glowGradient} transition-all duration-700`}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
         {/* Clean Editorial Header */}
         <header className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-purple-200/80 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-purple-700 shadow-2xs">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-600" />
-            <span>Built For Every Sector</span>
+            <span>BUILT FOR EVERY INDUSTRY</span>
           </div>
 
           <ArcHeading
             as="h2"
             className="mb-4 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl"
           >
-            Why You Should Choose VINIMAY?
+            Free GST Billing &amp; POS Software Built for Your Business
           </ArcHeading>
 
           <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-500 sm:text-lg">
-            Because we engineered tailored workflows for every business model—in any country, at zero cost.
+            Flexible GST &amp; tax billing, inventory, and accounting built for every business model and trade worldwide—100% free forever.
           </p>
         </header>
 
@@ -605,7 +638,7 @@ export default function Industries() {
                     rowRefs.current[idx] = el;
                   }}
                   onMouseEnter={() => {
-                    if (!isScrollingRef.current) transitionTo(idx);
+                    transitionTo(idx);
                   }}
                   onClick={() => transitionTo(idx)}
                   className={`group relative cursor-pointer overflow-hidden rounded-3xl border p-6 transition-all duration-500 sm:p-7 ${
@@ -626,10 +659,10 @@ export default function Industries() {
                   />
 
                   {/* Top Row */}
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
+                  <div className="flex items-start justify-between gap-3 sm:items-center">
+                    <div className="flex min-w-0 items-center gap-3.5">
                       <span
-                        className={`font-mono text-xs font-bold tracking-wider transition-colors duration-300 ${
+                        className={`shrink-0 font-mono text-xs font-bold tracking-wider transition-colors duration-300 ${
                           isActive ? item.accentText : "text-slate-400"
                         }`}
                       >
@@ -645,9 +678,9 @@ export default function Industries() {
                       </h3>
                     </div>
 
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex shrink-0 items-center gap-2.5">
                       <span
-                        className={`hidden rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 sm:inline-block ${
+                        className={`hidden whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors duration-300 sm:inline-block ${
                           isActive
                             ? `${item.accentBg} ${item.accentBorder} ${item.accentText}`
                             : "border-slate-200 bg-slate-100/80 text-slate-500"
@@ -656,15 +689,20 @@ export default function Industries() {
                         {item.badge}
                       </span>
 
-                      <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      <Link
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Explore ${item.title}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 group-hover:rotate-25 ${
                           isActive
                             ? "rotate-0 border-slate-900 bg-slate-900 text-white"
                             : "-rotate-45 border-slate-200 bg-white text-slate-400 group-hover:border-slate-300 group-hover:text-slate-700"
                         }`}
                       >
                         <ArrowUpRight className="h-4 w-4" />
-                      </span>
+                      </Link>
                     </div>
                   </div>
 
@@ -731,7 +769,7 @@ export default function Industries() {
                 </div>
 
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors duration-300 ${activeIndustry.accentBg} ${activeIndustry.accentBorder} ${activeIndustry.accentText}`}
+                  className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors duration-300 ${activeIndustry.accentBg} ${activeIndustry.accentBorder} ${activeIndustry.accentText}`}
                 >
                   <ActiveIcon className="h-3.5 w-3.5" />
                   <span>{activeIndustry.badge}</span>
@@ -754,7 +792,7 @@ export default function Industries() {
               <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-[11px] font-semibold text-slate-400">
-                    {activeIndustry.num} / 06
+                    {activeIndustry.num} / 0{INDUSTRIES.length}
                   </span>
                   <div className="flex items-center gap-1.5">
                     {INDUSTRIES.map((ind, i) => (

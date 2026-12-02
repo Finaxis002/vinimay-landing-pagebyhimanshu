@@ -117,10 +117,10 @@ export const INDUSTRY_BLOGS: Record<string, IndustryBlogsGroup> = {
   },
   "marbles": {
     "badge": "Marble, Granite & Tiles",
-    "title": "Stock Control, Slab Invoicing & Delivery Challans",
+    "title": "Guides to Slab Billing, Stock & Delivery",
     "buttonText": "View inventory blogs",
     "buttonHref": "https://vinimay.sharda.co.in/blogs?category=Inventory+Management",
-    "description": "Guides on E-Way bill generation, stock movement tracking, delivery challans, and product-wise sales reports for stone dealers.",
+    "description": "Practical guides to slab billing, stone stock, delivery challans, and product-wise sales reports.",
     "cards": [
       {
         "id": "can-billing-software-generate-e-way-bills",
@@ -956,11 +956,11 @@ export const INDUSTRY_BLOGS: Record<string, IndustryBlogsGroup> = {
     ]
   },
   "general": {
-    "badge": "Accounting & Free Software",
-    "title": "Business Accounting, Excel Migration & Automation",
+    "badge": "Business Guides",
+    "title": "Guides to Billing, Stock & Business Accounts",
     "buttonText": "View all Vinimay blogs",
     "buttonHref": "https://vinimay.sharda.co.in/blogs?category=General",
-    "description": "Essential guides from the Vinimay knowledge base on transitioning from spreadsheets to automated free software.",
+    "description": "Practical guides to invoicing, inventory, customer balances, and everyday business accounting.",
     "cards": [
       {
         "id": "can-free-accounting-software-replace-excel-for-bookkeeping",
@@ -1025,7 +1025,7 @@ export const INDUSTRY_BLOGS: Record<string, IndustryBlogsGroup> = {
       {
         "id": "what-is-ledger-management",
         "tag": "LEDGER KHATA",
-        "title": "What Is Ledger Management and Why Does It Matter for Small Businesses?",
+        "title": "What Is Ledger Management and Why Does It Matter?",
         "summary": "Confused by \"ledger management\" as a software feature? Here's a clear, practical explanation of what it does and why it...",
         "readTime": "5 min read",
         "linkText": "Read article",

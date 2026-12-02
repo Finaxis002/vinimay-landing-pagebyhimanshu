@@ -583,68 +583,68 @@ type Step = {
 const STEPS: Step[] = [
   {
     tab: "Step 1: Set Up Business",
-    label: "Step 1 of 5 • Sign up, then add your business, products, services and customers.",
+    label: "Step 1 of 5 • Create your free cloud account, add GSTIN, products, and logo.",
     title: "Sign Up & Set Up",
-    desc: "Create your account on web or desktop, then add your business details, products, services and customers. Pick an invoice template and add your logo.",
+    desc: "Create your free cloud account in seconds, add your GSTIN, products, and customers, and pick a custom invoice template with your logo.",
     gradient: "bg-gradient-to-br from-[#8b5cf6] via-[#7c3aed] to-[#6d28d9]",
     shadow: "shadow-[0_20px_50px_-12px_rgba(139,92,246,0.25)]",
-    rowA: ["Account", "✔ Created"],
-    rowB: ["Business, Products & Logo", "✔ Added"],
+    rowA: ["Free Cloud Account", "✓ Created"],
+    rowB: ["GSTIN, Stock & Logo", "✓ Added"],
     rowAColor: "text-emerald-300",
     rowBColor: "text-purple-200",
     next: "Next: Add Your Team",
   },
   {
     tab: "Step 2: Team & Permissions",
-    label: "Step 2 of 5 • Add employees and choose exactly what each person can do.",
+    label: "Step 2 of 5 • Create separate logins for staff and accountants with role-based access.",
     title: "Add Team & Permissions",
-    desc: "Create employee accounts give them  their own login and panel. Role-based access lets someone create transactions without being able to delete them or manage inventory.",
+    desc: "Create separate logins for staff and accountants. Role-based access lets cashiers generate bills without editing stock or viewing profit reports.",
     gradient: "bg-gradient-to-br from-[#34d399] via-[#10b981] to-[#059669]",
     shadow: "shadow-[0_20px_50px_-12px_rgba(16,185,129,0.25)]",
-    rowA: ["Create Transactions", "✔ Allowed"],
-    rowB: ["Delete / Manage Inventory", "✘ Blocked"],
+    rowA: ["Create GST Invoices", "✓ Allowed"],
+    rowB: ["Delete / Edit Inventory", "✕ Blocked"],
     rowAColor: "text-emerald-200",
     rowBColor: "text-rose-200",
     next: "Next: Create Invoices",
   },
   {
     tab: "Step 3: Create Invoices",
-    label: "Step 3 of 5 • Generate professional invoices from your templates.",
-    title: "Create Invoices",
-    desc: "Generate professional invoices from your templates. Track sales and manage products, services and inventory from one dashboard.",
+    label: "Step 3 of 5 • Generate GST bills, e-way bills, and thermal POS receipts in seconds.",
+    title: "Create GST Invoices",
+    desc: "Generate GST bills, e-way bills, and thermal POS receipts in seconds. Share PDF invoices on WhatsApp and auto-update stock levels.",
     gradient: "bg-gradient-to-br from-[#f472b6] via-[#ec4899] to-[#db2777]",
     shadow: "shadow-[0_20px_50px_-12px_rgba(236,72,153,0.25)]",
-    rowA: ["Invoice #0842", "✔ Generated"],
-    rowB: ["Template", "Your Brand Applied"],
+    rowA: ["GST Invoice & E-Way Bill", "✓ Generated"],
+    rowB: ["WhatsApp PDF & Stock", "✓ Updated"],
     rowAColor: "text-emerald-200",
     rowBColor: "text-pink-100",
-    next: "Next: Work Offline",
+    next: "Next: Track Inventory",
   },
   {
-    tab: "Step 4: Work Offline",
-    label: "Step 4 of 5 • No internet? The desktop app keeps working as usual.",
-    title: "Keep Working Offline",
-    desc: "If the internet goes down, the desktop app keeps running. Create invoices and record transactions with no interruption to your business.",
+    tab: "Step 4: Track Inventory",
+    label: "Step 4 of 5 • Record purchase bills, track live stock, and get low-stock alerts.",
+    title: "Manage Stock & Purchases",
+    desc: "Record purchase bills, track live batch or item-wise stock across godowns, and get instant low-stock alerts before you run out.",
     gradient: "bg-gradient-to-br from-[#fbbf24] via-[#f59e0b] to-[#d97706]",
     shadow: "shadow-[0_20px_50px_-12px_rgba(245,158,11,0.25)]",
-    rowA: ["Internet", "✘ Offline"],
-    rowB: ["Desktop App", "✔ Still Working"],
-    rowAColor: "text-red-100",
+    rowA: ["Live Stock Levels", "✓ Updated"],
+    rowB: ["Low-Stock Alerts", "✓ Active"],
+    rowAColor: "text-emerald-100",
     rowBColor: "text-white",
-    next: "Next: Auto Sync",
+    next: "Next: GST Reports",
   },
   {
-    tab: "Step 5: Auto Sync",
-    label: "Step 5 of 5 • Back online? Everything syncs to the cloud automatically.",
-    title: "Auto Cloud Sync",
-    desc: "When the internet is back, all offline data syncs to the cloud automatically. Your web app and desktop app stay updated and nothing is lost.",
+    tab: "Step 5: GST & Reports",
+    label: "Step 5 of 5 • Access GSTR-1, GSTR-3B, profit & loss, and party ledgers anytime.",
+    title: "GST Reports & Cloud Backup",
+    desc: "Access GSTR-1, GSTR-3B, profit & loss, and party ledgers anytime from any browser with automatic, encrypted cloud backup.",
     gradient: "bg-gradient-to-br from-[#2dd4bf] via-[#14b8a6] to-[#0d9488]",
     shadow: "shadow-[0_20px_50px_-12px_rgba(20,184,166,0.25)]",
-    rowA: ["Offline Records", "⟳ Syncing..."],
-    rowB: ["Cloud Status", "✔ Fully Synced"],
+    rowA: ["GSTR-1, 3B & Ledgers", "✓ Ready"],
+    rowB: ["Encrypted Cloud Backup", "✓ Protected"],
     rowAColor: "text-teal-100",
     rowBColor: "text-emerald-200",
-    next: "Start Free",
+    next: "Start Billing Free →",
   },
 ];
 
@@ -932,7 +932,7 @@ export default function HowItWorks() {
       <div className="flex justify-center mb-6 px-4">
         <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-100/90 border border-purple-200 text-purple-700 text-xs font-bold tracking-wide uppercase">
           <span className="w-1.5 h-1.5 rounded-full bg-purple-600 animate-pulse" />
-          <span>Web App • Desktop App • Works Offline • Role-Based Security</span>
+          <span>CLOUD WEB APP • REAL-TIME SYNC • ROLE-BASED SECURITY</span>
         </div>
       </div>
 
@@ -942,13 +942,13 @@ export default function HowItWorks() {
           <div>
             <ArcHeading
               as="h2"
-              className="text-5xl sm:text-7xl lg:text-8xl text-slate-900 tracking-tight leading-tight mb-4 select-none font-bold"
+              className="text-4xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-tight mb-4 select-none font-bold"
             >
-              How It Works
+              How Vinimay Cloud GST Billing Works
             </ArcHeading>
           </div>
           <p className="text-slate-500 text-sm sm:text-base lg:text-lg font-normal max-w-2xl mx-auto">
-            Run your business online or offline, with full control. Here is how it works in five simple steps:
+            Manage your GST billing, inventory, and accounting online from any browser in five simple steps—100% free forever.
           </p>
         </div>
 
@@ -1035,7 +1035,6 @@ export default function HowItWorks() {
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider mb-6 border border-white/20">
                     <span>
                       STEP {num} OF {totalStr}
-                      {isLast ? " • COMPLETED" : ""}
                     </span>
                   </div>
                   <div className="text-2xl font-black mb-1">&#10038;</div>
@@ -1059,7 +1058,7 @@ export default function HowItWorks() {
 
                   {isLast ? (
                     <a
-                      href="#inquiry"
+                      href="https://vinimay.sharda.co.in/client-signup"
                       className="w-full bg-white text-slate-900 hover:bg-slate-100 font-bold py-3.5 rounded-xl text-xs sm:text-sm shadow-md transition-all text-center block"
                     >
                       <OsmoRoll fullWidth>{step.next}</OsmoRoll>

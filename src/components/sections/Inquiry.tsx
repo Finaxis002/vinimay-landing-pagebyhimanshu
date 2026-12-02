@@ -114,7 +114,7 @@ const countryLabels: Record<string, string> = {
 const industryNodes: Record<string, NodeId[]> = {
   "Restaurant & Cafe": ["stock", "invoice"],
   Manufacturing: ["stock", "accounts"],
-  Trading: ["invoice", "stock", "payments"],
+  "Retail & Trading": ["invoice", "stock", "payments"],
   "Real Estate": ["payments", "reports"],
   Gym: ["invoice", "payments"],
   Others: ["reports", "accounts"],
@@ -143,7 +143,7 @@ export default function Inquiry() {
   const productOptions = [
     "Restaurant & Cafe",
     "Manufacturing",
-    "Trading",
+    "Retail & Trading",
     "Real Estate",
     "Gym",
     "Others",
@@ -153,7 +153,7 @@ export default function Inquiry() {
     "Restaurant & Cafe":
       "M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h1a3 3 0 010 6h-1.5M8 3v3M12 3v3M4 22h13",
     Manufacturing: "M3 21V10l6 4v-4l6 4V4h6v17zM7 18h2M12 18h2M17 18h1",
-    Trading: "M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4",
+    "Retail & Trading": "M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4",
     "Real Estate":
       "M4 21V5l9-2v18M13 9h7v12M2 21h20M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1",
     Gym: "M3 10v4M6 7v10M6 12h12M18 7v10M21 10v4",
@@ -225,22 +225,23 @@ export default function Inquiry() {
   return (
     <MotionConfig reducedMotion="user">
     <section id="inquiry" className="relative bg-white pt-16 sm:pt-20 pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-20 -mb-28 sm:-mb-32">
+      <div className="max-w-350 mx-auto px-4 sm:px-6 relative z-20 -mb-28 sm:-mb-32">
         <div className="bg-[#f4f5f7] rounded-3xl lg:rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-[#E2E8F0] shadow-[0_20px_40px_-15px_rgba(15,23,42,0.08)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
             {/* Left Column */}
-            <div className="lg:col-span-5 flex flex-col pr-0 lg:pr-4">
+            <div className="lg:col-span-6 flex flex-col pr-0 lg:pr-4">
               <div className="lg:-mt-3">
                 <ArcHeading
                   as="h2"
                   className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight mb-4"
                 >
-                  Quick Inquiry
+                  Need help getting started?
                 </ArcHeading>
               </div>
               <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-                Tell us a bit about your business—our team will reach out within
-                2 hours with a personalized GST billing setup.
+                Have questions? Share your details here. Our team will reach out
+                to understand your business needs and set up your
+                account—completely free.
               </p>
               <AccountsLineArt
                 activeNodes={industryNodes[industry]}
@@ -249,7 +250,7 @@ export default function Inquiry() {
             </div>
 
             {/* Right Column Form */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <form
                 onSubmit={handleSubmit}
                 id="quick-inquiry-form"
@@ -445,7 +446,7 @@ export default function Inquiry() {
                       >
                         {status === "idle" && (
                           <>
-                            Get Started Free
+                            Request Free Setup Call
                             <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
                               &rarr;
                             </span>

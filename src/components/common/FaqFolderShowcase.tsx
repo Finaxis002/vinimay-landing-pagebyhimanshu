@@ -208,7 +208,8 @@ export default function FaqFolderShowcase({
       </svg>
 
       {/* Soft Ambient Glows */}
-      <div className="pointer-events-none absolute top-1/4 -left-24 h-[440px] w-[440px] rounded-full bg-[#8B77FF]/[0.09] blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/4 -left-24 
+      h-[440px] w-[440px] rounded-full bg-[#8B77FF]/[0.09] blur-[120px]" />
       <div className="pointer-events-none absolute right-0 bottom-10 h-[380px] w-[380px] rounded-full bg-[#3697c4]/[0.07] blur-[120px]" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-5 px-4 sm:px-6 lg:h-full lg:justify-center lg:gap-6">
@@ -472,7 +473,7 @@ export default function FaqFolderShowcase({
             })}
 
             {/* Compact WhatsApp Support Strip */}
-            <div className="!mt-3 flex flex-col items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 sm:flex-row">
+            {/* <div className="!mt-3 flex flex-col items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 sm:flex-row">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
                 <MessageCircle className="size-3.5 text-[#8B77FF]" />
                 <span>{whatsappPrompt}</span>
@@ -487,7 +488,7 @@ export default function FaqFolderShowcase({
                 <span>{whatsappCta}</span>
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </a>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

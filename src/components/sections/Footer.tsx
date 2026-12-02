@@ -8,9 +8,7 @@ import { Check } from "lucide-react";
 import WordmarkSpotlight from "@/components/common/WordmarkSpotlight";
 import {
   FaLinkedinIn,
-  FaXTwitter,
   FaInstagram,
-  FaFacebookF,
   FaYoutube,
 } from "react-icons/fa6";
 
@@ -21,16 +19,10 @@ const SOCIAL_LINKS = [
     href: "https://www.linkedin.com/company/vinimay",
     Icon: FaLinkedinIn,
   },
-  { name: "X (Twitter)", href: "https://x.com/vinimay", Icon: FaXTwitter },
   {
     name: "Instagram",
     href: "https://www.instagram.com/vinimay",
     Icon: FaInstagram,
-  },
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/vinimay",
-    Icon: FaFacebookF,
   },
   {
     name: "YouTube",
@@ -199,9 +191,9 @@ export default function Footer() {
       `}</style>
 
       <div className="mx-auto max-w-[1560px] px-5 sm:px-8 md:px-12 pt-8 sm:pt-12">
-        <div className="grid gap-12 lg:gap-16 lg:grid-cols-[1.1fr_1.3fr] items-start">
+        <div className="grid gap-12 lg:gap-16 lg:grid-cols-[0.85fr_1.55fr] items-start">
           {/* Newsletter Column */}
-          <div className="max-w-[540px]" data-footer-reveal>
+          <div className="max-w-[400px]" data-footer-reveal>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/70 dark:bg-purple-950/60 border border-purple-200/80 dark:border-purple-800/80 text-purple-700 dark:text-purple-300 text-xs font-bold tracking-wide uppercase mb-3.5">
               <span>Stay connected</span>
             </div>
@@ -231,61 +223,80 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
           {/* Links Grid & Quick Buttons */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-10">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-10">
             {/* Column 1: Product */}
             <div data-footer-reveal>
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#8e8c8d] dark:text-[#7d7a7b] mb-4">
                 Product
               </h4>
-              <nav className="flex flex-col space-y-1">
-                <Link href="/features/gst-billing" className="osmo-link">
+              <nav className="flex flex-col space-y-1.5">
+                <Link href="/features/gst-billing" className="osmo-link whitespace-nowrap">
                   GST Invoicing
                 </Link>
-                <Link href="/features/inventory" className="osmo-link">
+                <Link href="/features/inventory" className="osmo-link whitespace-nowrap">
                   Multi-Godown Stock
                 </Link>
-                <Link href="/features/pos" className="osmo-link">
+                <Link href="/features/pos" className="osmo-link whitespace-nowrap">
                   POS Counter Billing{" "}
                   <span className="osmo-tag font-mono bg-[#7a1fff] text-white">
                     NEW
                   </span>
                 </Link>
-                <Link href="/features/customers" className="osmo-link">
+                <Link href="/features/customers" className="osmo-link whitespace-nowrap">
                   Customer Directory
                 </Link>
-                <Link href="/features/vendors" className="osmo-link">
+                <Link href="/features/vendors" className="osmo-link whitespace-nowrap">
                   Vendor &amp; PO Recon
                 </Link>
-                <Link href="/features/transactions" className="osmo-link">
+                <Link href="/features/transactions" className="osmo-link whitespace-nowrap">
                   Double-Entry Daybook
                 </Link>
               </nav>
             </div>
 
-            {/* Column 2: Industries */}
-            <div data-footer-reveal>
+            {/* Column 2: Solutions (Spans 2 columns on sm+ so links never wrap) */}
+            <div className="col-span-2" data-footer-reveal>
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#8e8c8d] dark:text-[#7d7a7b] mb-4">
-                Industries
+                Solutions
               </h4>
-              <nav className="flex flex-col space-y-1">
-                <Link href="/industries" className="osmo-link">
-                  All Industries
+              <nav className="grid grid-cols-2  gap-y-1.5">
+                <Link href="/industries/general" className="osmo-link whitespace-nowrap">
+                  General
                 </Link>
-                <Link href="/industries/general" className="osmo-link">
-                  General Business
+                <Link href="/industries/courier" className="osmo-link whitespace-nowrap">
+                  Courier
                 </Link>
-                <Link href="/industries/kirana" className="osmo-link">
-                  Kirana &amp; Retail
+                <Link href="/industries/marbles" className="osmo-link whitespace-nowrap">
+                  Marbles
                 </Link>
-                <Link href="/industries/restaurant" className="osmo-link">
-                  Restaurants &amp; Cafes
+                <Link href="/industries/kirana" className="osmo-link whitespace-nowrap">
+                  Kirana &amp; Grocery
                 </Link>
-                <Link href="/industries/manufacturing" className="osmo-link">
+                <Link href="/industries/manufacturing" className="osmo-link whitespace-nowrap">
                   Manufacturing
                 </Link>
-                <Link href="/industries/courier" className="osmo-link">
-                  Courier &amp; Logistics
+                <Link href="/industries/travels" className="osmo-link whitespace-nowrap">
+                  Travels
+                </Link>
+                <Link href="/industries/transportation" className="osmo-link whitespace-nowrap">
+                  Transportation
+                </Link>
+                <Link href="/industries/restaurant" className="osmo-link whitespace-nowrap">
+                  Restaurant &amp; Cafe
+                </Link>
+                <Link href="/industries/service" className="osmo-link whitespace-nowrap">
+                  Service
+                </Link>
+                <Link href="/industries/trading" className="osmo-link whitespace-nowrap">
+                  Trading
+                </Link>
+                <Link href="/industries/gyms" className="osmo-link whitespace-nowrap">
+                  Gyms &amp; Fitness
+                </Link>
+                <Link href="/industries/properties" className="osmo-link whitespace-nowrap">
+                  Real Estate &amp; Builders
                 </Link>
               </nav>
             </div>
@@ -295,34 +306,34 @@ export default function Footer() {
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#8e8c8d] dark:text-[#7d7a7b] mb-4">
                 Explore
               </h4>
-              <nav className="flex flex-col space-y-1">
-                <Link href="/" className="osmo-link">
+              <nav className="flex flex-col space-y-1.5">
+                <Link href="/" className="osmo-link whitespace-nowrap">
                   Home
                 </Link>
-                <Link href="/#how-it-works" className="osmo-link">
+                <Link href="/#how-it-works" className="osmo-link whitespace-nowrap">
                   How It Works
                 </Link>
-                <Link href="/#the-software" className="osmo-link">
+                <Link href="/#the-software" className="osmo-link whitespace-nowrap">
                   Software Tour
                 </Link>
-                <Link href="/#testimonials" className="osmo-link">
+                <Link href="/#testimonials" className="osmo-link whitespace-nowrap">
                   Testimonials
                 </Link>
-                <Link href="/#faq" className="osmo-link">
+                <Link href="/#faq" className="osmo-link whitespace-nowrap">
                   Support &amp; FAQs
                 </Link>
                 <a
                   href="tel:+919104369797"
-                  className="osmo-link font-medium text-emerald-600 dark:text-emerald-400"
+                  className="osmo-link whitespace-nowrap font-medium text-emerald-600 dark:text-emerald-400"
                 >
                   Help: (+91) 91043 69797
                 </a>
               </nav>
             </div>
 
-            {/* Buttons + Socials */}
+            {/* Buttons */}
             <div
-              className="col-span-full flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-800/80"
+              className="col-span-full flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-200/80 dark:border-slate-800/80"
               data-footer-reveal
             >
               <div className="flex items-center">
@@ -343,8 +354,6 @@ export default function Footer() {
                   Create Free Account
                 </a>
               </div>
-
-
             </div>
           </div>
         </div>
@@ -366,16 +375,10 @@ export default function Footer() {
           >
             Licensing
           </Link>
-          <Link
-            href="/terms"
-            className="osmo-pill-tag"
-          >
+          <Link href="/terms" className="osmo-pill-tag">
             T&amp;Cs
           </Link>
-          <Link
-            href="/privacy"
-            className="osmo-pill-tag"
-          >
+          <Link href="/privacy" className="osmo-pill-tag">
             Privacy
           </Link>
           <Link
@@ -387,9 +390,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="md:text-center text-[11px]">
-          © 2026 Vinimay
-        </div>
+        <div className="md:text-center text-[11px]">© 2026 Vinimay</div>
 
         {/* Right Badge */}
         <div className="md:text-right flex md:justify-end items-center gap-1.5">
