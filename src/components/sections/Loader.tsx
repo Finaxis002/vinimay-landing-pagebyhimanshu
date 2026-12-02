@@ -171,7 +171,7 @@ export default function Loader({
       id="v-loader-root"
       ref={rootRef}
       suppressHydrationWarning
-      className="fixed inset-0 z-[9999] pointer-events-auto select-none overflow-hidden"
+      className="fixed inset-0 z-9999 pointer-events-auto select-none overflow-hidden"
       style={{
         ["--logo" as string]: `url("${logoSrc}")`,
       }}
@@ -279,7 +279,7 @@ export default function Loader({
         {/* Ambient Volumetric Violet Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[380px] sm:h-[560px] sm:w-[560px] rounded-full blur-[120px]"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-95 w-95 sm:h-140 sm:w-140 rounded-full blur-[120px]"
           style={{
             background: isDark
               ? "radial-gradient(circle, rgba(139, 119, 255, 0.26) 0%, rgba(99, 92, 183, 0.08) 50%, transparent 72%)"
@@ -338,7 +338,7 @@ export default function Loader({
           {/* Emblem Mark (Unboxed, Floating Cleanly in Space) */}
           <div
             ref={logoRef}
-            className="relative w-[110px] sm:w-[132px] aspect-[900/707] mb-7"
+            className="relative w-27.5 sm:w-33 aspect-900/707 mb-7"
             style={{
               filter: isDark
                 ? "drop-shadow(0 16px 32px rgba(139, 119, 255, 0.4))"
@@ -431,7 +431,7 @@ export default function Loader({
           </div>
 
           <div
-            className={`relative h-[2px] w-full overflow-hidden rounded-full ${
+            className={`relative h-0.5 w-full overflow-hidden rounded-full ${
               isDark ? "bg-white/10" : "bg-stone-900/10"
             }`}
           >

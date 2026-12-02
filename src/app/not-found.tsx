@@ -17,7 +17,7 @@ export default function NotFound() {
 
   return (
     <main className="min-h-screen w-full bg-black flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-[460px] rounded-2xl bg-[#161616] border border-white/[0.06] px-7 py-8 sm:px-9 sm:py-10 shadow-2xl">
+      <div className="w-full max-w-115 rounded-2xl bg-[#161616] border border-white/6 px-7 py-8 sm:px-9 sm:py-10 shadow-2xl">
         {/* Top-left brand lockup */}
         <Link href="/" className="inline-flex items-center gap-3 group">
           <div className="w-8 h-8 rounded-lg bg-white/10 p-1 border border-white/15 flex items-center justify-center shrink-0">
@@ -48,7 +48,7 @@ export default function NotFound() {
           <h2 className="mt-2.5 text-xl sm:text-2xl font-bold text-white tracking-tight">
             Page Not Found
           </h2>
-          <p className="mt-3 text-sm text-[#9e9e9e] leading-relaxed max-w-[310px] mx-auto">
+          <p className="mt-3 text-sm text-[#9e9e9e] leading-relaxed max-w-77.5 mx-auto">
             Oops! The page you are looking for does not exist or has been moved.
           </p>
         </div>

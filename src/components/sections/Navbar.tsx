@@ -245,10 +245,10 @@ export default function Navbar() {
     <header
       id="navbar"
       className={`w-full fixed top-0 left-0 z-[100] transition-all duration-300 px-3 sm:px-6 md:px-8 lg:px-12 ${
-        isScrolled
+        pathname !== "/"
+          ? "bg-[#8270EF] backdrop-blur-md border-b border-white/20 shadow-lg py-2.5 sm:py-3"
+          : isScrolled
           ? "bg-primary/90 backdrop-blur-md shadow-xl border-b border-white/20 py-2.5 sm:py-3"
-          : pathname !== "/"
-          ? "bg-slate-950/80 backdrop-blur-xl border-b border-white/15 shadow-lg py-2.5 sm:py-3"
           : "py-3 sm:py-4"
       }`}
     >
@@ -257,8 +257,8 @@ export default function Navbar() {
 
       {/* MOBILE FLOATING HEADER */}
       <div className={`flex md:hidden items-center justify-between w-full backdrop-blur-xl border rounded-2xl px-3.5 py-2 shadow-xl shadow-purple-950/10 ${
-        pathname !== "/" && !isScrolled
-          ? "bg-slate-900/90 border-white/15"
+        pathname !== "/"
+          ? "bg-[#8270EF] border-white/25"
           : "bg-white/15 border-white/25"
       }`}>
         {/* Left: Menu Trigger */}

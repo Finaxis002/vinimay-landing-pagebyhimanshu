@@ -377,7 +377,7 @@ export function IndustryArchitecturalSchematic({
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative h-full w-full overflow-hidden rounded-3xl bg-white border border-black/[0.06] flex items-center justify-center select-none"
+      className="relative h-full w-full overflow-hidden rounded-3xl bg-white border border-black/6 flex items-center justify-center select-none"
     >
       {/* Subtle Corner Architectural Coordinate Labels */}
       <div
@@ -399,7 +399,7 @@ export function IndustryArchitecturalSchematic({
 
       <svg
         viewBox="0 0 420 430"
-        className="relative z-10 h-full max-h-[415px] w-auto max-w-full"
+        className="relative z-10 h-full max-h-103.75 w-auto max-w-full"
         fill="none"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -1863,7 +1863,7 @@ function StackCard({
         top: TOP_OFFSET + index * STACK_GAP,
         scale: reduceMotion ? 1 : scale,
       }}
-      className={`sticky grid min-h-[440px] origin-top grid-rows-[auto_1fr] overflow-hidden rounded-[2rem] border border-black/5 shadow-[0_-8px_40px_-12px_rgba(30,10,80,0.18)] md:h-[min(470px,calc(100dvh-160px))] md:grid-cols-2 md:grid-rows-1 ${item.theme}`}
+      className={`sticky grid min-h-110 origin-top grid-rows-[auto_1fr] overflow-hidden rounded-4xl border border-black/5 shadow-[0_-8px_40px_-12px_rgba(30,10,80,0.18)] md:h-[min(470px,calc(100dvh-160px))] md:grid-cols-2 md:grid-rows-1 ${item.theme}`}
     >
       {/* Left Column */}
       <div className="flex flex-col justify-between gap-5 p-6 sm:p-9 lg:p-10">
@@ -1933,7 +1933,7 @@ function StackCard({
       </div>
 
       {/* Right Column */}
-      <div className="relative min-h-[260px] p-3 sm:p-4 md:min-h-0">
+      <div className="relative min-h-65 p-3 sm:p-4 md:min-h-0">
         <IndustryArchitecturalSchematic
           variant={item.variant}
           isActive={isSchematicActive}
@@ -1964,7 +1964,7 @@ function VisionCard() {
       onPointerMove={handlePointerMove}
       onPointerLeave={resetGlow}
       onPointerCancel={resetGlow}
-      className="relative isolate flex min-h-[340px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#141432] px-6 py-16 text-center shadow-2xl shadow-indigo-950/25 sm:min-h-[420px] sm:px-12"
+      className="relative isolate flex min-h-85 items-center justify-center overflow-hidden rounded-4xl bg-[#141432] px-6 py-16 text-center shadow-2xl shadow-indigo-950/25 sm:min-h-105 sm:px-12"
     >
       <motion.div
         aria-hidden="true"

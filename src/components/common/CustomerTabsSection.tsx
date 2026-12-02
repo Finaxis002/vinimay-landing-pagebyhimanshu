@@ -228,9 +228,9 @@ export default function CustomerTabsSection() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Left Column: Authentic Mockup Card */}
             <div className="lg:col-span-6 relative flex items-center justify-center py-4">
-              <div className="absolute -top-4 -left-4 w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-purple-100/60 -z-0 pointer-events-none" />
+              <div className="absolute -top-4 -left-4 w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-purple-100/60 z-0 pointer-events-none" />
               <div
-                className="absolute -top-1 left-8 w-24 h-16 pointer-events-none opacity-40 -z-0"
+                className="absolute -top-1 left-8 w-24 h-16 pointer-events-none opacity-40 z-0"
                 style={{
                   backgroundImage:
                     "radial-gradient(var(--primary) 1.5px, transparent 1.5px)",
