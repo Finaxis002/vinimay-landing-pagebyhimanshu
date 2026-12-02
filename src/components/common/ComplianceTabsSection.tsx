@@ -307,9 +307,9 @@ export default function ComplianceTabsSection({
             {/* Left Column: UI Form Card with Decorative Background Element */}
             <div className="lg:col-span-6 relative flex items-center justify-center py-4">
               {/* Decorative Pastel Background Blob with Polka Dots (matching reference) */}
-              <div className="absolute -top-4 -left-4 w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-rose-100/70 -z-0 pointer-events-none" />
+              <div className="absolute -top-4 -left-4 w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-rose-100/70 z-0 pointer-events-none" />
               <div
-                className="absolute -top-1 left-8 w-24 h-16 pointer-events-none opacity-50 -z-0"
+                className="absolute -top-1 left-8 w-24 h-16 pointer-events-none opacity-50 z-0"
                 style={{
                   backgroundImage:
                     "radial-gradient(#f43f5e 1.5px, transparent 1.5px)",

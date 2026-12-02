@@ -205,7 +205,7 @@ function IndustryStagePreview({ idx }: { idx: number }) {
     case 1:
       return (
         <div className="space-y-4">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-purple-950 to-pink-900 p-5 text-white shadow-lg">
+          <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-slate-900 via-purple-950 to-pink-900 p-5 text-white shadow-lg">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-pink-200">
                 Vinimay Digital Gym Pass
@@ -244,9 +244,9 @@ function IndustryStagePreview({ idx }: { idx: number }) {
       return (
         <div className="space-y-4">
           <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 text-center">
-            <div className="pointer-events-none absolute inset-x-6 top-1/2 h-[2px] -translate-y-1/2 animate-pulse bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.85)]" />
+            <div className="pointer-events-none absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 animate-pulse bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.85)]" />
 
-            <div className="mx-auto mb-3 flex h-14 max-w-[220px] items-center justify-center gap-1.5 opacity-90">
+            <div className="mx-auto mb-3 flex h-14 max-w-55 items-center justify-center gap-1.5 opacity-90">
               <span className="h-full w-1 bg-slate-900" />
               <span className="h-full w-2.5 bg-slate-900" />
               <span className="h-full w-0.5 bg-slate-900" />
@@ -362,7 +362,7 @@ function IndustryStagePreview({ idx }: { idx: number }) {
               <span className="font-bold text-amber-700">Auto-Issued</span>
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
-              <div className="h-full w-[85%] rounded-full bg-gradient-to-r from-amber-500 to-orange-500" />
+              <div className="h-full w-[85%] rounded-full bg-linear-to-r from-amber-500 to-orange-500" />
             </div>
             <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
               <span>
@@ -498,19 +498,49 @@ export default function Industries() {
       });
     });
 
-    // On phones the cards form a vertical list, so activate each one as it
-    // passes through the middle of the viewport while the user scrolls.
+    // On phones the cards form a vertical list; use live bounding rects on scroll
+    // so dynamic sections above never leave ScrollTrigger offsets stale.
     mm.add("(max-width: 1023px)", () => {
-      rowRefs.current.forEach((row, idx) => {
-        if (!row) return;
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 55%",
-          end: "bottom 55%",
-          onEnter: () => transitionTo(idx),
-          onEnterBack: () => transitionTo(idx),
+      let rafId = 0;
+
+      const updateActiveFromScroll = () => {
+        rafId = 0;
+        const targetY = window.innerHeight * 0.48;
+        let bestIdx = activeIdxRef.current;
+        let bestDist = Infinity;
+
+        rowRefs.current.forEach((row, idx) => {
+          if (!row) return;
+          const rect = row.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          const centerY = rect.top + rect.height / 2;
+          const dist = Math.abs(centerY - targetY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
         });
-      });
+
+        if (bestIdx !== activeIdxRef.current) {
+          setDirection(bestIdx > activeIdxRef.current ? 1 : -1);
+          activeIdxRef.current = bestIdx;
+          setActiveIdx(bestIdx);
+        }
+      };
+
+      const onMobileScroll = () => {
+        if (!rafId) {
+          rafId = requestAnimationFrame(updateActiveFromScroll);
+        }
+      };
+
+      window.addEventListener("scroll", onMobileScroll, { passive: true });
+      updateActiveFromScroll();
+
+      return () => {
+        window.removeEventListener("scroll", onMobileScroll);
+        if (rafId) cancelAnimationFrame(rafId);
+      };
     });
 
     return () => mm.revert();
@@ -537,7 +567,7 @@ export default function Industries() {
       {/* Dynamic Ambient Wash */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${activeIndustry.glowGradient} transition-all duration-700`}
+        className={`pointer-events-none absolute inset-0 bg-linear-to-br ${activeIndustry.glowGradient} transition-all duration-700`}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -687,7 +717,7 @@ export default function Industries() {
               style={{
                 transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               }}
-              className="relative flex min-h-[500px] flex-col justify-between overflow-hidden rounded-[2rem] border border-slate-200/90 bg-white px-6 py-8 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.08)] transition-transform duration-200 ease-out sm:min-h-[540px] sm:px-8 sm:py-10"
+              className="relative flex min-h-125 flex-col justify-between overflow-hidden rounded-4xl border border-slate-200/90 bg-white px-6 py-8 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.08)] transition-transform duration-200 ease-out sm:min-h-135 sm:px-8 sm:py-10"
             >
               {/* Window Top Chrome Bar */}
               <div className="mb-6 flex items-center justify-between border-b border-slate-100 pb-4">
