@@ -263,9 +263,10 @@ export default function WhatIsVinimay() {
               </div>
 
               <p className="text-white/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-normal drop-shadow-xs">
-                Vinimay is free accounting and billing software. Send GST and
-                VAT invoices, take payments at the counter, and bill on
-                WhatsApp—all in one app.
+                Vinimay is a 100% free GST billing, POS, and accounting software
+                for Indian businesses. Create GST invoices, share bills on
+                WhatsApp, manage inventory, and track live cash flow—all from
+                one dashboard.
               </p>
             </div>
           </div>

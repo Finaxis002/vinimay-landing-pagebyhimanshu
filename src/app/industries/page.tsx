@@ -7,9 +7,9 @@ import IndustryFaqSection from "@/components/industries/IndustryFaqSection";
 import { getIndustryFaq } from "@/content/industryFaqData";
 
 export const metadata: Metadata = {
-  title: "All Industry Solutions – Dedicated Billing & Inventory Software | Vinimay",
+  title: "Industry-Specific Billing & Inventory Solutions | Vinimay",
   description:
-    "Explore 12+ pre-configured industry verticals for transportation, marbles, courier, travel, manufacturing, real estate, restaurants, gyms, kirana, trading, and services. 100% Free Forever.",
+    "Explore Vinimay workflows for transport, travel, courier, manufacturing, property, restaurants, fitness, retail, trading and services. Manage billing and business records in one place.",
   keywords: [
     "industry billing software",
     "business accounting solutions",
@@ -33,16 +33,14 @@ export default function IndustriesIndexPage() {
 
       <main className="min-h-screen">
         <FeaturePageLayout
-          badge="12+ Dedicated Business Verticals"
+          badge="Industry-Specific Workflows"
           title="Tailored Solutions for Every Industry"
           backgroundImage="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop&q=80"
-          lead="Every business has its own operational rhythm. Vinimay replaces generic, one-size-fits-all accounting with dedicated forms, statutory tax codes, and hardware integrations built for your specific trade."
+          lead="Explore workflows for billing, inventory and transaction records across different industries. Each solution page explains how Vinimay can support the day-to-day records your business needs."
           trustChips={[
-            "🛡 100% Free Forever",
-            "⚡ Zero Setup Costs",
-            "📋 Statutory GST & SAC Pre-Configured",
-            "📦 Industry-Specific Fields",
-            "✨ Zero Accounting Knowledge Needed",
+            "Billing and inventory tools",
+            "Industry-specific workflows",
+            "Customer and transaction records",
           ]}
           // screenComponent={}
         >

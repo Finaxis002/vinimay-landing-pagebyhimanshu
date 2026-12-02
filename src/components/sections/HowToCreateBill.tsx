@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Receipt,
   Building2,
-  ScanBarcode,
+  Package,
   Send,
   UserCheck,
   ArrowUpRight,
@@ -69,7 +69,6 @@ interface StepItem {
   number: string;
   title: string;
   desc: string;
-  duration: string;
   icon: LucideIcon;
 }
 
@@ -88,60 +87,54 @@ const BILL_MODES: Record<BillType, BillModeConfig> = {
     id: "gst",
     name: "GST Tax Invoice",
     shortName: "GST Bill",
-    tagline: "B2B & B2C • Auto CGST / SGST / IGST • E-Way Ready",
+    tagline: "B2B & B2C • CGST / SGST / IGST • PDF & WhatsApp",
     defaultVideoId: "MgagE62UP0U",
     pillBg: "bg-emerald-400/15 text-emerald-200 border-emerald-300/25",
     steps: [
       {
         number: "01",
-        title: "Select Party & Auto-Fill GSTIN",
-        desc: "Search or type any customer name—GSTIN, billing address, and state code populate automatically.",
-        duration: "0:00 – 0:18",
+        title: "Select a Saved Customer",
+        desc: "Choose a customer to fill in their saved billing details and GSTIN.",
         icon: Building2,
       },
       {
         number: "02",
-        title: "Add Items with Smart HSN & Tax Split",
-        desc: "Scan barcodes or pick products. CGST, SGST, or IGST (5%–28%) calculates automatically by state.",
-        duration: "0:18 – 0:42",
-        icon: ScanBarcode,
+        title: "Add Products and Review Tax",
+        desc: "Search for or select products. Vinimay calculates CGST/SGST or IGST using the transaction state details and configured item tax rates.",
+        icon: Package,
       },
       {
         number: "03",
-        title: "1-Click PDF, Print & WhatsApp Share",
-        desc: "Export A4, A5, or thermal invoices and send directly to your buyer’s WhatsApp in one tap.",
-        duration: "0:42 – 0:58",
+        title: "Download, Print, or Share",
+        desc: "Create a PDF, print in A4, A5, or supported thermal formats, or share the bill through WhatsApp.",
         icon: Send,
       },
     ],
   },
   nongst: {
     id: "nongst",
-    name: "Non-GST / Retail Cash Bill",
+    name: "Non-GST Retail Bill",
     shortName: "Non-GST Bill",
-    tagline: "Composition Dealers • Retail POS • Instant Cash Receipts",
+    tagline: "Retail Billing • Walk-In Customers • Thermal Receipts",
     defaultVideoId: "MgagE62UP0U",
     pillBg: "bg-amber-400/15 text-amber-200 border-amber-300/25",
     steps: [
       {
         number: "01",
-        title: "Instant Walk-In or Saved Customer",
-        desc: "Skip tax registration fields. Bill walk-in buyers in one click or attach a phone number for khata.",
-        duration: "0:00 – 0:15",
+        title: "Start a Retail Bill",
+        desc: "Bill a walk-in customer or select a saved customer for the transaction.",
         icon: UserCheck,
       },
       {
         number: "02",
-        title: "Rapid Barcode & MRP Item Entry",
-        desc: "Scan items at net selling price without tax slabs or HSN codes slowing down your counter queue.",
-        duration: "0:15 – 0:38",
-        icon: ScanBarcode,
+        title: "Scan or Add Products",
+        desc: "Search for or select products and add the quantities for the bill.",
+        icon: Package,
       },
       {
         number: "03",
-        title: "Thermal Print & Auto Stock Sync",
-        desc: "Print 2-inch or 3-inch POS receipts or share via WhatsApp while inventory updates in real time.",
-        duration: "0:38 – 0:52",
+        title: "Print or Share the Receipt",
+        desc: "Print a supported thermal receipt or share the bill through WhatsApp. Stock updates from the transaction.",
         icon: Printer,
       },
     ],
@@ -361,6 +354,23 @@ export default function HowToCreateBill({
       ? gstVideoId || currentMode.defaultVideoId
       : nonGstVideoId || currentMode.defaultVideoId;
 
+  const handleModeKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+
+    event.preventDefault();
+    const nextTab =
+      event.key === "Home"
+        ? "gst"
+        : event.key === "End"
+          ? "nongst"
+          : activeTab === "gst"
+            ? "nongst"
+            : "gst";
+
+    setActiveTab(nextTab);
+    document.getElementById(`bill-mode-${nextTab}-tab`)?.focus();
+  };
+
   useEffect(() => {
     if (!sectionRef.current) return;
     const ctx = gsap.context(() => {
@@ -429,19 +439,20 @@ export default function HowToCreateBill({
         <header className="htb-reveal flex flex-col items-center text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-indigo-100 backdrop-blur-md">
             <Play className="h-2.5 w-2.5 fill-emerald-300 text-emerald-300" />
-            <span>60-Second Walkthrough</span>
+            <span>Billing Walkthrough</span>
           </div>
 
           <ArcHeading
             as="h2"
             className="text-2xl font-black tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-tight"
           >
-            How To Create GST &amp; Non-GST Bills
+            Create GST and Non-GST Invoices with Vinimay
           </ArcHeading>
 
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-indigo-100/80 sm:text-base">
-            Switch between GST tax invoicing and fast retail counter billing to
-            see automated taxes, HSN codes, and WhatsApp sharing in action.
+            Choose a GST invoice or a non-GST retail bill. Add a customer and
+            products, review the tax calculation, then download, print, or share
+            the bill through WhatsApp.
           </p>
 
           {/* Segmented Pill Switcher */}
@@ -461,7 +472,11 @@ export default function HowToCreateBill({
               <button
                 type="button"
                 role="tab"
+                id="bill-mode-gst-tab"
+                aria-controls="bill-mode-panel"
                 aria-selected={activeTab === "gst"}
+                tabIndex={activeTab === "gst" ? 0 : -1}
+                onKeyDown={handleModeKeyDown}
                 onClick={() => setActiveTab("gst")}
                 className={`relative z-10 flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-extrabold transition-colors duration-200 sm:px-6 sm:text-sm ${
                   activeTab === "gst"
@@ -480,7 +495,11 @@ export default function HowToCreateBill({
               <button
                 type="button"
                 role="tab"
+                id="bill-mode-nongst-tab"
+                aria-controls="bill-mode-panel"
                 aria-selected={activeTab === "nongst"}
+                tabIndex={activeTab === "nongst" ? 0 : -1}
+                onKeyDown={handleModeKeyDown}
                 onClick={() => setActiveTab("nongst")}
                 className={`relative z-10 flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-extrabold transition-colors duration-200 sm:px-6 sm:text-sm ${
                   activeTab === "nongst"
@@ -495,7 +514,7 @@ export default function HowToCreateBill({
                       : "text-indigo-200"
                   }`}
                 />
-                <span>Non-GST Cash Bill</span>
+                <span>Non-GST Retail Bill</span>
               </button>
             </div>
 
@@ -508,7 +527,13 @@ export default function HowToCreateBill({
         </header>
 
         {/* Side-by-Side Stage: Clean Laptop Left + 3 Steps Right */}
-        <div className="htb-reveal mt-8 grid grid-cols-1 items-center gap-6 lg:mt-10 lg:grid-cols-12 lg:gap-8">
+        <div
+          id="bill-mode-panel"
+          role="tabpanel"
+          aria-labelledby={`bill-mode-${activeTab}-tab`}
+          tabIndex={0}
+          className="htb-reveal mt-8 grid grid-cols-1 items-center gap-6 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300/70 lg:mt-10 lg:grid-cols-12 lg:gap-8"
+        >
           {/* Left Column (7 cols): Laptop Frame with Hover-Only Controls */}
           <div className="lg:col-span-7">
             <div className="mx-auto w-full">
@@ -558,12 +583,13 @@ export default function HowToCreateBill({
                 <button
                   key={`${activeTab}-${step.number}`}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setActiveStep(idx)}
                   onMouseEnter={() => setActiveStep(idx)}
-                  className={`htb-step-card group relative rounded-xl border p-4 text-left transition-all duration-200 ${
+                  className={`htb-step-card group relative cursor-pointer rounded-xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#1b1448] ${
                     isSelected
-                      ? "border-white/70 bg-white text-slate-900 shadow-[0_14px_32px_-10px_rgba(12,8,45,0.6)]"
-                      : "border-white/15 bg-white/[0.07] text-white backdrop-blur-md hover:border-white/30 hover:bg-white/[0.12]"
+                      ? "-translate-y-0.5 border-indigo-200 bg-white text-slate-900 shadow-[0_16px_36px_-10px_rgba(12,8,45,0.65)] ring-1 ring-indigo-200/60"
+                      : "border-white/20 bg-white/[0.08] text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.13]"
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
@@ -585,15 +611,6 @@ export default function HowToCreateBill({
                           }`}
                         >
                           STEP {step.number}
-                        </span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
-                            isSelected
-                              ? "bg-indigo-50 text-indigo-700"
-                              : "bg-white/10 text-white/70"
-                          }`}
-                        >
-                          {step.duration}
                         </span>
                       </div>
 
@@ -638,11 +655,11 @@ export default function HowToCreateBill({
           </div>
 
           <a
-            href="#quick-inquiry"
+            href="#quick-inquiry-form"
             className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-xs font-extrabold text-indigo-950 shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
             <Receipt className="h-3.5 w-3.5 text-indigo-600" />
-            <span>Create Your First Bill Free</span>
+            <span>Ask About Free Billing</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-indigo-600" />
           </a>
         </footer>

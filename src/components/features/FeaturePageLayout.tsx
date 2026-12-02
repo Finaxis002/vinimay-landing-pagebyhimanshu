@@ -56,6 +56,7 @@ export interface CapabilityItem {
 }
 
 export interface CapabilitiesSectionData {
+  eyebrow?: string;
   headline: string;
   subtitle?: string;
   items: CapabilityItem[];
@@ -64,6 +65,7 @@ export interface CapabilitiesSectionData {
 export interface LayoutWorkflowStep {
   id: string;
   title: string;
+  description?: string;
   category: string;
   badgeTime: string;
   badgeTag: string;
@@ -101,8 +103,13 @@ export interface CtaSectionData {
 
 export interface FeaturePageLayoutProps {
   badge: string;
+  statusText?: string;
+  editionText?: string;
   title: string;
   lead?: string;
+  ctaLabel?: string;
+  briefBottomLeft?: string;
+  briefBottomRight?: string;
   trustChips?: string[];
   screenComponent?: React.ReactNode;
   capabilities?: CapabilitiesSectionData;
@@ -236,6 +243,12 @@ function PhoneScreenCard({
           <p className="text-[10px] text-stone-500 uppercase tracking-wider font-semibold">
             {item.category}
           </p>
+
+          {item.description && (
+            <p className="mt-2 text-[11px] leading-relaxed text-stone-600 line-clamp-3">
+              {item.description}
+            </p>
+          )}
 
           <div className="mt-3 px-2.5 py-1.5 rounded-lg bg-stone-50 border border-stone-200/70 flex items-center justify-between">
             <span className="text-[10px] font-mono text-stone-600 truncate">
@@ -526,8 +539,13 @@ function PhoneWorkflowCarousel({
 
 export default function FeaturePageLayout({
   badge,
+  statusText = "Real-Time GST & E-Way Sync",
+  editionText = "Edition 2026",
   title,
   lead,
+  ctaLabel,
+  briefBottomLeft = "Zero Manual Reconciliation",
+  briefBottomRight = "100% Audit-Ready",
   trustChips = [
     "100% GST Compliant",
     "Easy to use",
@@ -703,10 +721,10 @@ export default function FeaturePageLayout({
             <div className="flex items-center gap-6 text-[11px] font-mono uppercase tracking-[0.16em] text-stone-500">
               <span className="hidden sm:inline-flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                Real-Time GST &amp; E-Way Sync
+                {statusText}
               </span>
               <span className="text-stone-400">/</span>
-              <span className="text-stone-800 font-semibold">Edition 2026</span>
+              <span className="text-stone-800 font-semibold">{editionText}</span>
             </div>
           </div>
 
@@ -772,7 +790,9 @@ export default function FeaturePageLayout({
                     href="#content-start"
                     className="group w-full inline-flex items-center justify-between gap-3 px-6 py-4 rounded-2xl bg-stone-950 hover:bg-[#635CB7] text-white text-sm font-semibold tracking-tight transition-all duration-300 shadow-[0_12px_28px_-8px_rgba(139,119,255,0.45)] hover:-translate-y-0.5"
                   >
-                    <span className="text-left">Explore {badge} Flow</span>
+                    <span className="text-left">
+                      {ctaLabel || `Explore ${badge} Flow`}
+                    </span>
                     <span className="w-7 h-7 shrink-0 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-y-0.5">
                       <ArrowDown className="w-3.5 h-3.5" />
                     </span>
@@ -780,9 +800,9 @@ export default function FeaturePageLayout({
                 </div>
 
                 <div className="mt-6 pt-5 border-t border-stone-200/70 flex items-center justify-between text-[11px] text-stone-500">
-                  <span>Zero Manual Reconciliation</span>
+                  <span>{briefBottomLeft}</span>
                   <span className="font-mono font-semibold text-stone-900">
-                    100% Audit-Ready
+                    {briefBottomRight}
                   </span>
                 </div>
               </div>
@@ -865,7 +885,7 @@ export default function FeaturePageLayout({
                 <div className="lg:col-span-4 lg:sticky lg:top-32">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#635CB7]/8 text-[#635CB7] text-xs font-semibold tracking-wide mb-5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#635CB7]" />
-                    <span>Built for {badge}</span>
+                    <span>{capabilities.eyebrow || `Built for ${badge}`}</span>
                   </div>
 
                   <ArcHeading

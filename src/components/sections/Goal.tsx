@@ -48,17 +48,17 @@ const businessTypes: BusinessType[] = [
     id: "retail-pos-billing",
     variant: "retail",
     icon: Store,
-    badge: "Counter POS & Khata",
-    title: "Retailers & Kirana Stores",
+    badge: "COUNTER POS & KHATA",
+    title: "Retailers & Stores",
     description:
-      "Generate instant thermal & barcode bills, reconcile daily cash and UPI collections, and track customer udhaar khata right at your retail counter.",
+      "Generate instant barcode bills, manage daily cash & UPI collections, and track customer udhaar at your counter.",
     highlights: [
       "Instant Barcode Billing",
       "Cash & UPI Sync",
       "Smart Udhaar Khata",
     ],
     ctaLabel: "Explore Retail POS Software",
-    ctaHref: "/solutions/retail-pos-billing",
+    ctaHref: "/industries/kirana",
     theme: "bg-[#f1eeff]",
     accentText: "text-purple-700",
     accentBadge: "bg-white/90 text-purple-700 border-purple-200/60",
@@ -68,17 +68,17 @@ const businessTypes: BusinessType[] = [
     id: "wholesale-inventory-gst",
     variant: "wholesale",
     icon: Layers,
-    badge: "Measurements & Stock",
-    title: "Wholesalers & Distributors",
+    badge: "MEASUREMENTS & STOCK",
+    title: "Wholesalers & Traders",
     description:
-      "Create bulk GST invoices by sq. ft., box, weight, or batch with real-time low-stock alerts, multi-godown tracking, and automated WhatsApp payment reminders.",
+      "Bill by sq. ft., box, or batch with real-time stock alerts, GST invoicing, and automated payment reminders.",
     highlights: [
       "Multi-Unit & Batch Billing",
       "Real-Time Stock Alerts",
-      "Automated Payment Reminders",
+      "Payment Reminders",
     ],
     ctaLabel: "Explore Wholesale Inventory & Billing",
-    ctaHref: "/solutions/wholesale-distribution",
+    ctaHref: "/industries/trading",
     theme: "bg-[#eafaf3]",
     accentText: "text-emerald-700",
     accentBadge: "bg-white/90 text-emerald-700 border-emerald-200/60",
@@ -88,17 +88,17 @@ const businessTypes: BusinessType[] = [
     id: "transport-eway-bill",
     variant: "transport",
     icon: Truck,
-    badge: "E-Way Bill & Freight",
-    title: "Transport & Logistics Fleets",
+    badge: "E-WAY BILL & FREIGHT",
+    title: "Transport & Logistics",
     description:
-      "Generate LR/bilti receipts and GST e-way bills in seconds, monitor trip-wise diesel and toll expenses, and reconcile party freight ledgers effortlessly.",
+      "Create LR/bilti and e-way bills in seconds, track trip expenses, and reconcile party freight balances effortlessly.",
     highlights: [
       "1-Click E-Way Bill & LR",
       "Trip Expense Tracking",
       "Party Freight Ledger",
     ],
     ctaLabel: "Explore Transport & E-Way Billing",
-    ctaHref: "/solutions/transport-logistics",
+    ctaHref: "/industries/transportation",
     theme: "bg-[#fff4e8]",
     accentText: "text-amber-700",
     accentBadge: "bg-white/90 text-amber-700 border-amber-200/60",
@@ -108,17 +108,17 @@ const businessTypes: BusinessType[] = [
     id: "service-gst-invoicing",
     variant: "agency",
     icon: Briefcase,
-    badge: "Universal Business OS",
-    title: "Agencies, Freelancers & Consultants",
+    badge: "GST & SERVICE BILLING",
+    title: "Agencies & Professionals",
     description:
-      "Send branded GST tax invoices, automate recurring monthly retainers, track client receivables, and export CA-ready GSTR-1 & GSTR-3B filing reports.",
+      "Send branded GST invoices, convert proformas in one click, and export CA-ready Profit & Loss and Balance Sheet reports.",
     highlights: [
-      "Branded GST Tax Invoices",
-      "Recurring Retainer Billing",
-      "CA-Ready GSTR-1 & 3B",
+      "Branded GST Invoices",
+      "Proforma to Invoice",
+      "P&L & Balance Sheet",
     ],
     ctaLabel: "Explore Service Invoicing & Accounting",
-    ctaHref: "/solutions/agencies-professionals",
+    ctaHref: "/industries/service",
     theme: "bg-[#eaf3ff]",
     accentText: "text-blue-700",
     accentBadge: "bg-white/90 text-blue-700 border-blue-200/60",
@@ -1981,13 +1981,12 @@ function VisionCard() {
           id="vinimay-vision-heading"
           className="inline-block rounded-full border border-white/10 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#aaa8f5] backdrop-blur-md"
         >
-          Our Vision for Indian MSMEs
+          OUR PROMISE TO INDIAN BUSINESSES
         </h3>
         <blockquote className="mx-auto mt-6 max-w-5xl text-balance text-2xl font-bold leading-snug tracking-tight text-white sm:text-3xl lg:text-[2rem] lg:leading-[1.55]">
-          To give every Indian shopkeeper, wholesaler, transporter, and
-          entrepreneur enterprise-grade GST billing, inventory, and accounting
-          software —{" "}
-          <span className="text-[#aaa8f5]">100% free, forever.</span>
+          Every shop, wholesaler, transporter, and agency deserves fast
+          GST billing and smart accounting —{" "}
+          <span className="text-[#aaa8f5]">100% free forever.</span>
         </blockquote>
       </div>
     </aside>
@@ -2007,10 +2006,10 @@ export default function Goal() {
       aria-labelledby="goal-section-heading"
       className="relative w-full border-t border-slate-100 bg-[#fafafa] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-350 px-4 sm:px-6">
         <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
           <span className="mb-4 inline-flex rounded-full border border-purple-200 bg-purple-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-purple-700">
-            Our Mission
+            OUR MISSION
           </span>
 
           <ArcHeading
@@ -2018,14 +2017,13 @@ export default function Goal() {
             as="h2"
             className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl md:text-5xl"
           >
-            Free GST Billing, POS &amp; Accounting Software for Every Indian
-            Business.
+            One Billing &amp; Accounting Platform for Every Trade.
           </ArcHeading>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-xl">
-            From high-speed retail barcode counters to wholesale warehouses,
-            transport fleets, and service agencies — manage GST invoices,
-            e-way bills, inventory, and udhaar ledgers at zero software cost.
+            From fast retail billing counters to wholesale warehouses and
+            transport fleets — manage GST invoices, inventory, and ledgers at
+            zero software cost.
           </p>
         </header>
 
@@ -2043,7 +2041,7 @@ export default function Goal() {
         </div>
       </div>
 
-      <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto mt-16 max-w-350 px-4 sm:px-6">
         <VisionCard />
       </div>
     </section>

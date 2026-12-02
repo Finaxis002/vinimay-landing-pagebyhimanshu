@@ -939,7 +939,7 @@ export default function Faq() {
             })}
 
             {/* Compact WhatsApp Support Strip */}
-            <div className="!mt-3 flex flex-col items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 sm:flex-row">
+            {/* <div className="!mt-3 flex flex-col items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 sm:flex-row">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
                 <MessageCircle className="size-3.5 text-[#8B77FF]" />
                 <span>Still have a question about Vinimay?</span>
@@ -954,7 +954,7 @@ export default function Faq() {
                 <span>Chat with our team on WhatsApp</span>
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </a>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
