@@ -110,7 +110,7 @@ export default function Footer() {
     <footer
       ref={footerRef}
       id="footer"
-      className="relative overflow-hidden bg-[#f4f4f4] text-[#1f1d1e] dark:bg-[#161415] dark:text-[#f2f0f0] border-t border-slate-200/90 dark:border-slate-800/90 pt-32 sm:pt-36 md:pt-40 transition-colors"
+      className="relative overflow-hidden bg-[#f4f4f4] text-[#1f1d1e] dark:bg-[#0B0A16] dark:text-[#f2f0f0] border-t border-slate-200/90 dark:border-white/10 pt-32 sm:pt-36 md:pt-40 transition-colors"
     >
       <style>{`
         .osmo-link {

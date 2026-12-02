@@ -280,25 +280,42 @@ function HoverVideoScreen({
         <div ref={playerHostRef} className="h-full w-full" />
       </div>
 
-      {/* Clean Dimmer When Paused (masks YouTube's built-in "More videos" shelf & title) */}
+      {/* Bright Thumbnail Poster When Paused */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-[#0d0a24]/60 backdrop-blur-[2px] transition-opacity duration-250 ${
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-250 ${
           !isPlaying ? "opacity-100" : "opacity-0"
         }`}
-      />
+      >
+        <img
+          src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
+          alt=""
+          className="h-full w-full object-cover brightness-105 contrast-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-slate-950/20" />
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/80 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white backdrop-blur-md border border-white/15">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          01:45 • Watch Demo
+        </span>
+      </div>
 
-      {/* Single Center Play / Pause Button (No duplicate bottom button) */}
+      {/* Single Center Play / Pause Button */}
       <div
         className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${
           showControls ? "opacity-100" : "opacity-0"
         }`}
       >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-indigo-600/95 text-white shadow-[0_12px_30px_rgba(0,0,0,0.55)] backdrop-blur-md transition-transform duration-200 group-hover:scale-105">
+        <span
+          className={`flex h-16 w-16 items-center justify-center rounded-full shadow-[0_14px_35px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-110 ${
+            isPlaying
+              ? "border border-white/30 bg-slate-950/75 text-white backdrop-blur-md"
+              : "bg-white text-indigo-600 ring-4 ring-white/30"
+          }`}
+        >
           {isPlaying ? (
             <Pause className="h-6 w-6 fill-current" />
           ) : (
-            <Play className="ml-0.5 h-6 w-6 fill-current" />
+            <Play className="ml-1 h-7 w-7 fill-current" />
           )}
         </span>
       </div>
@@ -416,7 +433,7 @@ export default function HowToCreateBill({
       ref={sectionRef}
       id="how-to-create-bill"
       aria-label="How to create GST and Non-GST bills in Vinimay"
-      className="relative overflow-hidden border-t border-white/15 bg-[#1b1448] px-4 py-14 text-white sm:px-6 sm:py-16 lg:py-20"
+      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#141030] via-[#0B0A16] to-[#0B0A16] px-4 py-14 text-white sm:px-6 sm:py-16 lg:py-20"
     >
       {/* Subtle Ambient Backdrop */}
       <div
@@ -424,6 +441,8 @@ export default function HowToCreateBill({
         className="pointer-events-none absolute inset-0 z-0"
       >
         <div className="absolute -top-32 left-1/2 h-[460px] w-[880px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.42)_0%,rgba(79,70,229,0.18)_45%,transparent_75%)] blur-3xl" />
+        <div className="absolute -left-44 top-1/3 h-[340px] w-[340px] rounded-full bg-purple-600/30 blur-[120px]" />
+        <div className="absolute -right-44 top-1/4 h-[360px] w-[360px] rounded-full bg-violet-600/30 blur-[120px]" />
         <div
           className="absolute inset-0 opacity-[0.1]"
           style={{
