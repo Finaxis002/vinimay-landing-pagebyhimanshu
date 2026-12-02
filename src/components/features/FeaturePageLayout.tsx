@@ -708,22 +708,22 @@ export default function FeaturePageLayout({
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-16 sm:pb-24">
           {/* 1. Top Architectural Specification Bar */}
-          <div className="hero-meta-reveal flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 sm:mb-14 border-b border-stone-900/10">
-            <div className="inline-flex items-center gap-3">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#635CB7] text-white text-[10px] font-mono font-bold">
+          <div className="hero-meta-reveal flex flex-wrap items-center justify-between gap-2 sm:gap-4 pb-4 mb-6 sm:pb-6 sm:mb-14 border-b border-stone-900/10">
+            <div className="inline-flex items-center gap-2 sm:gap-3 min-w-0">
+              <span className="inline-flex shrink-0 items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#635CB7] text-white text-[9px] sm:text-[10px] font-mono font-bold">
                 ✦
               </span>
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.22em] text-stone-800">
+              <span className="text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-[0.12em] sm:tracking-[0.22em] text-stone-800 truncate">
                 {badge}
               </span>
             </div>
 
-            <div className="flex items-center gap-6 text-[11px] font-mono uppercase tracking-[0.16em] text-stone-500">
+            <div className="flex items-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-stone-500 shrink-0">
               <span className="hidden sm:inline-flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
                 {statusText}
               </span>
-              <span className="text-stone-400">/</span>
+              <span className="hidden sm:inline text-stone-400">/</span>
               <span className="text-stone-800 font-semibold">{editionText}</span>
             </div>
           </div>

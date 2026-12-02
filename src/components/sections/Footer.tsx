@@ -322,12 +322,6 @@ export default function Footer() {
                 <Link href="/#faq" className="osmo-link whitespace-nowrap">
                   Support &amp; FAQs
                 </Link>
-                <a
-                  href="tel:+919104369797"
-                  className="osmo-link whitespace-nowrap font-medium text-emerald-600 dark:text-emerald-400"
-                >
-                  Help: (+91) 91043 69797
-                </a>
               </nav>
             </div>
 
