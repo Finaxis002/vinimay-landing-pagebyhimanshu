@@ -238,6 +238,7 @@ export default function Navbar() {
     // { href: "/", label: "Home", id: "hero" },
     { href: "#industries", label: "Solutions", id: "industries" },
     { href: "#the-features", label: "Features", id: "the-features" },
+    { href: "/pricing", label: "Pricing", id: "pricing" },
     // { href: "#faq", label: "FAQ", id: "faq" },
   ];
 
@@ -287,18 +288,18 @@ export default function Navbar() {
         </button>
 
         {/* Center: Brand Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-6 h-6 rounded-lg overflow-hidden bg-white/20 p-0.5 backdrop-blur-sm border border-white/30 flex items-center justify-center shrink-0 shadow-xs">
+        <Link href="/" className="flex items-center gap-1 group">
+          <div className="w-7 h-7 flex items-center justify-center shrink-0">
             <Image
-              src="/logo.webp"
+              src="/vinimay_v_logo.png"
               alt="Vinimay Logo"
-              width={24}
-              height={24}
+              width={28}
+              height={28}
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="text-base sm:text-lg font-black tracking-wider text-white uppercase font-sans">
-            Vinimay
+          <span className="text-base sm:text-lg font-normal tracking-[0.22em] text-white uppercase font-sans">
+            INIMAY
           </span>
         </Link>
 
@@ -316,25 +317,28 @@ export default function Navbar() {
       {/* DESKTOP TOP BAR (md and above) */}
       <div className="hidden md:flex max-w-7xl mx-auto items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl overflow-hidden bg-white/20 p-1 backdrop-blur-sm border border-white/30 flex items-center justify-center shrink-0 shadow-sm">
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 group bg-white/90 backdrop-blur-md border border-white rounded-full px-3.5 py-1.5 shadow-sm"
+        >
+          <div className="w-7 h-7 flex items-center justify-center shrink-0">
             <Image
-              src="/logo.webp"
+              src="/vinimay_v_logo.png"
               alt="Vinimay Logo"
-              width={36}
-              height={36}
+              width={28}
+              height={28}
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="text-xl font-bold tracking-tight text-white">
-            Vinimay
+          <span className="text-lg font-medium tracking-[0.25em] text-slate-900 uppercase font-sans">
+            INIMAY
           </span>
         </Link>
 
         {/* Center Floating Pill Menu */}
         <nav className="flex items-center bg-white/15 backdrop-blur-md border border-white/25 rounded-full p-1 px-1.5 shadow-sm text-xs font-semibold">
           {navLinks.map((link) => {
-            const isActive = effectiveActiveSection === link.id;
+            const isActive = link.id === "pricing" ? pathname === "/pricing" : effectiveActiveSection === link.id;
 
             if (link.id === "industries") {
               return (
@@ -558,7 +562,7 @@ export default function Navbar() {
       >
         <div id="mobile-nav-content" className="p-4 sm:p-5 flex flex-col gap-1 text-sm font-semibold text-white/95">
           {navLinks.map((link) => {
-            const isActive = effectiveActiveSection === link.id;
+            const isActive = link.id === "pricing" ? pathname === "/pricing" : effectiveActiveSection === link.id;
 
             if (link.id === "industries") {
               return (

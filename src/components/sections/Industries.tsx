@@ -748,7 +748,7 @@ export default function Industries() {
           </div>
 
           {/* RIGHT COLUMN (6 Cols): Pinned / Sticky Dual-Layer Crossfade Stage */}
-          <div className="lg:sticky lg:top-28 lg:self-start lg:col-span-6">
+          <div className="hidden lg:block lg:sticky lg:top-28 lg:self-start lg:col-span-6">
             <div
               onPointerMove={handlePointerMove}
               onPointerLeave={resetTilt}
@@ -764,7 +764,7 @@ export default function Industries() {
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                   <span className="ml-2 font-mono text-[11px] font-semibold text-slate-400 transition-all duration-300">
-                    vinimay.app / {activeIndustry.id}
+                    vinimay.sharda.co.in / {activeIndustry.id}
                   </span>
                 </div>
 

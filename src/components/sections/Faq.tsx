@@ -694,7 +694,7 @@ export default function Faq() {
           {/* ═══════════════════════════════════════════════════════════════════
               LEFT COLUMN (5 Cols): 3D Molded Acrylic Folder + Upright Paper Sheets
              ═══════════════════════════════════════════════════════════════════ */}
-          <div className="flex flex-col items-center lg:col-span-5">
+          <div className="hidden lg:flex lg:flex-col lg:items-center lg:col-span-5">
             <div
               onClick={handleNextFolderSheet}
               className="group relative h-[465px] w-full max-w-[390px] cursor-pointer select-none sm:h-[490px] sm:max-w-[410px]"
@@ -884,20 +884,20 @@ export default function Faq() {
                   }`}
                 >
                   {/* Compact Accordion Header */}
-                  <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:py-3">
-                    <div className="flex flex-1 items-center gap-3">
+                  <div className="flex items-center justify-between gap-2.5 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3">
+                    <div className="flex flex-1 items-center gap-2.5 sm:gap-3">
                       <div
-                        className={`flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                        className={`flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                           isOpen
                             ? "border-[#8B77FF] bg-[#8B77FF] text-white"
                             : "border-slate-200 bg-slate-50 text-slate-500 group-hover:border-purple-200 group-hover:text-[#8B77FF]"
                         }`}
                       >
-                        <IconComponent className="size-4" />
+                        <IconComponent className="size-3.5 sm:size-4" />
                       </div>
 
                       <h3
-                        className={`text-xs sm:text-sm ${
+                        className={`text-xs sm:text-sm leading-snug ${
                           isOpen
                             ? "font-bold text-slate-950"
                             : "font-semibold text-slate-800 group-hover:text-slate-950"

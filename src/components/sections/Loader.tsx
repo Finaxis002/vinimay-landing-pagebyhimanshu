@@ -252,17 +252,11 @@ export default function Loader({
             ref={(el) => {
               shuttersRef.current[col] = el;
             }}
-            className="v-loader-shutter h-full w-full will-change-transform"
+            className="v-loader-shutter h-full w-[calc(100%+2px)] will-change-transform"
             style={{
               background: isDark
                 ? "linear-gradient(180deg, #0B091A 0%, #06050D 100%)"
                 : "linear-gradient(180deg, #FFFFFF 0%, #F5F4EF 100%)",
-              borderRight:
-                col < 4
-                  ? isDark
-                    ? "1px solid rgba(255, 255, 255, 0.03)"
-                    : "1px solid rgba(20, 17, 43, 0.04)"
-                  : "none",
             }}
           />
         ))}

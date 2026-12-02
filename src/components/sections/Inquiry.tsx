@@ -224,21 +224,21 @@ export default function Inquiry() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <section id="inquiry" className="relative bg-white pt-16 sm:pt-20 pb-0">
-      <div className="max-w-350 mx-auto px-4 sm:px-6 relative z-20 -mb-28 sm:-mb-32">
-        <div className="bg-[#f4f5f7] rounded-3xl lg:rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-[#E2E8F0] shadow-[0_20px_40px_-15px_rgba(15,23,42,0.08)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
+    <section id="inquiry" className="relative bg-white pt-10 sm:pt-20 pb-0">
+      <div className="max-w-350 mx-auto px-3 sm:px-6 relative z-20 -mb-16 sm:-mb-32">
+        <div className="bg-[#f4f5f7] rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] p-5 sm:p-12 lg:p-16 border border-[#E2E8F0] shadow-[0_20px_40px_-15px_rgba(15,23,42,0.08)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-14 items-stretch">
             {/* Left Column */}
             <div className="lg:col-span-6 flex flex-col pr-0 lg:pr-4">
               <div className="lg:-mt-3">
                 <ArcHeading
                   as="h2"
-                  className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight mb-4"
+                  className="text-2xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight mb-2 sm:mb-4"
                 >
                   Need help getting started?
                 </ArcHeading>
               </div>
-              <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-500 text-xs sm:text-base leading-relaxed">
                 Have questions? Share your details here. Our team will reach out
                 to understand your business needs and set up your
                 account—completely free.
@@ -367,7 +367,7 @@ export default function Inquiry() {
                   <label className="block text-sm font-semibold text-slate-900 mb-3">
                     What best describes your business?
                   </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
                     {productOptions.map((prod) => {
                       const isSelected = industry === prod;
                       return (
@@ -377,7 +377,7 @@ export default function Inquiry() {
                           aria-pressed={isSelected}
                           whileTap={{ scale: 0.97 }}
                           onClick={() => setIndustry(isSelected ? "" : prod)}
-                          className={`product-interest-btn relative flex items-center gap-3 rounded-xl border p-2 text-left text-[13px] font-semibold transition-colors duration-200 ${
+                          className={`product-interest-btn relative flex items-center gap-2 sm:gap-3 rounded-xl border p-1.5 sm:p-2 text-left text-[11px] sm:text-[13px] font-semibold leading-tight transition-colors duration-200 ${
                             isSelected
                               ? "border-transparent bg-transparent text-white"
                               : "border-slate-200 bg-white text-slate-900 hover:border-[#7169CD]"
@@ -393,7 +393,7 @@ export default function Inquiry() {
                             />
                           )}
                           <span
-                            className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                            className={`relative z-10 flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                               isSelected
                                 ? "border-white/30 bg-white/10 text-white"
                                 : "border-slate-200 bg-white text-slate-600 shadow-sm"
@@ -402,7 +402,7 @@ export default function Inquiry() {
                             <svg
                               aria-hidden="true"
                               viewBox="0 0 24 24"
-                              className="h-[18px] w-[18px]"
+                              className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]"
                               fill="none"
                               stroke="currentColor"
                               strokeWidth="1.8"

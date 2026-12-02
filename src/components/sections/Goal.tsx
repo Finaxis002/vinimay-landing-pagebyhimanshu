@@ -1863,10 +1863,10 @@ function StackCard({
         top: TOP_OFFSET + index * STACK_GAP,
         scale: reduceMotion ? 1 : scale,
       }}
-      className={`sticky grid min-h-110 origin-top grid-rows-[auto_1fr] overflow-hidden rounded-4xl border border-black/5 shadow-[0_-8px_40px_-12px_rgba(30,10,80,0.18)] md:h-[min(470px,calc(100dvh-160px))] md:grid-cols-2 md:grid-rows-1 ${item.theme}`}
+      className={`sticky grid min-h-0 origin-top grid-rows-[auto_1fr] overflow-hidden rounded-3xl sm:rounded-4xl border border-black/5 shadow-[0_-8px_40px_-12px_rgba(30,10,80,0.18)] md:h-[min(470px,calc(100dvh-160px))] md:grid-cols-2 md:grid-rows-1 ${item.theme}`}
     >
       {/* Left Column */}
-      <div className="flex flex-col justify-between gap-5 p-6 sm:p-9 lg:p-10">
+      <div className="flex min-w-0 flex-col justify-between gap-3 sm:gap-5 p-4 sm:p-9 lg:p-10">
         <div className="flex items-center justify-between gap-3">
           <div
             className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-white shadow-sm ${item.accentIcon}`}
@@ -1890,23 +1890,23 @@ function StackCard({
 
           <h3
             id={`${item.id}-heading`}
-            className="mt-2.5 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl lg:text-[2rem] lg:leading-tight"
+            className="mt-2 sm:mt-2.5 text-xl font-black tracking-tight text-slate-900 sm:text-3xl lg:text-[2rem] lg:leading-tight"
           >
             {item.title}
           </h3>
 
-          <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-1.5 sm:mt-2.5 max-w-lg text-xs sm:text-base leading-relaxed text-slate-600">
             {item.description}
           </p>
 
           <ul
             aria-label={`${item.title} key features`}
-            className="mt-4 flex flex-wrap gap-2"
+            className="mt-3 sm:mt-4 flex flex-col items-start sm:flex-row sm:flex-wrap gap-1.5 sm:gap-2"
           >
             {item.highlights.map((feature) => (
               <li
                 key={feature}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-slate-800 shadow-2xs ring-1 ring-black/5"
+                className="inline-flex w-full sm:w-auto items-center gap-2 sm:gap-1.5 rounded-xl sm:rounded-full bg-white/85 px-3 py-1.5 sm:py-1 text-[11px] sm:text-xs font-semibold text-slate-800 shadow-2xs ring-1 ring-black/5"
               >
                 <CheckCircle2
                   className={`h-3.5 w-3.5 shrink-0 ${item.accentText}`}
@@ -1933,7 +1933,7 @@ function StackCard({
       </div>
 
       {/* Right Column */}
-      <div className="relative min-h-65 p-3 sm:p-4 md:min-h-0">
+      <div className="relative min-h-65 p-2.5 sm:p-4 md:min-h-0">
         <IndustryArchitecturalSchematic
           variant={item.variant}
           isActive={isSchematicActive}

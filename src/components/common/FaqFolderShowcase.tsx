@@ -237,7 +237,7 @@ export default function FaqFolderShowcase({
         {/* ── Single-Frame 2-Column Interactive Layout ── */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* LEFT COLUMN (5 Cols): 3D Molded Acrylic Folder + Upright Paper Sheets */}
-          <div className="flex flex-col items-center lg:col-span-5">
+          <div className="hidden lg:flex lg:flex-col lg:items-center lg:col-span-5">
             <div
               onClick={handleNextFolderSheet}
               className="group relative h-[465px] w-full max-w-[390px] cursor-pointer select-none sm:h-[490px] sm:max-w-[410px]"
@@ -418,7 +418,7 @@ export default function FaqFolderShowcase({
                   }`}
                 >
                   {/* Compact Accordion Header */}
-                  <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:py-3">
+                  <div className="flex items-center justify-between gap-2.5 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3">
                     <div className="flex flex-1 items-center gap-3">
                       <div
                         className={`flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${

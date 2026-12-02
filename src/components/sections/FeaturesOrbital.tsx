@@ -533,6 +533,7 @@ function LiveModuleCanvas({ activeIdx }: { activeIdx: number }) {
 
 export default function FeaturesOrbital() {
   const [activeIdx, setActiveIdx] = useState<number>(0);
+  const [dragX, setDragX] = useState<number>(0);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
   const [dockMouseX, setDockMouseX] = useState<number | null>(null);
 
@@ -703,7 +704,7 @@ export default function FeaturesOrbital() {
             onMouseLeave={() => setDockMouseX(null)}
             role="tablist"
             aria-label="Select Vinimay feature suite"
-            className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto rounded-3xl border border-white/15 bg-white/[0.07] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:gap-2.5 sm:px-3"
+            className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto px-1 py-1 sm:rounded-3xl sm:border sm:border-white/15 sm:bg-white/[0.07] sm:p-2 sm:px-3 sm:shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:backdrop-blur-2xl sm:gap-2.5"
           >
             {SUITES.map((suite, idx) => {
               const Icon = suite.icon;
@@ -723,10 +724,10 @@ export default function FeaturesOrbital() {
                   style={{
                     transform: `scale(${scale})`,
                   }}
-                  className={`group relative flex shrink-0 items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs font-bold transition-all duration-200 ease-out sm:px-4 ${
+                  className={`group relative flex shrink-0 items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold transition-all duration-200 ease-out sm:px-4 sm:py-2.5 ${
                     isSelected
                       ? "bg-white text-slate-950 shadow-lg"
-                      : "text-slate-300 hover:bg-white/10 hover:text-white"
+                      : "bg-white/[0.07] text-slate-300 hover:bg-white/10 hover:text-white sm:bg-transparent"
                   }`}
                 >
                   <span
@@ -747,7 +748,7 @@ export default function FeaturesOrbital() {
                   {isSelected && (
                     <span
                       style={{ backgroundColor: suite.accent }}
-                      className="absolute -bottom-1 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full"
+                      className="hidden sm:block absolute -bottom-1 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full"
                     />
                   )}
                 </button>
@@ -759,40 +760,42 @@ export default function FeaturesOrbital() {
         {/* Asymmetric Awwwards Bento Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 lg:mt-14 lg:grid-cols-12 lg:gap-6">
           {/* LEFT BENTO COLUMN (3 Cols): Live Metrics + Quick Module Index */}
-          <div className="bento-reveal flex flex-col gap-5 lg:col-span-3">
-            {/* Metric Tile 1 */}
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                  Performance
-                </span>
-                <Zap
-                  style={{ color: activeSuite.accent }}
-                  className="h-4 w-4 transition-colors duration-500"
-                />
+          <div className="bento-reveal flex flex-col gap-3 lg:gap-5 lg:col-span-3">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-5">
+              {/* Metric Tile 1 */}
+              <div className="relative overflow-hidden rounded-2xl lg:rounded-3xl border border-white/10 bg-white/[0.04] p-4 lg:p-6 backdrop-blur-xl">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] lg:text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                    Performance
+                  </span>
+                  <Zap
+                    style={{ color: activeSuite.accent }}
+                    className="h-4 w-4 transition-colors duration-500"
+                  />
+                </div>
+                <p className="mt-2 lg:mt-4 font-mono text-2xl lg:text-4xl font-black tracking-tight text-white">
+                  {activeSuite.statValue}
+                </p>
+                <p className="mt-1 text-[11px] lg:text-xs font-semibold text-slate-400">
+                  {activeSuite.statLabel}
+                </p>
               </div>
-              <p className="mt-4 font-mono text-4xl font-black tracking-tight text-white">
-                {activeSuite.statValue}
-              </p>
-              <p className="mt-1 text-xs font-semibold text-slate-400">
-                {activeSuite.statLabel}
-              </p>
-            </div>
 
-            {/* Metric Tile 2 */}
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                  Compliance
-                </span>
-                <TrendingUp className="h-4 w-4 text-emerald-400" />
+              {/* Metric Tile 2 */}
+              <div className="relative overflow-hidden rounded-2xl lg:rounded-3xl border border-white/10 bg-white/[0.04] p-4 lg:p-6 backdrop-blur-xl">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] lg:text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                    Compliance
+                  </span>
+                  <TrendingUp className="h-4 w-4 text-emerald-400" />
+                </div>
+                <p className="mt-2 lg:mt-4 font-mono text-2xl lg:text-4xl font-black tracking-tight text-emerald-300">
+                  {activeSuite.secondaryStatValue}
+                </p>
+                <p className="mt-1 text-[11px] lg:text-xs font-semibold text-slate-400">
+                  {activeSuite.secondaryStatLabel}
+                </p>
               </div>
-              <p className="mt-4 font-mono text-4xl font-black tracking-tight text-emerald-300">
-                {activeSuite.secondaryStatValue}
-              </p>
-              <p className="mt-1 text-xs font-semibold text-slate-400">
-                {activeSuite.secondaryStatLabel}
-              </p>
             </div>
 
             {/* Suite Counter & Prev/Next Stepper */}
@@ -834,12 +837,52 @@ export default function FeaturesOrbital() {
           <div className="bento-reveal lg:col-span-6">
             <div
               ref={heroStageRef}
-              onPointerMove={handleCardPointerMove}
-              onPointerLeave={resetCardTilt}
-              style={{
-                transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              onPointerDown={(e) => {
+                if (typeof window !== "undefined" && window.innerWidth >= 1024) return;
+                e.currentTarget.dataset.dragStartX = String(e.clientX);
               }}
-              className={`relative flex h-full min-h-[450px] flex-col justify-between overflow-hidden rounded-[2.2rem] border border-white/20 bg-gradient-to-br p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] transition-transform duration-200 ease-out sm:p-9 ${activeSuite.gradientClass}`}
+              onPointerUp={(e) => {
+                const startX = Number(e.currentTarget.dataset.dragStartX);
+                delete e.currentTarget.dataset.dragStartX;
+                if (!Number.isNaN(startX)) {
+                  const dx = e.clientX - startX;
+                  if (dx < -40) {
+                    selectSuite(activeIdx + 1);
+                    setDragX(140);
+                    requestAnimationFrame(() => requestAnimationFrame(() => setDragX(0)));
+                    return;
+                  }
+                  if (dx > 40) {
+                    selectSuite(activeIdx - 1);
+                    setDragX(-140);
+                    requestAnimationFrame(() => requestAnimationFrame(() => setDragX(0)));
+                    return;
+                  }
+                }
+                setDragX(0);
+              }}
+              onPointerCancel={(e) => {
+                delete e.currentTarget.dataset.dragStartX;
+                setDragX(0);
+              }}
+              onPointerMove={(e) => {
+                const startX = e.currentTarget.dataset.dragStartX;
+                if (startX !== undefined) {
+                  setDragX(e.clientX - Number(startX));
+                } else {
+                  handleCardPointerMove(e);
+                }
+              }}
+              onPointerLeave={(e) => {
+                delete e.currentTarget.dataset.dragStartX;
+                setDragX(0);
+                resetCardTilt();
+              }}
+              style={{
+                transform: `perspective(1100px) translateX(${dragX}px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                opacity: dragX !== 0 ? Math.max(0.45, 1 - Math.abs(dragX) / 260) : 1,
+              }}
+              className={`relative flex h-full min-h-[450px] touch-pan-y select-none flex-col justify-between overflow-hidden rounded-[2.2rem] border border-white/20 bg-gradient-to-br p-7 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)] ${dragX === 0 ? "transition-all duration-300 ease-out" : ""} sm:p-9 ${activeSuite.gradientClass}`}
             >
               {/* Specular Cursor Glare Overlay */}
               <div
