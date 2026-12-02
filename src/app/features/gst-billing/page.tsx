@@ -11,6 +11,9 @@ import { GST_STACKING_CARDS } from "@/content/stackingCardsData";
 import FeatureTestimonialCard from "@/components/features/FeatureTestimonialCard";
 import FeatureDashboardPreview from "@/components/features/FeatureDashboardPreview";
 import FeatureCtaBanner from "@/components/features/FeatureCtaBanner";
+import { VelocityMarquee } from "@/components/common/VelocityMarquee";
+import { cn } from "@/lib/utils";
+import ScrollThisSection from "@/components/common/ScrollThisSection";
 
 export const metadata: Metadata = {
   title: "GST Billing & Invoicing – Vinimay",
@@ -28,11 +31,12 @@ export const metadata: Metadata = {
 };
 
 export default function GstBillingPage() {
+  const outline = "text-transparent [-webkit-text-stroke:2px_#f3f1ea]";
   return (
     <>
       <Navbar />
 
-      <main className="min-h-screen">
+      <main className="min-h-screen ">
         <FeaturePageLayout
           badge="GST Billing & Invoicing"
           title="Create GST Invoices Faster With Vinimay"
@@ -53,9 +57,24 @@ export default function GstBillingPage() {
           //   />
           // }
         >
-          {/* Section 0: Statutory GST Compliance & Automation */}
-          <GSTComplianceTabsSection />
+          <ScrollThisSection>
+            <div className="bg-[#1d1953]  text-purple-50  sm:py-5 sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+              <VelocityMarquee
+                className="py-6"
+                trackClassName="text-lg  font-bold uppercase tracking-tighter  sm:text-[110px]"
+              >
+                <span className="pr-10">GST Billing</span>
+                <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10">Invoice</span>
+                <span className="pr-10 text-purple-300">→</span>
+              </VelocityMarquee>
+            </div>
+            {/* Section 0: Statutory GST Compliance & Automation */}
+            <GSTComplianceTabsSection />
+          </ScrollThisSection>
 
+          {/* Section 0: Statutory GST Compliance & Automation */}
+          {/* <GSTComplianceTabsSection /> */}
           {/* Section 1: Watch an invoice build itself (GST Invoice Story) */}
           <GstInvoiceStory />
 

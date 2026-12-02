@@ -11,6 +11,8 @@ import { POS_STACKING_CARDS } from "@/content/stackingCardsData";
 import FeatureTestimonialCard from "@/components/features/FeatureTestimonialCard";
 import FeatureDashboardPreview from "@/components/features/FeatureDashboardPreview";
 import FeatureCtaBanner from "@/components/features/FeatureCtaBanner";
+import ScrollThisSection from "@/components/common/ScrollThisSection";
+import { VelocityMarquee } from "@/components/common/VelocityMarquee";
 
 export const metadata: Metadata = {
   title: "POS Billing Software & Counter Checkout – Vinimay",
@@ -32,15 +34,15 @@ export default function PosBillingPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen">
+      <main className="min-h-screen ">
         <FeaturePageLayout
           badge="Point of Sale (POS)"
           title="Lightning-Fast Counter POS for High-Volume Stores"
           backgroundImage="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=1600&auto=format&fit=crop&q=80"
           // lead="A fast, offline-friendly point-of-sale built for counters that can't afford to slow down. Barcode scanning, split payments, and instant thermal printing."
           trustChips={[
-            "⚡ Sub-second Barcode Scan",
-            "📶 Works 100% Offline",
+            "⚡ Short code POS commands",
+            // "📶 Works 100% Offline",
             "🖨️ Thermal & WhatsApp Receipts",
           ]}
           // screenComponent={
@@ -59,8 +61,21 @@ export default function PosBillingPage() {
           //   />
           // }
         >
-          {/* Section 0: Sub-second Counter Performance Workflow Showcase */}
-          <POSTabsSection />
+          <ScrollThisSection>
+            <div className="bg-[#1d1953]  text-purple-50  sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+              <VelocityMarquee
+                className="py-6"
+                trackClassName="text-lg sm:text-7xl font-bold uppercase tracking-tighter  sm:text-[110px]"
+              >
+                <span className="pr-10"> Thermal & WhatsApp Receipts</span>
+                <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10"> Low-Stock Alerts</span>
+                <span className="pr-10 text-purple-300">→</span>
+              </VelocityMarquee>
+            </div>
+            {/* Section 0: Sub-second Counter Performance Workflow Showcase */}
+            <POSTabsSection />
+          </ScrollThisSection>
 
           {/* Section 1: From Scan to Sale 6-Step Scroll Story */}
           <PosScrollStory />

@@ -26,6 +26,7 @@ interface VinimayAppShellProps {
   companyName?: string;
   isLoading?: boolean;
   isPaused?: boolean;
+  hoveredNavKey?: string | null;
   onNavigate?: (key: string) => void;
   children: ReactNode;
 }
@@ -35,6 +36,7 @@ export function VinimayAppShell({
   companyName = "Dhurandhar Fitness",
   isLoading = false,
   isPaused = false,
+  hoveredNavKey = null,
   onNavigate,
   children,
 }: VinimayAppShellProps) {
@@ -162,21 +164,29 @@ export function VinimayAppShell({
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTabKey === item.key;
+              const isSimulatedHover = !isActive && hoveredNavKey === item.key;
               return (
                 <button
                   key={item.key}
                   type="button"
+                  data-nav-key={item.key}
                   onClick={() => onNavigate?.(item.key)}
-                  className={`w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-medium transition-all duration-300 cursor-pointer group relative overflow-hidden ${
+                  className={`w-full text-left flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-medium transition-all duration-200 cursor-pointer group relative overflow-hidden ${
                     isActive
-                      ? "bg-gradient-to-r from-[#7c5cfc] to-[#8d6ffd] text-white shadow-sm shadow-purple-500/25 font-bold scale-[1.02]"
-                      : "text-slate-600 hover:bg-purple-50/80 hover:text-[#7c5cfc] hover:translate-x-0.5"
+                      ? "bg-gradient-to-r from-[#7c5cfc] to-[#8d6ffd] text-white shadow-sm shadow-purple-500/25 font-bold scale-[1.02] hover:brightness-105 hover:scale-[1.03] hover:shadow-md hover:shadow-purple-500/35"
+                      : isSimulatedHover
+                        ? "bg-purple-50/90 text-[#7c5cfc] translate-x-0.5 scale-[1.02] shadow-[0_2px_10px_rgba(124,92,252,0.16)]"
+                        : "text-slate-600 hover:bg-purple-50/90 hover:text-[#7c5cfc] hover:translate-x-0.5 hover:scale-[1.02] hover:shadow-[0_2px_10px_rgba(124,92,252,0.16)]"
                   }`}
                 >
                   <div className="flex items-center gap-2 relative z-10">
                     <Icon
-                      className={`w-3.5 h-3.5 shrink-0 transition-transform group-hover:scale-110 ${
-                        isActive ? "text-white" : "text-slate-400 group-hover:text-[#7c5cfc]"
+                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+                        isActive
+                          ? "text-white"
+                          : isSimulatedHover
+                            ? "scale-110 text-[#7c5cfc]"
+                            : "text-slate-400 group-hover:text-[#7c5cfc]"
                       }`}
                     />
                     <span className="truncate">{item.label}</span>

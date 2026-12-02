@@ -9,30 +9,25 @@ interface BrandItem {
 }
 
 const BRANDS: BrandItem[] = [
-  { name: "Pizza Hut", image: "/trusted-brands/pizzahut.png" },
-  { name: "Potful", image: "/trusted-brands/potful.png" },
-  { name: "Nando's", image: "/trusted-brands/nandos.png" },
-  { name: "SOCIAL", image: "/trusted-brands/social.png" },
-  { name: "Cinnabon", image: "/trusted-brands/cinnabon.png" },
-  { name: "REBEL FOODS", image: "/trusted-brands/rebelfoods.png" },
-  { name: "BOX8", image: "/trusted-brands/box8.png" },
-  { name: "Biryani by Kilo", image: "/trusted-brands/biryanibykilo.png" },
-  { name: "McDonald's", image: "/trusted-brands/mcdonalds.png" },
-  { name: "KFC", image: "/trusted-brands/kfc.png" },
-  { name: "ANAND Sweets", image: "/trusted-brands/anand.png" },
-  { name: "SUBWAY", image: "/trusted-brands/subway.png" },
-  { name: "DUNKIN' DONUTS", image: "/trusted-brands/dunkin.png" },
-  { name: "BIG BOWL", image: "/trusted-brands/bigbowl.png" },
-  { name: "CHINESE WOK", image: "/trusted-brands/chinesewok.png" },
-  { name: "BIKANERVALA", image: "/trusted-brands/bikanervala.png" },
-  { name: "BARBEQUE NATION", image: "/trusted-brands/barbequenation.png" },
-  { name: "Haldiram's", image: "/trusted-brands/haldirams.png" },
+  // { name: "Pizza Hut", image: "/trusted-brands/pizzahut.png" },
+  { name: "Potful", image: "/trusted-brands/potful.webp" },
+  { name: "Nando's", image: "/trusted-brands/nandos.jpeg" },
+  // { name: "Biryani by Kilo", image: "/trusted-brands/biryanibykilo.png" },
+  { name: "McDonald's", image: "/trusted-brands/mcdonalds.jpeg" },
+  { name: "KFC", image: "/trusted-brands/kfc.jpeg" },
+  { name: "ANAND Sweets", image: "/trusted-brands/anand.jpeg" },
+  { name: "SUBWAY", image: "/trusted-brands/subway.jpeg" },
+  // { name: "DUNKIN' DONUTS", image: "/trusted-brands/dunkin.png" },
+  // { name: "CHINESE WOK", image: "/trusted-brands/chinesewok.png" },
+  { name: "BIKANERVALA", image: "/trusted-brands/bikanervala.jpeg" },
+  { name: "BARBEQUE NATION", image: "/trusted-brands/barbequenation.jpeg" },
+  { name: "Haldiram's", image: "/trusted-brands/haldirams.jpeg" },
   { name: "WOW! momo", image: "/trusted-brands/wowmomo.png" },
-  { name: "chili's", image: "/trusted-brands/chilis.png" },
+  { name: "chili's", image: "/trusted-brands/chilis.jpeg" },
 ];
 
-const ROW_ONE = BRANDS.slice(0, 10);
-const ROW_TWO = BRANDS.slice(10);
+const ROW_ONE = BRANDS.slice(0, 5);
+const ROW_TWO = BRANDS.slice(5, 10);
 
 const FADE_MASK =
   "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)";
@@ -41,16 +36,29 @@ function BrandCard({ brand, hidden }: { brand: BrandItem; hidden?: boolean }) {
   return (
     <div
       title={hidden ? undefined : brand.name}
-      className="group flex-none w-32 h-24 sm:w-40 sm:h-28 lg:w-44 lg:h-28 rounded-xl sm:rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1 sm:p-1.5 overflow-hidden select-none transition-colors duration-200 hover:border-purple-300"
+      className="
+        group flex-none select-none
+        w-32 h-24 sm:w-40 sm:h-28 lg:w-44 lg:h-28
+        rounded-2xl bg-white
+        border border-slate-200/80
+        shadow-[0_1px_2px_rgba(15,23,42,0.04)]
+        p-4 sm:p-5
+        flex items-center justify-center
+        transition-all duration-300 ease-out
+        hover:-translate-y-1 hover:border-purple-300
+        hover:shadow-[0_10px_24px_-8px_rgba(124,58,237,0.25)]
+      "
     >
-      <Image
-        src={brand.image}
-        alt={hidden ? "" : brand.name}
-        width={160}
-        height={160}
-        loading="eager"
-        className="w-full h-full max-w-full max-h-full object-contain scale-125 opacity-95 transition duration-200 group-hover:scale-[1.32] group-hover:opacity-100"
-      />
+      <div className="relative h-full w-full">
+        <Image
+          src={brand.image}
+          alt={hidden ? "" : brand.name}
+          fill
+          sizes="(min-width: 1024px) 144px, (min-width: 640px) 120px, 96px"
+          loading="eager"
+          className="object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+        />
+      </div>
     </div>
   );
 }

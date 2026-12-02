@@ -11,6 +11,8 @@ import { TRANSACTION_STACKING_CARDS } from "@/content/stackingCardsData";
 import FeatureTestimonialCard from "@/components/features/FeatureTestimonialCard";
 import FeatureDashboardPreview from "@/components/features/FeatureDashboardPreview";
 import FeatureCtaBanner from "@/components/features/FeatureCtaBanner";
+import ScrollThisSection from "@/components/common/ScrollThisSection";
+import { VelocityMarquee } from "@/components/common/VelocityMarquee";
 
 export const metadata: Metadata = {
   title: "Transaction Management & Accounting Ledger – Vinimay",
@@ -59,8 +61,23 @@ export default function TransactionsPage() {
           //   />
           // }
         >
-          {/* Section 0: Double-Entry Accounting & Audit Trail */}
-          <TransactionTabsSection />
+          <ScrollThisSection>
+            <div className="bg-[#1d1953]  text-purple-50   sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+              <VelocityMarquee
+                className="py-6"
+                trackClassName="text-lg font-bold uppercase tracking-tight  sm:text-[110px]"
+              >
+                <span className="pr-10">Easy </span>
+                 <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10">Invoice Making</span>
+                <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10"> Receivables</span>
+                <span className="pr-10 text-purple-300">→</span>
+              </VelocityMarquee>
+            </div>
+            {/* Section 0: Double-Entry Accounting & Audit Trail */}
+            <TransactionTabsSection />
+          </ScrollThisSection>
 
           {/* Section 1: Double-Entry Books & Daybook Scroll Story */}
           <TransactionScrollStory />
