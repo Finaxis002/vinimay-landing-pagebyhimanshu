@@ -42,7 +42,7 @@ export default function GstBillingPage() {
           badge="GST Billing & Invoicing"
           title="Create GST Invoices Faster With Vinimay"
           backgroundImage="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1600&auto=format&fit=crop&q=80"
-          // lead="Generate GST-compliant invoices, manage taxes, track payments and share professional bills with your customers, all in one simple platform."
+          lead="Generate GST-compliant invoices, manage taxes, track payments and share professional bills with your customers, all in one simple platform."
           trustChips={[
             "🛡 100% GST compliant",
             "🖱 Easy to use",
@@ -58,11 +58,12 @@ export default function GstBillingPage() {
           //   />
           // }
         >
-          <ScrollThisSection>
+          <ScrollThisSection mode="parallax" parallaxSpeed={0.4}>
             <div className="bg-[#1d1953]  text-purple-50  sm:py-5 sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+             
               <VelocityMarquee
-                className="py-6"
-                trackClassName="text-lg  font-bold uppercase tracking-tighter  sm:text-[110px]"
+                className="py-5"
+                trackClassName="text-lg font-bold uppercase tracking-tighter sm:text-[120px] font-heading"
               >
                 <span className="pr-10">GST Billing</span>
                 <span className="pr-10 text-purple-300">→</span>

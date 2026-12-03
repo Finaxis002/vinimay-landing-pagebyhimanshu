@@ -583,14 +583,6 @@ export default function WhatIsVinimay() {
                           strokeLinecap="round"
                           style={{ strokeDasharray: 600, strokeDashoffset: 0 }}
                         />
-                        {/* Interactive Beacon at Highest Peak */}
-                        <circle
-                          cx="510"
-                          cy="24"
-                          r="6"
-                          fill="#584FB2"
-                          className="animate-ping opacity-75"
-                        />
                         <circle
                           cx="510"
                           cy="24"

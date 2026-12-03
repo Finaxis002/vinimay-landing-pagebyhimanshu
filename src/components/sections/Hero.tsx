@@ -64,7 +64,6 @@ export default function Hero() {
   const heroSlotRef = useRef<HTMLDivElement | null>(null);
   const laptopRef = useRef<HTMLDivElement | null>(null);
   const laptopEntranceRef = useRef<HTMLDivElement | null>(null);
-  const heroPhoneRef = useRef<HTMLDivElement | null>(null);
   const glowRef = useRef<HTMLDivElement | null>(null);
   const pinnedSectionRef = useRef<HTMLElement | null>(null);
   const pinnedTargetRef = useRef<HTMLDivElement | null>(null);
@@ -250,7 +249,6 @@ export default function Hero() {
         const heroOuter = heroOuterRef.current;
         const heroSlot = heroSlotRef.current;
         const heroMockup = laptopRef.current;
-        const heroPhone = heroPhoneRef.current;
         const heroGlow = glowRef.current;
         const pinnedSection = pinnedSectionRef.current;
         const pinnedTarget = pinnedTargetRef.current;
@@ -291,11 +289,11 @@ export default function Hero() {
 
         const syncVisibility = (handedOff: boolean) => {
           gsap.set(heroMockup, {
-            autoAlpha: handedOff ? 0 : 1,
+            opacity: handedOff ? 0 : 1,
             pointerEvents: handedOff ? "none" : "auto",
           });
           gsap.set(pinnedStage, {
-            autoAlpha: handedOff ? 1 : 0,
+            opacity: handedOff ? 1 : 0,
             pointerEvents: handedOff ? "auto" : "none",
           });
         };
@@ -374,32 +372,6 @@ export default function Hero() {
             0,
           );
 
-        if (heroPhone) {
-          morphTl
-            .to(
-              heroPhone,
-              {
-                x: 56,
-                y: -44,
-                rotation: 4.5,
-                duration: 0.5,
-                ease: "sine.out",
-              },
-              0,
-            )
-            .to(
-              heroPhone,
-              {
-                x: 0,
-                y: 0,
-                rotation: 0,
-                duration: 0.5,
-                ease: "sine.inOut",
-              },
-              0.5,
-            );
-        }
-
         if (pinnedCopyWrap) {
           const summonEls = pinnedCopyWrap.querySelectorAll("h2, p, a");
           if (summonEls.length > 0) {
@@ -412,7 +384,7 @@ export default function Hero() {
                 duration: 0.38,
                 stagger: 0.08,
                 ease: "power2.out",
-                force3D: true,
+                force3D: false,
               },
               0.46,
             );
@@ -767,7 +739,6 @@ export default function Hero() {
                   {/* Desktop Companion Smartphone Mockup */}
                   <div
                     id="hero-phone-mockup"
-                    ref={heroPhoneRef}
                     onClick={() => {
                       const nextIdx = (currentTabIdx + 1) % TAB_KEYS.length;
                       handleNavigate(TAB_KEYS[nextIdx]);
@@ -785,8 +756,10 @@ export default function Hero() {
                           {TAB_KEYS.map((key, idx) => (
                             <div
                               key={key}
-                              className={`absolute inset-0 w-full h-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] [backface-visibility:hidden] ${
-                                Math.abs(idx - currentTabIdx) <= 1 ? "will-change-transform" : ""
+                              className={`absolute inset-0 w-full h-full transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [transform-style:preserve-3d] [backface-visibility:hidden] ${
+                                idx !== currentTabIdx && Math.abs(idx - currentTabIdx) <= 1
+                                  ? "will-change-transform"
+                                  : ""
                               } bg-[#f8fafc] flex flex-col ${getSlideClass(
                                 key,
                               )}`}

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import FeaturePageLayout from "@/components/features/FeaturePageLayout";
-import AllIndustriesExplorer from "@/components/industries/AllIndustriesExplorer";
+// import AllIndustriesExplorer from "@/components/industries/AllIndustriesExplorer";
+
 import IndustryFaqSection from "@/components/industries/IndustryFaqSection";
 import { getIndustryFaq } from "@/content/industryFaqData";
+import WhatDoYouRun from "@/components/industries/WhatDoYouRun";
 
 export const metadata: Metadata = {
   title: "Industry-Specific Billing & Inventory Solutions | Vinimay",
@@ -34,9 +36,10 @@ export default function IndustriesIndexPage() {
       <main className="min-h-screen">
         <FeaturePageLayout
           badge="Industry-Specific Workflows"
-          title="Tailored Solutions for Every Industry"
+          title="Will it fit your business?
+Check before you sign up."
           backgroundImage="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop&q=80"
-          lead="Explore workflows for billing, inventory and transaction records across different industries. Each solution page explains how Vinimay can support the day-to-day records your business needs."
+          lead="Pick what you do. We’ll show what works out of the box, what needs an add-on, and what we don’t do yet."
           trustChips={[
             "Billing and inventory tools",
             "Industry-specific workflows",
@@ -45,7 +48,8 @@ export default function IndustriesIndexPage() {
           // screenComponent={}
         >
           {/* Light Mode Grid Section */}
-          <AllIndustriesExplorer />
+          {/* <AllIndustriesExplorer /> */}
+          <WhatDoYouRun/>
 
           {/* Industry Directory FAQ Section */}
           <IndustryFaqSection

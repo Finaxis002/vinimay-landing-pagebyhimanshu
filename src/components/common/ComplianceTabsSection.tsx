@@ -4,7 +4,7 @@ import { getAppUrl } from "@/lib/app-url";
 import React, { useState, useRef, useEffect } from "react";
 import { CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
 import { OsmoRoll } from "./OsmoRoll";
-import gsap from "gsap";
+import { gsap, scheduleScrollTriggerRefresh } from "@/lib/gsap";
 import ArcHeading from "@/components/common/ArcHeading";
 
 export interface FormFieldData {
@@ -230,17 +230,21 @@ export default function ComplianceTabsSection({
     const content = contentRef.current;
     if (!content) return;
 
+    const cancelRefresh = scheduleScrollTriggerRefresh();
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) return;
+    if (!prefersReducedMotion) {
+      gsap.fromTo(
+        content,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      );
+    }
 
-    gsap.fromTo(
-      content,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-    );
+    return cancelRefresh;
   }, [activeTabIdx]);
 
   return (
@@ -308,7 +312,7 @@ export default function ComplianceTabsSection({
             {/* Left Column: UI Form Card with Decorative Background Element */}
             <div className="lg:col-span-6 relative flex items-center justify-center py-4">
               {/* Decorative Pastel Background Blob with Polka Dots (matching reference) */}
-              <div className="absolute -top-4 -left-4 w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-rose-100/70 z-0 pointer-events-none" />
+              {/* <div className="absolute -top-4 -left-4 w-48 h-48 sm:w-60 sm:h-60 rounded-full bg-rose-100/70 z-0 pointer-events-none" /> */}
               <div
                 className="absolute -top-1 left-8 w-24 h-16 pointer-events-none opacity-50 z-0"
                 style={{
@@ -335,7 +339,7 @@ export default function ComplianceTabsSection({
                           field.label.includes("Applicable Tax") ||
                           field.label.includes("E-Way Bill Number") ||
                           field.label.includes("Total Dispatched")
-                            ? "text-rose-500 font-semibold"
+                            ? "text-emerald-500 font-semibold"
                             : "text-slate-600"
                         }`}
                       >

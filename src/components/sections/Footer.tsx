@@ -17,17 +17,17 @@ import {
 const SOCIAL_LINKS = [
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/company/vinimay",
+    href: "https://www.linkedin.com/company/vinimay-software/",
     Icon: FaLinkedinIn,
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/vinimay",
+    href: "https://www.instagram.com/vinimay.in/",
     Icon: FaInstagram,
   },
   {
     name: "YouTube",
-    href: "https://www.youtube.com/@vinimay",
+    href: "https://www.youtube.com/@vinimaysoftware",
     Icon: FaYoutube,
   },
 ];

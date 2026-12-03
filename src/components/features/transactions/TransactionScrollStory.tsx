@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, ScrollTrigger, refreshScrollTriggerAfterLayout } from "@/lib/gsap";
 import {
   Receipt,
   ArrowLeftRight,
@@ -179,7 +178,7 @@ export default function TransactionScrollStory({
             end: () => `+=${N * (isDesktop ? 105 : 75)}%`,
             pin: true,
             scrub: 0.8,
-            anticipatePin: 1,
+            invalidateOnRefresh: true,
             onUpdate: (self) => {
               if (barRef.current) {
                 gsap.set(barRef.current, { scaleY: self.progress });
@@ -230,7 +229,10 @@ export default function TransactionScrollStory({
       }
     );
 
+    const cancelRefresh = refreshScrollTriggerAfterLayout();
+
     return () => {
+      cancelRefresh();
       mm.revert();
     };
   }, []);
@@ -301,7 +303,7 @@ export default function TransactionScrollStory({
       {/* PINNED 3-COLUMN STAGE */}
       <div
         ref={pinRef}
-        className="relative h-[100dvh] min-h-[500px] w-full overflow-hidden flex items-center justify-center py-2 md:py-0"
+        className="relative h-[100svh] md:h-screen min-h-[500px] w-full overflow-hidden flex items-center justify-center py-2 md:py-0"
       >
         <div className="mx-auto h-full max-w-[1340px] w-full px-4 sm:px-6 md:px-12 flex flex-col md:grid md:grid-cols-[1.1fr_auto_1.1fr] md:gap-8 lg:gap-12 items-center justify-center">
           {/* Column 1: Titles List */}
@@ -327,7 +329,7 @@ export default function TransactionScrollStory({
                     filter: idx === 0 ? "blur(0px)" : "blur(2.5px)",
                     opacity: idx === 0 ? 1 : 0.45,
                   }}
-                  className="h-[54px] md:h-[140px] flex flex-col justify-center transition-all px-2 text-center md:text-left will-change-[filter,opacity]"
+                  className="h-[54px] md:h-[140px] flex flex-col justify-center px-2 text-center md:text-left will-change-[filter,opacity]"
                 >
                   <div className="flex items-center justify-center md:justify-start gap-2 text-[10px] md:text-xs font-bold uppercase tracking-wider text-purple-600 mb-0.5 md:mb-1">
                     <span>STEP {step.step}</span>

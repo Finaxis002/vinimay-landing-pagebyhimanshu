@@ -100,7 +100,7 @@ export function VinimayAppShell({
           }
           100% {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: none;
           }
         }
         @keyframes autoTourFill {
@@ -319,8 +319,8 @@ export function VinimayAppShell({
             key={activeTabKey}
             className={`animate-screen-entrance transition-opacity duration-200 ${
               isLoading
-                ? "opacity-50 filter blur-[0.4px] pointer-events-none"
-                : "opacity-100 filter blur-0 pointer-events-auto"
+                ? "opacity-50 blur-[0.4px] pointer-events-none"
+                : "opacity-100 pointer-events-auto"
             }`}
           >
             {children}

@@ -13,7 +13,7 @@ import {
   History,
 } from "lucide-react";
 import { OsmoRoll } from "./OsmoRoll";
-import gsap from "gsap";
+import { gsap, scheduleScrollTriggerRefresh } from "@/lib/gsap";
 import ArcHeading from "@/components/common/ArcHeading";
 
 export interface TransactionTabItem {
@@ -114,17 +114,21 @@ export default function TransactionTabsSection() {
     const content = contentRef.current;
     if (!content) return;
 
+    const cancelRefresh = scheduleScrollTriggerRefresh();
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) return;
+    if (!prefersReducedMotion) {
+      gsap.fromTo(
+        content,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      );
+    }
 
-    gsap.fromTo(
-      content,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
-    );
+    return cancelRefresh;
   }, [activeTabIdx]);
 
   return (

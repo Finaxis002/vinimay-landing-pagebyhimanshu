@@ -40,7 +40,7 @@ export default function CustomersPage() {
           badge="Customer Relationship Management"
           title="Build Stronger Customer Loyalty & Track Receivables"
           backgroundImage="https://images.unsplash.com/photo-1556745753-b2904692b3cd?w=1600&auto=format&fit=crop&q=80"
-          // lead="Store customer profiles, view complete purchase history, send automated WhatsApp payment reminders, and keep customer credit strictly under control."
+          lead="Store customer profiles, view complete purchase history, send automated WhatsApp payment reminders, and keep customer credit strictly under control."
           trustChips={[
             "👥 Centralized Customer CRM",
             "💬 WhatsApp Payment Reminders",
@@ -62,22 +62,21 @@ export default function CustomersPage() {
           //   />
           // }
         >
-            <ScrollThisSection>
-                      <div className="bg-[#1d1953]  text-purple-50  sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
-                        <VelocityMarquee
-                          className="py-6"
-                          trackClassName="text-lg  font-bold uppercase tracking-tighter sm:text-[110px]"
-                        >
-                          <span className="pr-10">Receivables</span>
-                          <span className="pr-10 text-purple-300">→</span>
-                          <span className="pr-10">Ledger Tracking</span>
-                          <span className="pr-10 text-purple-300">→</span>
-                        </VelocityMarquee>
-                      </div>
-                       {/* Section 0: Centralized CRM & Khata Governance */}
-          <CustomerTabsSection />
-                    </ScrollThisSection>
-        
+          <ScrollThisSection mode="parallax" parallaxSpeed={0.4}>
+            <div className="bg-[#1d1953]  text-purple-50  sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+              <VelocityMarquee
+                className="py-5"
+                trackClassName="text-lg font-bold uppercase tracking-tighter sm:text-[120px] font-heading"
+              >
+                <span className="pr-10">Receivables</span>
+                <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10">Ledger Tracking</span>
+                <span className="pr-10 text-purple-300">→</span>
+              </VelocityMarquee>
+            </div>
+            {/* Section 0: Centralized CRM & Khata Governance */}
+            <CustomerTabsSection />
+          </ScrollThisSection>
 
           {/* Section 1: Customer Lifecycle & Profile Scroll Story */}
           <CustomerScrollStory />

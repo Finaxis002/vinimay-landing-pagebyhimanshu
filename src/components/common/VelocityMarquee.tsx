@@ -20,7 +20,7 @@ interface VelocityMarqueeProps {
 //dfd8f4
 export function VelocityMarquee({
   children,
-  duration = 20,
+  duration = 70,
   direction = -1,
   sensitivity = 0.3,
   copies = 4,

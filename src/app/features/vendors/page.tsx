@@ -40,7 +40,7 @@ export default function VendorsPage() {
           badge="Vendor & Supplier Management"
           title="Streamline Supplier Purchases & Payables On Time"
           backgroundImage="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1600&auto=format&fit=crop&q=80"
-          // lead="Manage vendor contacts, generate purchase orders (PO), log incoming bills, and keep track of supplier dues with automated payment reminders."
+          lead="Manage vendor contacts, generate purchase orders (PO), log incoming bills, and keep track of supplier dues with automated payment reminders."
           trustChips={[
             "📋 1-Click Purchase Orders (PO)",
             "🔔 Due Date Payment Alerts",
@@ -62,25 +62,24 @@ export default function VendorsPage() {
           //   />
           // }
         >
-          <ScrollThisSection>
-            <div className="bg-[#1d1953]  text-purple-50   sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+          <ScrollThisSection mode="parallax" parallaxSpeed={0.4}>
+            <div className="bg-[#1d1953] text-purple-50 sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+            
               <VelocityMarquee
-                className="py-6"
-                trackClassName="text-lg font-bold uppercase tracking-tight  sm:text-[110px]"
+                className="py-5"
+                trackClassName="text-lg font-bold uppercase tracking-tighter sm:text-[120px] font-heading"
               >
-                <span className="pr-10"> Easy </span>
+                <div className="py-2 bg-white w-full"/>
+                <span className="pr-10 "> Easy </span>
                 <span className="pr-10 text-purple-300">→</span>
                 <span className="pr-10">Purchase Orders</span>
                 <span className="pr-10 text-purple-300">→</span>
-                <span className="pr-10">  Payment Alerts</span>
+                <span className="pr-10"> Payment Alerts</span>
                 <span className="pr-10 text-purple-300">→</span>
               </VelocityMarquee>
             </div>
-            {/* Section 0: Procurement & Accounts Payable Automation */}
             <VendorTabsSection />
           </ScrollThisSection>
-          {/* Section 0: Procurement & Accounts Payable Automation */}
-          <VendorTabsSection />
 
           {/* Section 1: End-to-End Procurement Scroll Story */}
           <VendorScrollStory />
