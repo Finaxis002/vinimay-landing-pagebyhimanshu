@@ -4,6 +4,7 @@ import Navbar from "@/components/sections/Navbar";
 import Hero from "@/components/sections/Hero";
 import Goal from "@/components/sections/Goal";
 import StickyCurtainStack from "@/components/common/StickyCurtainStack";
+import AskVinimayWidget from "@/components/common/AskVinimayWidget";
 import PageSpeaker from "@/components/common/PageSpeaker";
 
 // Dynamic imports for below-the-fold components to reduce initial mobile bundle and TBT
@@ -59,6 +60,7 @@ export default function Home() {
         <Faq />
       </main>
       <Footer />
+      <AskVinimayWidget />
     </>
   );
 }
