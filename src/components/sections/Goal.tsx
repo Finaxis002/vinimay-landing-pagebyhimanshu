@@ -423,7 +423,13 @@ export function IndustryArchitecturalSchematic({
             height="20"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="2" cy="2" r="1.1" fill={palette.line} fillOpacity="0.65" />
+            <circle
+              cx="2"
+              cy="2"
+              r="1.1"
+              fill={palette.line}
+              fillOpacity="0.65"
+            />
           </pattern>
 
           <filter
@@ -1072,13 +1078,31 @@ export function IndustryArchitecturalSchematic({
                     ease: DRAFT_EASE,
                   }}
                 />
-                <text x="166" y="328" fontSize="8" fontWeight="700" fill={palette.ink}>
+                <text
+                  x="166"
+                  y="328"
+                  fontSize="8"
+                  fontWeight="700"
+                  fill={palette.ink}
+                >
                   30D
                 </text>
-                <text x="134" y="346" fontSize="8" fontWeight="700" fill={palette.ink}>
+                <text
+                  x="134"
+                  y="346"
+                  fontSize="8"
+                  fontWeight="700"
+                  fill={palette.ink}
+                >
                   60D
                 </text>
-                <text x="106" y="364" fontSize="8" fontWeight="700" fill={palette.ink}>
+                <text
+                  x="106"
+                  y="364"
+                  fontSize="8"
+                  fontWeight="700"
+                  fill={palette.ink}
+                >
                   90D
                 </text>
               </DraftFade>
@@ -1984,8 +2008,8 @@ function VisionCard() {
           OUR PROMISE TO INDIAN BUSINESSES
         </h3>
         <blockquote className="mx-auto mt-6 max-w-5xl text-balance text-2xl font-bold leading-snug tracking-tight text-white sm:text-3xl lg:text-[2rem] lg:leading-[1.55]">
-          Every shop, wholesaler, transporter, and agency deserves fast
-          GST billing and smart accounting —{" "}
+          Every shop, wholesaler, transporter, and agency deserves fast GST
+          billing and smart accounting —{" "}
           <span className="text-[#aaa8f5]">100% free forever.</span>
         </blockquote>
       </div>
