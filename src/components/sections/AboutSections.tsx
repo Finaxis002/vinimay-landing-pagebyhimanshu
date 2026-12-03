@@ -48,21 +48,21 @@ function Section({
 }
 
 const stats = [
-  { n: "3-in-1", l: "Accounting, billing and POS" },
-  { n: "24/7", l: "Access from any device" },
-  { n: "100%", l: "Your data stays yours" },
+  { n: "₹0", l: "100% Free GST billing & accounting" },
+  { n: "40,000+", l: "Indian businesses & traders" },
+  { n: "24/7", l: "Secure cloud access on any device" },
 ];
 
 const pillars = [
   {
     icon: Calculator,
-    title: "Accounting",
-    text: "Ledgers, GST-ready reports and reconciliations that stay accurate without the spreadsheet juggling.",
+    title: "GST Accounting",
+    text: "Double-entry ledgers, GSTR-1/3B ready reports, and bank reconciliations that stay accurate without spreadsheet juggling.",
   },
   {
     icon: Receipt,
-    title: "Billing",
-    text: "Professional invoices, quotes and payment reminders sent in seconds and tracked until they are paid.",
+    title: "GST & Non-GST Billing",
+    text: "Create professional GST invoices, quotes, and WhatsApp payment reminders in seconds and track them until paid.",
   },
   {
     icon: ScanBarcode,
@@ -88,8 +88,8 @@ const pillars = [
 const values = [
   {
     icon: Zap,
-    title: "Simple by design",
-    text: "If a feature needs a manual, we go back and redesign it. Your team should be billing on day one, not after a training week.",
+    title: "Start billing in minutes",
+    text: "No complex setup or training required. Sign up, add your business details, and send your first GST invoice in under two minutes.",
   },
   {
     icon: ShieldCheck,

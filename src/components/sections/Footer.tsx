@@ -363,14 +363,8 @@ export default function Footer() {
       <div className="mx-auto max-w-[1560px] px-5 sm:px-8 md:px-12 py-6 grid gap-4 md:grid-cols-3 items-center font-mono text-[11px] uppercase text-[#8e8c8d] dark:text-[#7d7a7b]">
         {/* Policy Pill Tags */}
         <div className="flex flex-wrap items-center">
-          <Link
-            href="/terms#ownership"
-            className="osmo-pill-tag rounded-l-full pl-3"
-          >
-            Licensing
-          </Link>
           <Link href="/terms" className="osmo-pill-tag">
-            T&amp;Cs
+            Terms of services
           </Link>
           <Link href="/privacy" className="osmo-pill-tag">
             Privacy
