@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React from "react";
 import FeatureOrbitalCards, {
@@ -25,7 +26,7 @@ const INVENTORY_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Explore Multi-Godown",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "BATCH / FIFO",
@@ -46,7 +47,7 @@ const INVENTORY_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Setup Batch Control",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "RAPID SCAN",
@@ -67,7 +68,7 @@ const INVENTORY_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Test Barcode Inwarding",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "AUTOMATION",
@@ -88,7 +89,7 @@ const INVENTORY_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Configure Reorders",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "AUDIT READY",
@@ -109,7 +110,7 @@ const INVENTORY_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Run Audit Report",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "REAL-TIME SYNC",
@@ -130,7 +131,7 @@ const INVENTORY_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Sync Warehouses",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

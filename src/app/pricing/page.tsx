@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
@@ -87,7 +88,7 @@ export default function PricingPage() {
                     Get started with the business tools you need, without a monthly subscription price to plan around.
                   </p>
                   <Link
-                    href="https://vinimay.sharda.co.in/client-signup"
+                    href={getAppUrl("/client-signup")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-violet-950/15 transition hover:-translate-y-0.5 hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300 sm:w-auto sm:min-w-64"
@@ -173,7 +174,7 @@ export default function PricingPage() {
               <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Start with what you need.</h2>
               <p className="mt-2 max-w-xl text-sm leading-6 text-white/75">Set up your account and explore Vinimay’s billing and business tools.</p>
             </div>
-            <Link href="https://vinimay.sharda.co.in/client-signup" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-violet-50">
+            <Link href={getAppUrl("/client-signup")} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-violet-50">
               Get started free<ArrowRight className="h-4 w-4" />
             </Link>
           </div>

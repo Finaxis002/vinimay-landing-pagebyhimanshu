@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -40,7 +41,7 @@ const CUSTOMER_TABS_DATA: CustomerTabItem[] = [
       "Assign custom credit terms (Due on Receipt, Net 15, Net 30, Net 60)",
     ],
     ctaText: "Explore Customer Directory",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "khata",
@@ -55,7 +56,7 @@ const CUSTOMER_TABS_DATA: CustomerTabItem[] = [
       "Instant 'Settle Balance' button to clear full or partial balances with receipts",
     ],
     ctaText: "Track Customer Ledgers",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "whatsapp",
@@ -70,7 +71,7 @@ const CUSTOMER_TABS_DATA: CustomerTabItem[] = [
       "Automatic ledger update and thank-you confirmation sent upon successful payment",
     ],
     ctaText: "Automate Reminders",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "creditlimits",
@@ -85,7 +86,7 @@ const CUSTOMER_TABS_DATA: CustomerTabItem[] = [
       "Role-based manager override permissions for authorized exceptions",
     ],
     ctaText: "Set Credit Controls",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "loyalty",
@@ -100,7 +101,7 @@ const CUSTOMER_TABS_DATA: CustomerTabItem[] = [
       "Frictionless 1-click redemption directly deducted from bill total during billing",
     ],
     ctaText: "Launch Loyalty Program",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "statements",
@@ -115,7 +116,7 @@ const CUSTOMER_TABS_DATA: CustomerTabItem[] = [
       "Direct 1-tap WhatsApp statement delivery to the customer's registered number",
     ],
     ctaText: "Download Sample Statement",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

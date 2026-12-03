@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -37,7 +38,7 @@ const GST_TABS_DATA: GSTTabItem[] = [
       "1-click A4 / A5 switcher with instant preview",
     ],
     ctaText: "Customize Your Template",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "gst",
@@ -51,7 +52,7 @@ const GST_TABS_DATA: GSTTabItem[] = [
       "Dynamic UPI QR code on every invoice for instant payment",
     ],
     ctaText: "Generate GST Invoice",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "tracking",
@@ -65,7 +66,7 @@ const GST_TABS_DATA: GSTTabItem[] = [
       "Status badges (Owes, Advance, Settled) with CSV export",
     ],
     ctaText: "View Customer Ledger",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

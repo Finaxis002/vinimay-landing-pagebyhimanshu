@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useRef, useEffect } from "react";
 import { CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
@@ -50,7 +51,7 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     accentColor: "from-purple-600 to-indigo-600",
     ctaText: "Manage GSTIN Profiles",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "hsn",
@@ -75,7 +76,7 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     accentColor: "from-emerald-600 to-teal-600",
     ctaText: "Search HSN Directory",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "invoices",
@@ -100,7 +101,7 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     accentColor: "from-blue-600 to-indigo-600",
     ctaText: "Explore Invoicing",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "taxes",
@@ -125,7 +126,7 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     accentColor: "from-amber-600 to-orange-600",
     ctaText: "View Tax Engine",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "eway",
@@ -150,7 +151,7 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     accentColor: "from-cyan-600 to-blue-600",
     ctaText: "Generate E-Way Bill",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "challan",
@@ -175,7 +176,7 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     accentColor: "from-rose-600 to-red-600",
     ctaText: "Issue Delivery Challan",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 
@@ -387,7 +388,7 @@ export default function ComplianceTabsSection({
               {/* Action Button */}
               <div className="pt-3">
                 <a
-                  href={activeTab.ctaHref || "https://vinimay.sharda.co.in/client-signup"}
+                  href={activeTab.ctaHref || getAppUrl("/client-signup")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-md transition-all active:scale-95 group cursor-pointer"

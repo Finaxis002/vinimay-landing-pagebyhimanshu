@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getAppUrl } from "@/lib/app-url";
 import { Reveal } from "../common/Reveal";
 
 const PURPLE = "#6B4FBB";
@@ -227,7 +228,7 @@ export default function AboutSections() {
               Ready to run your business from one place?
             </h2>
             <a
-              href="/signup"
+              href={getAppUrl("/client-signup")}
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#1F1B2A] transition-transform hover:scale-105"
             >
               Start free <ArrowUpRight className="size-4" />

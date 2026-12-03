@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React from "react";
 import FeatureOrbitalCards, {
@@ -25,7 +26,7 @@ const POS_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Launch POS Demo",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "INSTANT PAY",
@@ -46,7 +47,7 @@ const POS_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Try Dynamic QR",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "OFFLINE RESILIENT",
@@ -67,7 +68,7 @@ const POS_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "See Offline Engine",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "FLEXIBLE PAY",
@@ -88,7 +89,7 @@ const POS_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Test Split Payments",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "HARDWARE READY",
@@ -109,7 +110,7 @@ const POS_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Check Printer Specs",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "REGISTER CLOSING",
@@ -130,7 +131,7 @@ const POS_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "View Sample Z-Report",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

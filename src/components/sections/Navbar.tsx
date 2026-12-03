@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
@@ -332,7 +333,7 @@ export default function Navbar() {
         {/* Right: Login Button */}
         <div className="flex justify-end">
           <a
-            href="https://vinimay.sharda.co.in/client-login"
+            href={getAppUrl("/client-login")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-9 items-center justify-center rounded-xl bg-slate-950 px-4 text-xs font-bold text-white transition-all hover:bg-black active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
@@ -563,14 +564,14 @@ export default function Navbar() {
         {/* Right Action CTAs */}
         <div className="flex items-center gap-3">
           <Link
-            href="https://vinimay.sharda.co.in/client-login"
+            href={getAppUrl("/client-login")}
             target="_blank"
             className="text-xs sm:text-sm font-semibold text-white/90 hover:text-white transition-colors px-2.5 sm:px-3 py-1.5"
           >
             <OsmoRoll>Log in</OsmoRoll>
           </Link>
           {/* <Link
-            href="https://vinimay.sharda.co.in/client-signup"
+            href={getAppUrl("/client-signup")}
             target="_blank"
             className="inline-flex bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-full border border-white/20 shadow-md hover:scale-105 transition-all"
           >
@@ -760,7 +761,7 @@ export default function Navbar() {
           </a>
           <div className="mt-3 pt-3 border-t border-white/15 flex items-center justify-between gap-2.5">
             <Link
-              href="https://vinimay.sharda.co.in/client-login"
+              href={getAppUrl("/client-login")}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -769,7 +770,7 @@ export default function Navbar() {
               Log In
             </Link>
             {/* <a
-              href="https://vinimay.sharda.co.in/client-signup"
+              href={getAppUrl("/client-signup")}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMobileMenuOpen(false)}

@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -113,7 +114,7 @@ export default function TransactionsPage() {
             title="Keep Your Books Perfectly Balanced Today"
             lead="Record sales, purchases, receipts, and bank vouchers with zero double-entry errors."
             buttonText="Start managing transactions free"
-            buttonHref="https://vinimay.sharda.co.in/client-signup"
+            buttonHref={getAppUrl("/client-signup")}
           />
         </FeaturePageLayout>
       </main>

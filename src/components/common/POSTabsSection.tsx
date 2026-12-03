@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -46,7 +47,7 @@ const POS_TABS_DATA: POSTabItem[] = [
       "One-tap dual dispatch to Kitchen Display / KOT and customer billing cart simultaneously",
     ],
     ctaText: "Try Shortcode Billing",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "split",
@@ -61,7 +62,7 @@ const POS_TABS_DATA: POSTabItem[] = [
       "Zero calculation errors with live allocation matcher ('Ready ✔ Exact Match')",
     ],
     ctaText: "Explore Split Tender",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "khata",
@@ -76,7 +77,7 @@ const POS_TABS_DATA: POSTabItem[] = [
       "'Settle in One Go' single-click balance clearance with automated receipt delivery",
     ],
     ctaText: "Manage Credit Khata",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "hold",
@@ -91,7 +92,7 @@ const POS_TABS_DATA: POSTabItem[] = [
       "One-click recall to resume parked carts the moment the customer returns",
     ],
     ctaText: "See Queue Controls",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "register",
@@ -106,7 +107,7 @@ const POS_TABS_DATA: POSTabItem[] = [
       "Automated X & Z shift reports matching system totals against physical counted cash",
     ],
     ctaText: "View Cash Controls",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   // {
   //   id: "offline",
@@ -121,7 +122,7 @@ const POS_TABS_DATA: POSTabItem[] = [
   //     "Instant paperless dispatch: auto-sends GST tax invoices directly via WhatsApp & SMS",
   //   ],
   //   ctaText: "Experience Offline POS",
-  //   ctaHref: "https://vinimay.sharda.co.in/client-signup",
+  //   ctaHref: getAppUrl("/client-signup"),
   // },
 ];
 

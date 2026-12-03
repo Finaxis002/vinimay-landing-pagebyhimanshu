@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -40,7 +41,7 @@ const TRANSACTION_TABS_DATA: TransactionTabItem[] = [
       "Summary totals of daily cash inflow, outflow, and net closing balance",
     ],
     ctaText: "Explore Daybook",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
  
  
@@ -57,7 +58,7 @@ const TRANSACTION_TABS_DATA: TransactionTabItem[] = [
       "Auto-detects Input Tax Credit (ITC) eligibility on business expenses",
     ],
     ctaText: "Track Business Expenses",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "search",
@@ -72,7 +73,7 @@ const TRANSACTION_TABS_DATA: TransactionTabItem[] = [
       "Export filtered ledger search results to Excel or PDF for audits in 1 tap",
     ],
     ctaText: "Try Ledger Search",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   }
 ];
 

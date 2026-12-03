@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React from "react";
 import FeatureOrbitalCards, {
@@ -25,7 +26,7 @@ const VENDOR_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Manage Suppliers",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "PO MANAGEMENT",
@@ -46,7 +47,7 @@ const VENDOR_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Draft Purchase Order",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "QUALITY CONTROL",
@@ -67,7 +68,7 @@ const VENDOR_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Inspect Goods Inward",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "TAX CREDIT",
@@ -88,7 +89,7 @@ const VENDOR_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Sync GSTR-2B",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "PAYABLE SCHEDULE",
@@ -109,7 +110,7 @@ const VENDOR_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Schedule Payables",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "PURCHASE ANALYTICS",
@@ -130,7 +131,7 @@ const VENDOR_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Compare Vendor Prices",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

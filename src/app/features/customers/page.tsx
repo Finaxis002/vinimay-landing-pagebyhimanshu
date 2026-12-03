@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -112,7 +113,7 @@ export default function CustomersPage() {
             title="Turn Casual Walk-Ins Into Lifetime Customers"
             lead="Manage customer profiles, ledgers, and automated payment reminders with zero complexity."
             buttonText="Start managing customers free"
-            buttonHref="https://vinimay.sharda.co.in/client-signup"
+            buttonHref={getAppUrl("/client-signup")}
           />
         </FeaturePageLayout>
       </main>

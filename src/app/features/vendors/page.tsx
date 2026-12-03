@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -115,7 +116,7 @@ export default function VendorsPage() {
             title="Take Complete Control of Supplier Payables"
             lead="Keep vendors happy and claim every rupee of GST Input Tax Credit with zero paperwork."
             buttonText="Start managing vendors free"
-            buttonHref="https://vinimay.sharda.co.in/client-signup"
+            buttonHref={getAppUrl("/client-signup")}
           />
         </FeaturePageLayout>
       </main>

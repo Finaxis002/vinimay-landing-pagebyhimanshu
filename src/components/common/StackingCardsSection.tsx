@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
@@ -451,7 +452,7 @@ function PinnedStageLayout({
                   <div className="pt-1">
                     <a
                       href={
-                        card.ctaHref || "https://vinimay.sharda.co.in/client-signup"
+                        card.ctaHref || getAppUrl("/client-signup")
                       }
                       target="_blank"
                       rel="noopener noreferrer"
@@ -782,7 +783,7 @@ function StickySplitLayout({
                   <div className="pt-2">
                     <a
                       href={
-                        card.ctaHref || "https://vinimay.sharda.co.in/client-signup"
+                        card.ctaHref || getAppUrl("/client-signup")
                       }
                       target="_blank"
                       rel="noopener noreferrer"

@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -114,7 +115,7 @@ export default function InventoryPage() {
             title="Ready to Take Complete Control of Your Inventory?"
             lead="Manage stock across every store and godown without spreadsheets. Get started in minutes."
             buttonText="Start tracking inventory free"
-            buttonHref="https://vinimay.sharda.co.in/client-signup"
+            buttonHref={getAppUrl("/client-signup")}
           />
         </FeaturePageLayout>
       </main>

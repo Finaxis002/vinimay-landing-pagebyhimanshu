@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React from "react";
 import FeatureOrbitalCards, {
@@ -25,7 +26,7 @@ const GST_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Explore Tax Engine",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "SMART DIRECTORY",
@@ -46,7 +47,7 @@ const GST_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Search HSN Slabs",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "PRINT & SHARE",
@@ -67,7 +68,7 @@ const GST_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "View Templates",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "TAX COMPLIANCE",
@@ -88,7 +89,7 @@ const GST_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Download Sample GSTR",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "INSTANT DISPATCH",
@@ -109,7 +110,7 @@ const GST_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Try WhatsApp Billing",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "SPEED ENGINE",
@@ -130,7 +131,7 @@ const GST_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Experience Fast Billing",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -109,7 +110,7 @@ export default function GstBillingPage() {
             title="Ready to simplify your GST billing?"
             lead="Create your first GST invoice in minutes. No accounting knowledge needed."
             buttonText="Create your first invoice"
-            buttonHref="https://vinimay.sharda.co.in/client-signup"
+            buttonHref={getAppUrl("/client-signup")}
           />
         </FeaturePageLayout>
       </main>

@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React from "react";
 import FeatureOrbitalCards, {
@@ -25,7 +26,7 @@ const TRANSACTION_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Record New Voucher",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "BOOKKEEPING",
@@ -46,7 +47,7 @@ const TRANSACTION_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "See Double-Entry Ledger",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "AUDIT TRAIL",
@@ -67,7 +68,7 @@ const TRANSACTION_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Open Live Daybook",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "RECONCILIATION",
@@ -88,7 +89,7 @@ const TRANSACTION_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Upload Bank Statement",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "GLOBAL SEARCH",
@@ -109,7 +110,7 @@ const TRANSACTION_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Test Fast Search",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "FINANCIAL REPORTS",
@@ -130,7 +131,7 @@ const TRANSACTION_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Export Balance Sheet",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 
