@@ -725,10 +725,10 @@ export default function FeaturePageLayout({
                 {badge}
               </span>
             </div>
-            {isFeaturePage && (
+            {(isFeaturePage || isIndustriesPage) && (
               <div className="flex items-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-stone-500 shrink-0">
                 <span className="hidden sm:inline-flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                  <span className="  rounded-full bg-emerald-600 animate-pulse" />
                   {statusText}
                 </span>
                 <span className="hidden sm:inline text-stone-400">/</span>
@@ -747,17 +747,15 @@ export default function FeaturePageLayout({
                 {title}
               </h1>
               {lead && (
-                                <Reveal className="lg:col-span-2 lg:pr-16 mt-3">
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-black/60">
-                  {lead}
-                </p>
-
-                                </Reveal>
-
+                <Reveal className="lg:col-span-2 lg:pr-16">
+                  <p className="mt-6 sm:mt-4 max-w-2xl text-md leading-relaxed text-black/60">
+                    {lead}
+                  </p>
+                </Reveal>
               )}
               {/* Tactile Architectural Module Cards */}
-              {(isFeaturePage || isIndustriesPage) && validChips.length > 0 && (
-                <div className="mt-3 sm:mt-9 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+              {validChips.length > 0 && (
+                <div className="hidden mt-3 sm:mt-9 lg:grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
                   {validChips.map((chip, idx) => {
                     const Icon = MODULE_ICONS[idx % MODULE_ICONS.length];
                     const cleanLabel = stripLeadingEmoji(chip);
@@ -788,7 +786,6 @@ export default function FeaturePageLayout({
                   })}
                 </div>
               )}
-
             </div>
 
             {/* Right 4 Columns: Editorial Lead + Tactile Action Card */}

@@ -40,7 +40,7 @@ export default function InventoryPage() {
           badge="Inventory & Stock Control"
           title="Control Your Inventory With Real-Time Stock Insights"
           backgroundImage="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1600&auto=format&fit=crop&q=80"
-          // lead="Know exactly what's in stock, what's running low and what's moving fast — with a live dashboard that updates as every purchase and sale happens."
+          lead="Know exactly what's in stock, what's running low and what's moving fast — with a live dashboard that updates as every purchase and sale happens."
           trustChips={[
             "📦 Real-Time Multi-Warehouse Stock",
             "⚡ Automated Low-Stock Alerts",
@@ -62,11 +62,12 @@ export default function InventoryPage() {
           //   />
           // }
         >
-          <ScrollThisSection>
+          <ScrollThisSection mode="parallax" parallaxSpeed={0.4}>
             <div className="bg-[#1d1953]  text-purple-50  sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+             
               <VelocityMarquee
-                className="py-6"
-                trackClassName="text-lg sm:text-7xl font-bold uppercase tracking-tighter  sm:text-[110px]"
+                className="py-5"
+                trackClassName="text-lg font-bold uppercase tracking-tighter sm:text-[120px] font-heading"
               >
                 <span className="pr-10"> Low-Stock Alerts</span>
                 <span className="pr-10 text-purple-300">→</span>
