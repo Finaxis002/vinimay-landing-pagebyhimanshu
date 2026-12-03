@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -111,7 +112,7 @@ export default function PosBillingPage() {
             title="Accelerate Your Counter Checkout Today"
             lead="Speed up customer lines with zero hardware lock-in. Works on your existing laptop, PC, or tablet."
             buttonText="Start billing free"
-            buttonHref="https://vinimay.sharda.co.in/client-signup"
+            buttonHref={getAppUrl("/client-signup")}
           />
         </FeaturePageLayout>
       </main>

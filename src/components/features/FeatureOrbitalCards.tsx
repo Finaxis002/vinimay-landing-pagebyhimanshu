@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -405,7 +406,7 @@ export default function FeatureOrbitalCards({
                   {card.previewBox}
                 </div>
                 <a
-                  href={card.ctaHref || "https://vinimay.sharda.co.in/client-signup"}
+                  href={card.ctaHref || getAppUrl("/client-signup")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-white text-slate-900 hover:bg-slate-100 font-bold py-3.5 rounded-xl text-xs sm:text-sm shadow-md transition-all text-center block"

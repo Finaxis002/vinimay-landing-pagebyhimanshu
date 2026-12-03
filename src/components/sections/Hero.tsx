@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import HeroWaveCanvas from "../common/HeroWaveCanvas";
@@ -600,7 +601,7 @@ export default function Hero() {
               className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-2 sm:px-0"
             >
               <Link
-                href="https://vinimay.sharda.co.in/client-signup"
+                href={getAppUrl("/client-signup")}
                 target="_blank"
                 className="w-full max-w-[330px] sm:max-w-none sm:w-auto bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-xl shadow-purple-950/25 flex items-center justify-center gap-3 transition-all hover:scale-105 group"
               >

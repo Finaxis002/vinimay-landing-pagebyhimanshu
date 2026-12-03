@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -17,7 +18,7 @@ export default function FeatureCtaBanner({
   title = "Ready to simplify your GST billing?",
   lead = "Create your first GST invoice in minutes. No accounting knowledge needed.",
   buttonText = "Create your first invoice",
-  buttonHref = "https://vinimay.sharda.co.in/client-signup",
+  buttonHref = getAppUrl("/client-signup"),
 }: FeatureCtaBannerProps) {
   const bannerRef = useRef<HTMLElement | null>(null);
   const btnRef = useRef<HTMLAnchorElement | null>(null);

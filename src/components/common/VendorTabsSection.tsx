@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useState, useRef, useEffect } from "react";
 import {
@@ -40,7 +41,7 @@ const VENDOR_TABS_DATA: VendorTabItem[] = [
       "MSME classification tracking to ensure statutory compliance under Section 43B(h)",
     ],
     ctaText: "Explore Vendor Directory",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "purchaseorders",
@@ -55,7 +56,7 @@ const VENDOR_TABS_DATA: VendorTabItem[] = [
       "Full revision tracking and approval status (Draft, Sent, Confirmed)",
     ],
     ctaText: "Create Purchase Order",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "grn",
@@ -70,7 +71,7 @@ const VENDOR_TABS_DATA: VendorTabItem[] = [
       "Instantly increments warehouse stock ledgers upon GRN verification",
     ],
     ctaText: "Explore GRN System",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "bills",
@@ -85,7 +86,7 @@ const VENDOR_TABS_DATA: VendorTabItem[] = [
       "Flags duplicate invoice numbers or price discrepancy warnings automatically",
     ],
     ctaText: "Record Vendor Bill",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "itcrecon",
@@ -100,7 +101,7 @@ const VENDOR_TABS_DATA: VendorTabItem[] = [
       "Withhold tax payment until supplier reflects invoice on the government portal",
     ],
     ctaText: "Run 2B Reconciliation",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     id: "payables",
@@ -115,7 +116,7 @@ const VENDOR_TABS_DATA: VendorTabItem[] = [
       "Batch payout exports compatible with corporate net banking portals",
     ],
     ctaText: "View Payables Schedule",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React from "react";
 import FeatureOrbitalCards, {
@@ -25,7 +26,7 @@ const CUSTOMER_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Explore Customer Directory",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "RISK CONTROL",
@@ -46,7 +47,7 @@ const CUSTOMER_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Setup Credit Limits",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "COLLECTIONS",
@@ -67,7 +68,7 @@ const CUSTOMER_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Automate Dues Collection",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "PRICE LISTS",
@@ -88,7 +89,7 @@ const CUSTOMER_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Configure Price Lists",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "CASH FLOW",
@@ -109,7 +110,7 @@ const CUSTOMER_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "View Aging Breakdown",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
   {
     badge: "RETENTION",
@@ -130,7 +131,7 @@ const CUSTOMER_CARDS: OrbitalCardItem[] = [
       </div>
     ),
     ctaText: "Start Loyalty Program",
-    ctaHref: "https://vinimay.sharda.co.in/client-signup",
+    ctaHref: getAppUrl("/client-signup"),
   },
 ];
 

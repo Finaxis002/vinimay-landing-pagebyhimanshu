@@ -1,4 +1,5 @@
 "use client";
+import { getAppUrl } from "@/lib/app-url";
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -332,7 +333,7 @@ export default function Footer() {
             >
               <div className="flex items-center">
                 <a
-                  href="https://vinimay.sharda.co.in/client-login"
+                  href={getAppUrl("/client-login")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-[#1f1d1e] text-white dark:bg-white dark:text-[#161415] rounded-l-full px-5 py-2.5 text-[14px] font-semibold active:scale-95 transition-all shadow-sm hover:opacity-90"
@@ -340,7 +341,7 @@ export default function Footer() {
                   Login
                 </a>
                 <a
-                  href="https://vinimay.sharda.co.in/client-signup"
+                  href={getAppUrl("/client-signup")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-r-full px-5 py-2.5 text-[14px] font-semibold text-white bg-emerald-500 hover:bg-emerald-800 active:scale-95 transition-all shadow-sm"

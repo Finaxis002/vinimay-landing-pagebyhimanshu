@@ -1,3 +1,4 @@
+import { getAppUrl } from "@/lib/app-url";
 // "use client";
 
 // import React, { useState, useEffect, useRef, useCallback } from "react";
@@ -1058,7 +1059,7 @@ export default function HowItWorks() {
 
                   {isLast ? (
                     <a
-                      href="https://vinimay.sharda.co.in/client-signup"
+                      href={getAppUrl("/client-signup")}
                       className="w-full bg-white text-slate-900 hover:bg-slate-100 font-bold py-3.5 rounded-xl text-xs sm:text-sm shadow-md transition-all text-center block"
                     >
                       <OsmoRoll fullWidth>{step.next}</OsmoRoll>
