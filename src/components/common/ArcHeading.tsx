@@ -100,7 +100,7 @@ export default function ArcHeading({
 
     const elements = gsap.utils.toArray<HTMLElement>(
       "[data-mask-unit]",
-      containerEl
+      containerEl,
     );
     if (elements.length === 0) return;
 
@@ -177,7 +177,7 @@ export default function ArcHeading({
           tween.scrollTrigger?.kill();
           tween.kill();
         };
-      }
+      },
     );
 
     // Refresh after fonts load to re-verify line wrapping
@@ -191,7 +191,21 @@ export default function ArcHeading({
       mm.revert();
       gsap.set(elements, { clearProps: "all" });
     };
-  }, [rawText, total, splitBy, gap, mode, duration, delay, ease, skewY, start, end, scrub, triggerRef]);
+  }, [
+    rawText,
+    total,
+    splitBy,
+    gap,
+    mode,
+    duration,
+    delay,
+    ease,
+    skewY,
+    start,
+    end,
+    scrub,
+    triggerRef,
+  ]);
 
   if (total === 0) {
     return (

@@ -72,7 +72,7 @@ export default function VendorsPage() {
                 <span className="pr-10 text-purple-300">→</span>
                 <span className="pr-10">Purchase Orders</span>
                 <span className="pr-10 text-purple-300">→</span>
-                <span className="pr-10">  Payment Alerts</span>
+                <span className="pr-10"> Payment Alerts</span>
                 <span className="pr-10 text-purple-300">→</span>
               </VelocityMarquee>
             </div>

@@ -69,7 +69,7 @@ export default function TransactionsPage() {
                 trackClassName="text-lg font-bold uppercase tracking-tight  sm:text-[110px]"
               >
                 <span className="pr-10">Easy </span>
-                 <span className="pr-10 text-purple-300">→</span>
+                <span className="pr-10 text-purple-300">→</span>
                 <span className="pr-10">Invoice Making</span>
                 <span className="pr-10 text-purple-300">→</span>
                 <span className="pr-10"> Receivables</span>

@@ -30,17 +30,45 @@ Rules:
 
 const FALLBACK_TOPICS = [
   {
-    keywords: ["vinimay", "viimay", "what", "about", "software", "app", "erp", "billing"],
+    keywords: [
+      "vinimay",
+      "viimay",
+      "what",
+      "about",
+      "software",
+      "app",
+      "erp",
+      "billing",
+    ],
     answer:
       "Vinimay is a 100% free-forever GST billing, inventory, POS, and accounting platform built for Indian businesses. It lets you create GST/non-GST invoices, track stock in real time, share bills on WhatsApp, and export GSTR-1 reports for your CA.",
   },
   {
-    keywords: ["free", "price", "pricing", "cost", "charge", "plan", "paid", "fee"],
+    keywords: [
+      "free",
+      "price",
+      "pricing",
+      "cost",
+      "charge",
+      "plan",
+      "paid",
+      "fee",
+    ],
     answer:
       "Yes, Vinimay is 100% free forever! You can create unlimited GST & non-GST invoices, manage inventory, and track customer/vendor ledgers with zero monthly or yearly renewal fees.",
   },
   {
-    keywords: ["gst", "gstr", "gstr1", "gstr-1", "tax", "ca", "return", "hsn", "export"],
+    keywords: [
+      "gst",
+      "gstr",
+      "gstr1",
+      "gstr-1",
+      "tax",
+      "ca",
+      "return",
+      "hsn",
+      "export",
+    ],
     answer:
       "Vinimay automatically calculates CGST, SGST, and IGST with HSN/SAC codes on every bill, and lets you export clean GSTR-1 ready reports for your CA in seconds.",
   },
@@ -50,7 +78,15 @@ const FALLBACK_TOPICS = [
       "You can share professional GST invoices and payment reminders directly to your customers on WhatsApp in one click, saving paper and speeding up collections.",
   },
   {
-    keywords: ["pos", "barcode", "scanner", "retail", "counter", "inventory", "stock"],
+    keywords: [
+      "pos",
+      "barcode",
+      "scanner",
+      "retail",
+      "counter",
+      "inventory",
+      "stock",
+    ],
     answer:
       "Vinimay includes fast counter POS billing with barcode scanning. Every sale automatically updates your inventory and alerts you when stock runs low.",
   },
@@ -78,10 +114,14 @@ function getSmartFallbackAnswer(question: string): string {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const question = typeof body?.question === "string" ? body.question.trim() : "";
+    const question =
+      typeof body?.question === "string" ? body.question.trim() : "";
 
     if (!question) {
-      return NextResponse.json({ error: "Please enter a question." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Please enter a question." },
+        { status: 400 },
+      );
     }
 
     const geminiKey = process.env.GEMINI_API_KEY;
@@ -95,7 +135,9 @@ export async function POST(req: Request) {
             body: JSON.stringify({
               contents: [
                 {
-                  parts: [{ text: `${SYSTEM_CONTEXT}\n\nUser question: ${question}` }],
+                  parts: [
+                    { text: `${SYSTEM_CONTEXT}\n\nUser question: ${question}` },
+                  ],
                 },
               ],
             }),

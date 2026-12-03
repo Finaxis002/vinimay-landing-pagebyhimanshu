@@ -28,7 +28,9 @@ export default function BlurText({ text, delay = 0, stagger = 0.06 }: Props) {
       viewport={{ once: true, amount: 0.6 }}
       variants={{
         hidden: {},
-        show: { transition: { delayChildren: delay, staggerChildren: stagger } },
+        show: {
+          transition: { delayChildren: delay, staggerChildren: stagger },
+        },
       }}
     >
       {text.split(" ").map((w, i) => (

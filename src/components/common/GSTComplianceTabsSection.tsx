@@ -705,6 +705,3 @@ export default function GSTComplianceTabsSection() {
     </section>
   );
 }
-
-
-

@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX, Pause, Play, Square, Languages, Loader2 } from "lucide-react";
+import {
+  Volume2,
+  VolumeX,
+  Pause,
+  Play,
+  Square,
+  Languages,
+  Loader2,
+} from "lucide-react";
 
 type Language = "en" | "hi";
 type PlaybackState = "idle" | "translating" | "playing" | "paused";
@@ -126,7 +134,10 @@ export default function PageSpeaker() {
   ): Promise<string> => {
     const cached = hindiCacheRef.current.get(index);
     if (cached) return cached;
-    const translated = await translateChunkToHindi(englishChunks[index], signal);
+    const translated = await translateChunkToHindi(
+      englishChunks[index],
+      signal,
+    );
     hindiCacheRef.current.set(index, translated);
     return translated;
   };
@@ -160,12 +171,21 @@ export default function PageSpeaker() {
           if (!hindiCacheRef.current.has(index)) {
             setStatus("translating");
           }
-          textToSpeak = await getHindiChunk(englishChunks, index, controller.signal);
+          textToSpeak = await getHindiChunk(
+            englishChunks,
+            index,
+            controller.signal,
+          );
           if (cancelledRef.current) return;
 
           // Pre-translate the next chunk in the background while speaking
-          if (index + 1 < englishChunks.length && !hindiCacheRef.current.has(index + 1)) {
-            getHindiChunk(englishChunks, index + 1, controller.signal).catch(() => {});
+          if (
+            index + 1 < englishChunks.length &&
+            !hindiCacheRef.current.has(index + 1)
+          ) {
+            getHindiChunk(englishChunks, index + 1, controller.signal).catch(
+              () => {},
+            );
           }
         } catch {
           if (!cancelledRef.current) {
@@ -317,9 +337,7 @@ export default function PageSpeaker() {
             )}
           </div>
 
-          {error && (
-            <p className="mt-2 text-[11px] text-rose-400">{error}</p>
-          )}
+          {error && <p className="mt-2 text-[11px] text-rose-400">{error}</p>}
         </div>
       )}
 

@@ -189,7 +189,13 @@ export default function AccountsLineArt({
             style={{ filter: "drop-shadow(0 0 4px rgba(106, 92, 216, 0.9))" }}
           >
             {FLOWS.map((flow) => (
-              <path key={flow.d} d={flow.d} pathLength={100} strokeDasharray="24 200" strokeDashoffset="24">
+              <path
+                key={flow.d}
+                d={flow.d}
+                pathLength={100}
+                strokeDasharray="24 200"
+                strokeDashoffset="24"
+              >
                 <animate
                   attributeName="stroke-dashoffset"
                   values="24;-100;-100"
@@ -205,7 +211,9 @@ export default function AccountsLineArt({
 
         {/* Live Schematic Data Packets (glowing dots traveling along dashed routes) */}
         {!reduceMotion && (
-          <g style={{ filter: "drop-shadow(0 0 6px rgba(139, 119, 255, 0.95))" }}>
+          <g
+            style={{ filter: "drop-shadow(0 0 6px rgba(139, 119, 255, 0.95))" }}
+          >
             {FLOWS.map((flow) => (
               <g key={`packet-${flow.d}`}>
                 <circle r="5.5" fill="rgba(139, 119, 255, 0.28)" stroke="none">
@@ -224,7 +232,12 @@ export default function AccountsLineArt({
                     repeatCount="indefinite"
                   />
                 </circle>
-                <circle r="2.6" fill="#8B77FF" stroke="white" strokeWidth="0.75">
+                <circle
+                  r="2.6"
+                  fill="#8B77FF"
+                  stroke="white"
+                  strokeWidth="0.75"
+                >
                   <animateMotion
                     dur="2.6s"
                     begin={`${flow.delay}s`}
@@ -247,28 +260,59 @@ export default function AccountsLineArt({
 
         {/* Invoice */}
         <g {...nodeProps("invoice")}>
-          <path d="M50 55H170L200 85V280Q200 290 190 290H50Q40 290 40 280V65Q40 55 50 55Z" fill="white" />
+          <path
+            d="M50 55H170L200 85V280Q200 290 190 290H50Q40 290 40 280V65Q40 55 50 55Z"
+            fill="white"
+          />
           <path d="M170 55V75Q170 85 180 85H200" />
           <path d="M58 108H128M58 122H108" stroke={SOFT} strokeWidth="5" />
           <rect x="58" y="142" width="124" height="94" rx="4" />
           <path d="M58 164H182M58 188H182M58 212H182M140 142V236" />
-          <path d="M68 176H118M68 200H104M68 224H124M150 176H170M150 200H170M150 224H170" stroke={SOFT} strokeWidth="4" />
+          <path
+            d="M68 176H118M68 200H104M68 224H124M150 176H170M150 200H170M150 224H170"
+            stroke={SOFT}
+            strokeWidth="4"
+          />
           <path d="M110 262H134" stroke={SOFT} strokeWidth="5" />
           <rect x="142" y="250" width="40" height="24" rx="5" />
         </g>
-        <text x="58" y="90" fontSize="15" fontWeight="600" letterSpacing="1.5" {...labelProps("invoice")}>
+        <text
+          x="58"
+          y="90"
+          fontSize="15"
+          fontWeight="600"
+          letterSpacing="1.5"
+          {...labelProps("invoice")}
+        >
           INVOICE
         </text>
 
         {/* Sales report (floats) */}
         <motion.g {...float}>
           <g {...nodeProps("reports")}>
-            <rect x="234" y="30" width="164" height="112" rx="10" fill="white" />
+            <rect
+              x="234"
+              y="30"
+              width="164"
+              height="112"
+              rx="10"
+              fill="white"
+            />
             <path d="M250 124H382" />
             <path d="M258 124V104H274V124M290 124V92H306V124M322 124V98H338V124M354 124V76H370V124" />
-            <path d="M258 88L292 70L324 78L368 50M356 50H368V62" stroke={ACCENT} />
+            <path
+              d="M258 88L292 70L324 78L368 50M356 50H368V62"
+              stroke={ACCENT}
+            />
           </g>
-          <text x="248" y="50" fontSize="10" fontWeight="600" letterSpacing="1.5" {...labelProps("reports")}>
+          <text
+            x="248"
+            y="50"
+            fontSize="10"
+            fontWeight="600"
+            letterSpacing="1.5"
+            {...labelProps("reports")}
+          >
             REPORTS
           </text>
         </motion.g>
@@ -280,8 +324,15 @@ export default function AccountsLineArt({
           <path d="M340 221H366" stroke={ACCENT} strokeWidth="3" />
           {[252, 278, 304, 330].map((y) =>
             [284, 318, 352].map((x) => (
-              <rect key={`${x}-${y}`} x={x} y={y} width="26" height="18" rx="5" />
-            ))
+              <rect
+                key={`${x}-${y}`}
+                x={x}
+                y={y}
+                width="26"
+                height="18"
+                rx="5"
+              />
+            )),
           )}
         </g>
 
@@ -296,15 +347,25 @@ export default function AccountsLineArt({
         {/* Stock box */}
         <g {...nodeProps("stock")} fill="white">
           <path d="M85 340L130 360V398L85 418L40 398V360Z" />
-          <path d="M40 360L85 380L130 360M85 380V418M62 350L108 370V384" fill="none" />
+          <path
+            d="M40 360L85 380L130 360M85 380V418M62 350L108 370V384"
+            fill="none"
+          />
         </g>
 
         {/* Rupee marker (floats above its shadow) */}
         <ellipse cx="236" cy="219" rx="9" ry="3" fill={SOFT} />
         <motion.g {...float}>
-          <path d="M236 214C229 202 216 193 216 178a20 20 0 0 1 40 0C256 193 243 202 236 214Z" fill={ACCENT} />
+          <path
+            d="M236 214C229 202 216 193 216 178a20 20 0 0 1 40 0C256 193 243 202 236 214Z"
+            fill={ACCENT}
+          />
           <circle cx="236" cy="178" r="12" fill="white" />
-          <path d="M231 172H242M231 176.5H242M234 172C241 172 241 181 233 181L240 186" stroke={ACCENT} strokeWidth="1.8" />
+          <path
+            d="M231 172H242M231 176.5H242M234 172C241 172 241 181 233 181L240 186"
+            stroke={ACCENT}
+            strokeWidth="1.8"
+          />
         </motion.g>
 
         {/* Rupee on invoice total and coin */}
@@ -316,9 +377,23 @@ export default function AccountsLineArt({
 
         {/* Labels */}
         <g fontSize="10" fontWeight="600" letterSpacing="1.5">
-          <text x="331" y="379" textAnchor="middle" {...labelProps("accounts")}>ACCOUNTS</text>
-          <text x="248" y="410" {...labelProps("payments")}>PAYMENTS</text>
-          <text x="85" y="329" textAnchor="middle" stroke="#f4f5f7" strokeWidth="6" paintOrder="stroke" {...labelProps("stock")}>STOCK</text>
+          <text x="331" y="379" textAnchor="middle" {...labelProps("accounts")}>
+            ACCOUNTS
+          </text>
+          <text x="248" y="410" {...labelProps("payments")}>
+            PAYMENTS
+          </text>
+          <text
+            x="85"
+            y="329"
+            textAnchor="middle"
+            stroke="#f4f5f7"
+            strokeWidth="6"
+            paintOrder="stroke"
+            {...labelProps("stock")}
+          >
+            STOCK
+          </text>
         </g>
       </svg>
     </div>

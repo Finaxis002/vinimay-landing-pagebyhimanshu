@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Caveat, Bricolage_Grotesque } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Caveat,
+  Bricolage_Grotesque,
+} from "next/font/google";
 import ScrollToTop from "@/components/common/ScrollToTop";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import PageTransition from "@/components/common/PageTransition";
@@ -26,7 +30,8 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Vinimay - Billing, Accounting, POS & WhatsApp. One Software, Zero Cost.",
+  title:
+    "Vinimay - Billing, Accounting, POS & WhatsApp. One Software, Zero Cost.",
   description:
     "Vinimay - 100% Free Billing, Accounting, POS & WhatsApp invoicing software for businesses, restaurants, gyms, and retail.",
   icons: {

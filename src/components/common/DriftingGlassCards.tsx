@@ -41,7 +41,9 @@ export default function DriftingGlassCards({
         </div>
         <div className="flex justify-between py-1 text-[11px]">
           <span>Available for sale</span>
-          <b className={phase === 2 ? "text-emerald-300 transition-colors" : ""}>
+          <b
+            className={phase === 2 ? "text-emerald-300 transition-colors" : ""}
+          >
             {phase === 2 ? "49.00" : "50.00"}
           </b>
         </div>
@@ -56,7 +58,9 @@ export default function DriftingGlassCards({
         </div>
         <div className="flex justify-between py-1 border-b border-white/15 text-[11px]">
           <span>Gupta Gym · UPI</span>
-          <b className={phase === 0 ? "text-emerald-300 font-extrabold" : ""}>+₹14,500</b>
+          <b className={phase === 0 ? "text-emerald-300 font-extrabold" : ""}>
+            +₹14,500
+          </b>
         </div>
         <div className="flex justify-between py-1 border-b border-white/15 text-[11px]">
           <span>Om Packaging · NEFT</span>
@@ -153,7 +157,9 @@ export default function DriftingGlassCards({
           <div>
             <b>Ravi Suppliers</b>
             <br />
-            <span className="text-[11px] text-white/70">Payable ₹62,000 · due Nov 28</span>
+            <span className="text-[11px] text-white/70">
+              Payable ₹62,000 · due Nov 28
+            </span>
           </div>
         </div>
         <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/25 font-bold text-[10px]">
@@ -167,7 +173,9 @@ export default function DriftingGlassCards({
         <div className="mt-2 p-3 rounded-2xl rounded-bl-xs bg-white text-[#2a1f5c] font-semibold text-xs shadow-md">
           Invoice #1042 · ₹23,360
           <br />
-          <span className="font-medium text-[11px] text-emerald-600">Sent ✓✓ 10:42</span>
+          <span className="font-medium text-[11px] text-emerald-600">
+            Sent ✓✓ 10:42
+          </span>
         </div>
       </div>
 
@@ -190,7 +198,9 @@ export default function DriftingGlassCards({
 
       {/* 9. Restaurant & Cafe billing */}
       <div className="shrink-0 w-60 sm:w-62.5 mr-8 p-4 sm:p-5 rounded-2xl mt-2 text-xs leading-relaxed bg-linear-to-br from-white/25 to-white/10 border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_18px_40px_-22px_rgba(30,20,110,0.7)] text-white/90 backdrop-blur-md transition-transform hover:scale-105 duration-300">
-        <h4 className="font-bold text-sm mb-2 text-white">Table 7 · family of 4</h4>
+        <h4 className="font-bold text-sm mb-2 text-white">
+          Table 7 · family of 4
+        </h4>
         <div className="flex justify-between items-center text-sm my-2">
           <span className="text-white/80">KOT 32 · GST 5%</span>
           <b>₹3,240</b>

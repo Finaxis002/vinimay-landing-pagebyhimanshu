@@ -208,8 +208,10 @@ export default function FaqFolderShowcase({
       </svg>
 
       {/* Soft Ambient Glows */}
-      <div className="pointer-events-none absolute top-1/4 -left-24 
-      h-[440px] w-[440px] rounded-full bg-[#8B77FF]/[0.09] blur-[120px]" />
+      <div
+        className="pointer-events-none absolute top-1/4 -left-24 
+      h-[440px] w-[440px] rounded-full bg-[#8B77FF]/[0.09] blur-[120px]"
+      />
       <div className="pointer-events-none absolute right-0 bottom-10 h-[380px] w-[380px] rounded-full bg-[#3697c4]/[0.07] blur-[120px]" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-5 px-4 sm:px-6 lg:h-full lg:justify-center lg:gap-6">

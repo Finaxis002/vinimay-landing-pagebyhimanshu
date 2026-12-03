@@ -158,7 +158,7 @@ export default function CustomerTabsSection() {
     if (!content) return;
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReducedMotion) return;
@@ -166,7 +166,7 @@ export default function CustomerTabsSection() {
     gsap.fromTo(
       content,
       { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
     );
   }, [activeTabIdx]);
 
@@ -305,7 +305,9 @@ function Customer360Mockup() {
             ST
           </div>
           <div>
-            <div className="text-xs font-bold text-slate-900">Sharma Traders &amp; Co.</div>
+            <div className="text-xs font-bold text-slate-900">
+              Sharma Traders &amp; Co.
+            </div>
             <div className="text-[10px] text-slate-500">Regular B2B Client</div>
           </div>
         </div>
@@ -317,11 +319,15 @@ function Customer360Mockup() {
       <div className="space-y-1.5 text-xs">
         <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
           <span className="text-slate-500">Party GSTIN</span>
-          <span className="font-mono font-bold text-slate-800">23ABCDE1234F1Z5</span>
+          <span className="font-mono font-bold text-slate-800">
+            23ABCDE1234F1Z5
+          </span>
         </div>
         <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
           <span className="text-slate-500">Contact Person</span>
-          <span className="font-semibold text-slate-800">Ravi Sharma (+91 98260 ••••)</span>
+          <span className="font-semibold text-slate-800">
+            Ravi Sharma (+91 98260 ••••)
+          </span>
         </div>
         <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
           <span className="text-slate-500">Credit Terms</span>
@@ -329,7 +335,9 @@ function Customer360Mockup() {
         </div>
         <div className="flex items-center justify-between p-2 rounded-lg bg-purple-50/50 border border-purple-200">
           <span className="text-purple-900 font-medium">Lifetime Revenue</span>
-          <span className="font-mono font-bold text-purple-900">₹8,42,500.00</span>
+          <span className="font-mono font-bold text-purple-900">
+            ₹8,42,500.00
+          </span>
         </div>
       </div>
 
@@ -378,15 +386,21 @@ function CustomerKhataMockup() {
         <div className="grid grid-cols-3 gap-1.5 text-center text-[10px]">
           <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
             <div className="text-slate-500">0 - 30 Days</div>
-            <div className="font-mono font-bold text-emerald-800 text-xs mt-0.5">₹34,200</div>
+            <div className="font-mono font-bold text-emerald-800 text-xs mt-0.5">
+              ₹34,200
+            </div>
           </div>
           <div className="p-2 rounded-lg bg-amber-50 border border-amber-200">
             <div className="text-slate-500">31 - 60 Days</div>
-            <div className="font-mono font-bold text-amber-800 text-xs mt-0.5">₹12,600</div>
+            <div className="font-mono font-bold text-amber-800 text-xs mt-0.5">
+              ₹12,600
+            </div>
           </div>
           <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
             <div className="text-slate-500">60+ Days</div>
-            <div className="font-mono font-bold text-slate-400 text-xs mt-0.5">₹0.00</div>
+            <div className="font-mono font-bold text-slate-400 text-xs mt-0.5">
+              ₹0.00
+            </div>
           </div>
         </div>
       </div>
@@ -423,8 +437,8 @@ function CustomerWhatsAppMockup() {
         <p className="text-slate-700 text-[11px] leading-relaxed bg-white p-2.5 rounded-lg border border-emerald-100 shadow-2xs">
           Hello Sharma Traders, a gentle reminder that invoice{" "}
           <strong className="text-slate-900 font-mono">#INV-2041</strong> for{" "}
-          <strong className="text-emerald-700 font-mono">₹28,910.00</strong> is due on{" "}
-          <strong className="text-slate-900">28-Nov-2026</strong>.
+          <strong className="text-emerald-700 font-mono">₹28,910.00</strong> is
+          due on <strong className="text-slate-900">28-Nov-2026</strong>.
         </p>
         <div className="flex items-center justify-between pt-1">
           <button
@@ -463,22 +477,31 @@ function CreditLimitsMockup() {
       <div className="space-y-2 text-xs">
         <div className="flex items-center justify-between">
           <span className="text-slate-600">Assigned Credit Cap</span>
-          <span className="font-mono font-bold text-slate-900 text-sm">₹1,00,000.00</span>
+          <span className="font-mono font-bold text-slate-900 text-sm">
+            ₹1,00,000.00
+          </span>
         </div>
 
         {/* Progress Bar */}
         <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-          <div className="h-full bg-purple-600 rounded-full" style={{ width: "46.8%" }} />
+          <div
+            className="h-full bg-purple-600 rounded-full"
+            style={{ width: "46.8%" }}
+          />
         </div>
 
         <div className="flex items-center justify-between text-[11px] text-slate-500">
           <span>Utilized: ₹46,800.00 (46.8%)</span>
-          <span className="text-emerald-700 font-semibold">Available: ₹53,200.00</span>
+          <span className="text-emerald-700 font-semibold">
+            Available: ₹53,200.00
+          </span>
         </div>
       </div>
 
       <div className="p-2.5 rounded-xl bg-purple-50/50 border border-purple-200 space-y-1 text-xs">
-        <div className="font-bold text-purple-900 text-[11px]">Enforcement Rules</div>
+        <div className="font-bold text-purple-900 text-[11px]">
+          Enforcement Rules
+        </div>
         <div className="flex items-center gap-1.5 text-[10px] text-purple-800">
           <CheckCircle2 className="w-3 h-3 text-purple-600" />
           <span>Soft alert triggered at 80% utilization</span>
@@ -520,7 +543,9 @@ function LoyaltyRewardsMockup() {
           <div className="text-lg font-black text-purple-950 font-mono mt-0.5">
             1,450 Points
           </div>
-          <div className="text-[10px] text-purple-700">Redeemable Value: ₹145.00</div>
+          <div className="text-[10px] text-purple-700">
+            Redeemable Value: ₹145.00
+          </div>
         </div>
         <span className="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[10px] font-bold">
           Redeem at Counter
@@ -530,7 +555,9 @@ function LoyaltyRewardsMockup() {
       <div className="space-y-1.5 text-xs">
         <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
           <span className="text-slate-600">Points Accrual Formula</span>
-          <span className="font-semibold text-slate-800">1 pt per ₹100 spent</span>
+          <span className="font-semibold text-slate-800">
+            1 pt per ₹100 spent
+          </span>
         </div>
         <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
           <span className="text-slate-600">VIP Discount Entitlement</span>
@@ -564,15 +591,21 @@ function PartyStatementsMockup() {
       <div className="space-y-1 text-xs">
         <div className="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
           <span className="text-slate-600">02 Nov • Invoice #INV-1980</span>
-          <span className="font-mono font-bold text-rose-600">Debit: +₹32,400</span>
+          <span className="font-mono font-bold text-rose-600">
+            Debit: +₹32,400
+          </span>
         </div>
         <div className="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
           <span className="text-slate-600">10 Nov • Payment Recd (UPI)</span>
-          <span className="font-mono font-bold text-emerald-600">Credit: -₹20,000</span>
+          <span className="font-mono font-bold text-emerald-600">
+            Credit: -₹20,000
+          </span>
         </div>
         <div className="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px]">
           <span className="text-slate-600">20 Nov • Invoice #INV-2041</span>
-          <span className="font-mono font-bold text-rose-600">Debit: +₹28,910</span>
+          <span className="font-mono font-bold text-rose-600">
+            Debit: +₹28,910
+          </span>
         </div>
         <div className="p-2.5 rounded-lg bg-purple-50/60 border border-purple-200 flex items-center justify-between font-bold">
           <span className="text-purple-950">Closing Balance Due</span>

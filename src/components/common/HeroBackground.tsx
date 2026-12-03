@@ -12,7 +12,9 @@ export interface HeroBackgroundProps {
  * Matches the living WebGL silk wave canvas and rounded card styling from the home page hero section.
  * Can be reused across any feature or marketing page.
  */
-export default function HeroBackground({ className = "" }: HeroBackgroundProps) {
+export default function HeroBackground({
+  className = "",
+}: HeroBackgroundProps) {
   return (
     <div
       aria-hidden="true"

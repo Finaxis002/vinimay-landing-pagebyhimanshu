@@ -42,8 +42,16 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     formTitle: "Party Tax Profile",
     formFields: [
-      { label: "GST Treatment", value: "Registered Regular", isHighlight: true },
-      { label: "GST Identification Number", value: "23ABCDE1234F1Z5", isHighlight: true },
+      {
+        label: "GST Treatment",
+        value: "Registered Regular",
+        isHighlight: true,
+      },
+      {
+        label: "GST Identification Number",
+        value: "23ABCDE1234F1Z5",
+        isHighlight: true,
+      },
       { label: "Place of Supply", value: "Madhya Pradesh (23)" },
       { label: "Tax Preference", value: "Taxable Goods" },
       { label: "Currency", value: "INR - Indian Rupee" },
@@ -67,8 +75,16 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     formTitle: "Inventory Item HSN",
     formFields: [
-      { label: "Item Name", value: "Commercial LED Display 55\"", isHighlight: true },
-      { label: "HSN Code", value: "8528 • Monitors & Projectors", isHighlight: true },
+      {
+        label: "Item Name",
+        value: 'Commercial LED Display 55"',
+        isHighlight: true,
+      },
+      {
+        label: "HSN Code",
+        value: "8528 • Monitors & Projectors",
+        isHighlight: true,
+      },
       { label: "Tax Rate", value: "18% (CGST 9% + SGST 9%)" },
       { label: "Unit of Measurement", value: "PCS - Pieces" },
       { label: "Reverse Charge (RCM)", value: "Not Applicable" },
@@ -142,7 +158,11 @@ const DEFAULT_INVENTORY_COMPLIANCE_TABS: ComplianceTabItem[] = [
     ],
     formTitle: "E-Way Bill #3810-4491-0021",
     formFields: [
-      { label: "E-Way Bill Number", value: "3810-4491-0021", isHighlight: true },
+      {
+        label: "E-Way Bill Number",
+        value: "3810-4491-0021",
+        isHighlight: true,
+      },
       { label: "Consignor", value: "Central Godown (Bhopal)" },
       { label: "Consignee", value: "Branch Hub (Indore)" },
       { label: "Vehicle Number", value: "MP-04-HE-8821", isHighlight: true },
@@ -231,7 +251,7 @@ export default function ComplianceTabsSection({
     if (!content) return;
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReducedMotion) return;
@@ -239,7 +259,7 @@ export default function ComplianceTabsSection({
     gsap.fromTo(
       content,
       { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
     );
   }, [activeTabIdx]);
 
@@ -267,9 +287,6 @@ export default function ComplianceTabsSection({
               {tabs.map((tab, idx) => {
                 const isActive = activeTabIdx === idx;
                 return (
-               
-
-                
                   <button
                     key={tab.id}
                     ref={(el) => {
@@ -283,10 +300,8 @@ export default function ComplianceTabsSection({
                         : "text-slate-500 hover:text-slate-800 hover:bg-slate-50/20"
                     }`}
                   >
-                       <OsmoRoll>{tab.label}</OsmoRoll>
-
+                    <OsmoRoll>{tab.label}</OsmoRoll>
                   </button>
-                    
                 );
               })}
 
@@ -347,8 +362,8 @@ export default function ComplianceTabsSection({
                             fIdx === 0
                               ? "border-primary ring-1 ring-primary/20 text-slate-800 bg-white"
                               : field.isHighlight
-                              ? "bg-purple-50/60 border-purple-200 text-purple-900 font-medium font-mono"
-                              : "bg-white border-slate-200 text-slate-600"
+                                ? "bg-purple-50/60 border-purple-200 text-purple-900 font-medium font-mono"
+                                : "bg-white border-slate-200 text-slate-600"
                           }`}
                         >
                           {field.value}
