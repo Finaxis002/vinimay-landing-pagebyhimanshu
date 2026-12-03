@@ -443,11 +443,6 @@ export default function Loader({
           </div>
         </div>
       </div>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `(function(){if(window.__vLoaderStarted)return;window.__vLoaderStarted=true;var start=performance.now();var dur=${minDuration * 1000};var r=document.getElementById("v-loader-root");var c=document.getElementById("v-loader-counter");var l=document.getElementById("v-loader-line");var fStart=0;var fFrom=0;function tick(){var e=performance.now()-start;var p;if(window.__vLoaderReady&&e>=dur*0.85){if(!fStart){fStart=performance.now();var cur=(e/dur)*100;if(cur>90)cur=90+9*(1-Math.exp(-(e-dur*0.9)/1400));fFrom=cur;}var t=Math.min(1,(performance.now()-fStart)/180);p=fFrom+(100-fFrom)*t;}else{p=(e/dur)*100;if(p>90){p=90+9*(1-Math.exp(-(e-dur*0.9)/1400));}}var n=Math.round(p);if(c)c.textContent=(n<10?"0":"")+n;if(l)l.style.transform="scaleX("+(p/100)+")";if(p<100){window.__vLoaderRaf=requestAnimationFrame(tick);}else{if(r)r.classList.add("v-loader-exit");setTimeout(function(){window.__vLoaderDone=true;document.body.style.overflow="";window.dispatchEvent(new Event("resize"));if(window.__vLoaderOnDone)window.__vLoaderOnDone();},680);}}window.__vLoaderRaf=requestAnimationFrame(tick);})();`,
-        }}
-      />
     </div>
   );
 }
