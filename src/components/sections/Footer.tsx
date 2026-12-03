@@ -370,7 +370,7 @@ export default function Footer() {
             Privacy
           </Link>
           <Link
-            href="/privacy#security-retention"
+            href="/security"
             className="osmo-pill-tag rounded-r-full pr-3"
           >
             Security

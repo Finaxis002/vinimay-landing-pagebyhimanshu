@@ -30,24 +30,31 @@ export default function LegalPage({
     <div className="min-h-screen w-full bg-[#f8f7ff] text-slate-800">
       <Navbar />
 
-      <main className={`${CONTAINER_CLASS} pb-14 pt-24 sm:pt-28`}>
-        {/* Clean Header: Title on left, Last updated on right */}
-        <div className="border-b border-[#8f4cf4]/15 pb-5">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h1 className="text-3xl font-extrabold tracking-tight text-[#1f1b5c] sm:text-4xl">
+      {/* Brand Purple Hero Header */}
+      <section className="relative overflow-hidden rounded-b-[2rem] bg-[#8077EC] pt-24 pb-10 text-white shadow-lg sm:rounded-b-[2.5rem] sm:pt-32 sm:pb-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 h-[320px] w-[640px] -translate-x-1/2 rounded-full bg-white/15 blur-3xl"
+        />
+        <div className={`${CONTAINER_CLASS} relative z-10`}>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
               {title}
             </h1>
 
-            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 ring-1 ring-slate-200/80">
-              <Clock className="h-3.5 w-3.5 text-[#7552da]" />
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+              <Clock className="h-3.5 w-3.5 text-white/90" />
               Last updated: {lastUpdated}
             </span>
           </div>
 
-          <div className="mt-2 max-w-4xl space-y-1.5 text-sm leading-6 text-slate-600 sm:text-[14px] [&_a]:font-medium [&_a]:text-[#555ACF] [&_a]:underline [&_a]:underline-offset-2">
+          <div className="mt-3 max-w-4xl space-y-1.5 text-sm leading-6 text-white/90 sm:text-base [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-2">
             {intro}
           </div>
         </div>
+      </section>
+
+      <main className={`${CONTAINER_CLASS} pb-14 pt-8 sm:pt-10`}>
 
         {/* Two-column Content Grid */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[350px_1fr] lg:items-start">
