@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import SavingsCalculator from "@/components/sections/SavingsCalculator";
 import {
   ArrowRight,
   BadgeCheck,
@@ -146,6 +147,8 @@ export default function PricingPage() {
             </div>
           </div>
         </section>
+
+        <SavingsCalculator />
 
         <section className="border-y border-slate-200/80 bg-white px-4 py-10 sm:px-8 sm:py-20">
           <div className="mx-auto grid max-w-5xl gap-6 sm:gap-10 md:grid-cols-[0.75fr_1.25fr]">

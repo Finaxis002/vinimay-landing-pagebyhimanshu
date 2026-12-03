@@ -10,6 +10,9 @@ import PageSpeaker from "@/components/common/PageSpeaker";
 const WhatIsVinimay = dynamic(
   () => import("@/components/sections/WhatIsVinimay"),
 );
+const ChaosToClarity = dynamic(
+  () => import("@/components/sections/ChaosToClarity"),
+);
 const Industries = dynamic(() => import("@/components/sections/Industries"));
 const HowItWorks = dynamic(() => import("@/components/sections/HowItWorks"));
 // const AccountingSolutions = dynamic(() => import("@/components/sections/AccountingSolutions"));
@@ -37,6 +40,7 @@ export default function Home() {
         <Hero />
         <Goal />
         <WhatIsVinimay />
+        {/* <ChaosToClarity /> */}
         <Industries />
         <HowItWorks />
         <StickyCurtainStack>
