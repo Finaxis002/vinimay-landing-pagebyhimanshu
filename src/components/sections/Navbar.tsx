@@ -246,7 +246,7 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { href: "/about", label: "About", id: "hero" },
+    { href: "/about", label: "About Us", id: "about" },
     { href: "#industries", label: "Industries", id: "industries" },
     { href: "#the-features", label: "Features", id: "the-features" },
     { href: "/pricing", label: "Pricing", id: "pricing" },

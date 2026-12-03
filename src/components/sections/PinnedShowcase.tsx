@@ -733,7 +733,7 @@ export default function PinnedShowcase({
       hasPlayedHintRef.current = true;
 
       const tl = gsap.timeline({
-        delay: 0.45,
+        delay: 0.02,
         onComplete: () => {
           setHintHoveredKey(null);
           hintTlRef.current = null;
@@ -1048,8 +1048,8 @@ export default function PinnedShowcase({
           >
             <div
               ref={targetRef}
-              onPointerEnter={cancelHint}
-              onPointerDown={cancelHint}
+              // onPointerEnter={cancelHint}
+              // onPointerDown={cancelHint}
               className="relative"
             >
               {/* Laptop */}

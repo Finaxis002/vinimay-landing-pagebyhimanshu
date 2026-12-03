@@ -567,6 +567,7 @@ export default function FeaturePageLayout({
   const pathname = usePathname();
   console.log("Current Pathname:", pathname);
   const isFeaturePage = pathname.includes("feature"); // Debugging line to check the current pathname
+  const isIndustriesPage = pathname.includes("industries"); // Debugging line to check the current pathname
   const isAboutPage = pathname.includes("about"); // Debugging line to check the current pathname
   const validChips = (trustChips || []).filter(
     (chip) => chip?.trim().length > 0,
@@ -724,30 +725,39 @@ export default function FeaturePageLayout({
                 {badge}
               </span>
             </div>
-    {isFeaturePage && (
-            <div className="flex items-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-stone-500 shrink-0">
-              <span className="hidden sm:inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                {statusText}
-              </span>
-              <span className="hidden sm:inline text-stone-400">/</span>
-              <span className="text-stone-800 font-semibold">{editionText}</span>
-            </div>
-
-    )}
+            {isFeaturePage && (
+              <div className="flex items-center gap-2 sm:gap-6 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] text-stone-500 shrink-0">
+                <span className="hidden sm:inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                  {statusText}
+                </span>
+                <span className="hidden sm:inline text-stone-400">/</span>
+                <span className="text-stone-800 font-semibold">
+                  {editionText}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* 2. Asymmetric Split-Rail Editorial Core */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
             {/* Left 8 Columns: Monumental Display Typography */}
             <div className="lg:col-span-8 lg:pr-10">
-              <h1 className="feature-title-reveal text-[40px] sm:text-[60px] md:text-[72px] lg:text-[78px] font-bold tracking-[-0.04em] leading-[1.02] text-stone-950">
+              <h1 className="feature-title-reveal text-[40px] sm:text-[60px] md:text-[72px] lg:text-[78px] font-bold tracking-[-0.04em] leading-[0.95] text-stone-950">
                 {title}
               </h1>
+              {lead && (
+                                <Reveal className="lg:col-span-2 lg:pr-16 mt-3">
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-black/60">
+                  {lead}
+                </p>
 
+                                </Reveal>
+
+              )}
               {/* Tactile Architectural Module Cards */}
-              {isFeaturePage && validChips.length > 0 && (
-                <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+              {(isFeaturePage || isIndustriesPage) && validChips.length > 0 && (
+                <div className="mt-3 sm:mt-9 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
                   {validChips.map((chip, idx) => {
                     const Icon = MODULE_ICONS[idx % MODULE_ICONS.length];
                     const cleanLabel = stripLeadingEmoji(chip);
@@ -779,33 +789,16 @@ export default function FeaturePageLayout({
                 </div>
               )}
 
-              {isAboutPage && (
-                <Reveal className="lg:col-span-2 lg:pr-16 mt-3">
-                      <p className="mt-8 max-w-2xl text-lg leading-relaxed text-black/60">
-                    Vinimay helps businesses move from scattered records to one
-                    organized financial workspace. From GST invoices and
-                    inventory to customers, vendors, ledgers, payments,
-                    expenses, reports, and PDFs, every important workflow stays
-                    connected.
-                  </p>
-                </Reveal>
-              )}
             </div>
 
             {/* Right 4 Columns: Editorial Lead + Tactile Action Card */}
-            {isFeaturePage && (
+            {(isFeaturePage || isIndustriesPage) && (
               <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between h-full">
                 <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-stone-900/10 p-7 sm:p-8 shadow-[0_20px_50px_-20px_rgba(139,119,255,0.2)]">
                   <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-stone-400 mb-5">
                     <span>Executive Brief</span>
                     <span className="text-[#635CB7] font-semibold">● Live</span>
                   </div>
-
-                  {lead && (
-                    <p className="feature-lead-reveal text-[15px] sm:text-base text-stone-700 leading-[1.68] mb-8">
-                      {lead}
-                    </p>
-                  )}
 
                   <div className="flex flex-col gap-3">
                     <a
@@ -831,14 +824,11 @@ export default function FeaturePageLayout({
               </div>
             )}
 
-            
-            {
-              isAboutPage && (
-                <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between h-full">
-                  <ShopCounterIllustration/>
-                </div>
-              )
-            }
+            {isAboutPage && (
+              <div className="lg:col-span-4 lg:pl-6 flex flex-col justify-between h-full">
+                <ShopCounterIllustration />
+              </div>
+            )}
           </div>
 
           {/* 3. Optional Screen Mockup Stage */}

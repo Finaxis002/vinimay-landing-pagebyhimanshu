@@ -16,7 +16,11 @@ export default function AboutUs() {
         <FeaturePageLayout
           badge="About VINIMAY"
           title="Accounting, Billing & POS Software "
-          lead="Store customer profiles, view complete purchase history, send automated WhatsApp payment reminders, and keep customer credit strictly under control."
+          lead="                    Vinimay helps businesses move from scattered records to one
+                    organized financial workspace. From GST invoices and
+                    inventory to customers, vendors, ledgers, payments,
+                    expenses, reports, and PDFs, every important workflow stays
+                    connected."
           trustChips={[
             "👥 For Every Business",
             "💬 Secure & Reliable",
