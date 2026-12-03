@@ -15,7 +15,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { industry } = await params;
   const pageData = INDUSTRY_PAGES[industry];
   if (!pageData) {

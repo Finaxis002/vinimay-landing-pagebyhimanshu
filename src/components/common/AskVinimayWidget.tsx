@@ -47,8 +47,12 @@ export default function AskVinimayWidget() {
                 <Sparkles className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-900">Ask Vinimay AI</p>
-                <p className="text-[11px] text-slate-500">Instant GST &amp; product answers</p>
+                <p className="text-xs font-bold text-slate-900">
+                  Ask Vinimay AI
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  Instant GST &amp; product answers
+                </p>
               </div>
             </div>
             <button
@@ -104,7 +108,11 @@ export default function AskVinimayWidget() {
         aria-label="Ask Vinimay AI"
         className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xl hover:bg-emerald-500 hover:scale-105 transition cursor-pointer"
       >
-        {isOpen ? <X className="h-5 w-5" /> : <MessageSquareText className="h-5 w-5" />}
+        {isOpen ? (
+          <X className="h-5 w-5" />
+        ) : (
+          <MessageSquareText className="h-5 w-5" />
+        )}
       </button>
     </div>
   );

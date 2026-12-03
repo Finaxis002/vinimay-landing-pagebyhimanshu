@@ -117,7 +117,13 @@ export const BUSINESS_SOLUTIONS: BusinessSolution[] = [
 
 /* ---------- desktop: 2-stage length-then-height expanding mega-menu ---------- */
 
-export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function IndustriesMegaMenu({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -170,7 +176,11 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
       });
 
       // Reveal inner content
-      tl.to(content, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, "-=0.18");
+      tl.to(
+        content,
+        { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
+        "-=0.18",
+      );
     } else {
       const tl = gsap.timeline({
         onComplete: () => {
@@ -183,8 +193,17 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
       timelineRef.current = tl;
 
       tl.to(content, { opacity: 0, y: 10, duration: 0.18, ease: "power2.in" });
-      tl.to(container, { height: "52px", duration: 0.38, ease: "power3.inOut" });
-      tl.to(container, { width: "480px", borderRadius: "9999px", duration: 0.38, ease: "power3.inOut" });
+      tl.to(container, {
+        height: "52px",
+        duration: 0.38,
+        ease: "power3.inOut",
+      });
+      tl.to(container, {
+        width: "480px",
+        borderRadius: "9999px",
+        duration: 0.38,
+        ease: "power3.inOut",
+      });
       tl.to(container, { opacity: 0, duration: 0.12 }, "-=0.08");
     }
   }, [open]);
@@ -207,7 +226,12 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
       <div
         ref={containerRef}
         className="mx-auto overflow-hidden border border-white/10 bg-[#17141f]/95 backdrop-blur-2xl text-[#f4f2f8] shadow-2xl shadow-black/60 industries-morph-container"
-        style={{ width: "480px", height: "52px", borderRadius: "9999px", display: "none" }}
+        style={{
+          width: "480px",
+          height: "52px",
+          borderRadius: "9999px",
+          display: "none",
+        }}
       >
         {/* Top Header Bar */}
         <div className="flex items-center justify-between px-6 h-[52px] border-b border-white/10 shrink-0">
@@ -216,7 +240,13 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
             onClick={onClose}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-3.5 h-3.5"
+            >
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
             <span>Close</span>
@@ -263,7 +293,9 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
                       onClick={onClose}
                       className="group flex items-center gap-3 p-3 rounded-2xl border border-[#2e2a3d] bg-[#211d2e] transition-all hover:border-[#4a4466] hover:bg-[#282336]"
                     >
-                      <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.tint} group-hover:bg-primary group-hover:text-white transition-all shrink-0`}>
+                      <span
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.tint} group-hover:bg-primary group-hover:text-white transition-all shrink-0`}
+                      >
                         <IconComponent className="w-5 h-5 transition-transform group-hover:scale-110" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -286,17 +318,32 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
               {/* Featured Setup Card */}
               <div className="flex flex-col gap-3 rounded-[20px] border border-[#2e2a3d] bg-[#211d2e] p-5">
                 <div className="h-[120px] overflow-hidden rounded-xl bg-[#2a2539]">
-                  <svg viewBox="0 0 290 150" className="h-full w-full" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 290 150"
+                    className="h-full w-full"
+                    aria-hidden="true"
+                  >
                     <circle cx="70" cy="80" r="46" fill="#8fa8f0" />
-                    <rect x="120" y="34" width="86" height="86" rx="22" fill="#f08aa0" />
+                    <rect
+                      x="120"
+                      y="34"
+                      width="86"
+                      height="86"
+                      rx="22"
+                      fill="#f08aa0"
+                    />
                     <path d="M206 120a44 44 0 0 1 44-44v44z" fill="#f5a46b" />
                     <circle cx="70" cy="80" r="16" fill="#2a2539" />
                     <circle cx="163" cy="77" r="14" fill="#2a2539" />
                   </svg>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.08em] text-[#e3b5d8]">FEATURED SETUP</p>
-                  <h3 className="text-xl font-bold leading-tight tracking-tight text-white mt-0.5">Restaurants &amp; POS</h3>
+                  <p className="text-[11px] font-semibold tracking-[0.08em] text-[#e3b5d8]">
+                    FEATURED SETUP
+                  </p>
+                  <h3 className="text-xl font-bold leading-tight tracking-tight text-white mt-0.5">
+                    Restaurants &amp; POS
+                  </h3>
                   <p className="text-xs leading-relaxed text-[#a9a3bd] mt-1">
                     Tables, orders, KOT and kitchen inventory in one place.
                   </p>
@@ -327,7 +374,8 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
                   Explore All Solutions →
                 </h4>
                 <p className="text-xs text-[#a9a3bd] mt-1">
-                  View all 12 specialized industry verticals with live capabilities and interactive workflows.
+                  View all 12 specialized industry verticals with live
+                  capabilities and interactive workflows.
                 </p>
               </Link>
             </div>
@@ -335,11 +383,22 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
 
           {/* Bottom Footer */}
           <div className="flex h-[60px] items-center justify-between border-t border-[#2e2a3d] px-8">
-            <Link href="/industries" onClick={onClose} className="text-[15px] font-semibold text-[#e3b5d8] hover:underline">
+            <Link
+              href="/industries"
+              onClick={onClose}
+              className="text-[15px] font-semibold text-[#e3b5d8] hover:underline"
+            >
               Explore all solutions →
             </Link>
-            <Link href="#inquiry" onClick={onClose} className="text-sm text-[#a9a3bd]">
-              Not sure where you fit? <span className="font-semibold text-[#f4f2f8] underline">Talk to us</span>
+            <Link
+              href="#inquiry"
+              onClick={onClose}
+              className="text-sm text-[#a9a3bd]"
+            >
+              Not sure where you fit?{" "}
+              <span className="font-semibold text-[#f4f2f8] underline">
+                Talk to us
+              </span>
             </Link>
           </div>
         </div>
@@ -350,7 +409,11 @@ export function IndustriesMegaMenu({ open, onClose }: { open: boolean; onClose: 
 
 /* ---------- mobile: render inside your isMobileMenuOpen drawer ---------- */
 
-export function IndustriesMobileList({ onNavigate }: { onNavigate: () => void }) {
+export function IndustriesMobileList({
+  onNavigate,
+}: {
+  onNavigate: () => void;
+}) {
   return (
     <div className="rounded-2xl border border-white/10 bg-[#17141f] p-2 text-[#f4f2f8]">
       {BUSINESS_SOLUTIONS.map((item) => {
@@ -362,12 +425,18 @@ export function IndustriesMobileList({ onNavigate }: { onNavigate: () => void })
             onClick={onNavigate}
             className="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-white/10 transition-colors"
           >
-            <span className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 ${item.tint}`}>
+            <span
+              className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 ${item.tint}`}
+            >
               <IconComponent className="w-4 h-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-semibold truncate">{item.title}</div>
-              <div className="text-[10px] text-[#a9a3bd] truncate">{item.description}</div>
+              <div className="text-[13px] font-semibold truncate">
+                {item.title}
+              </div>
+              <div className="text-[10px] text-[#a9a3bd] truncate">
+                {item.description}
+              </div>
             </div>
             <ArrowRight className="w-3.5 h-3.5 text-[#a9a3bd] shrink-0" />
           </Link>

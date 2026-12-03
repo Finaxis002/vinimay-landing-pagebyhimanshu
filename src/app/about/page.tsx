@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import FeaturePageLayout from "@/components/features/FeaturePageLayout";
 import AboutSections from "@/components/sections/AboutSections";
@@ -42,7 +41,7 @@ export default function AboutUs() {
         <AboutSections />
       </main>
 
-      <Footer/>
+      <Footer />
     </>
   );
 }

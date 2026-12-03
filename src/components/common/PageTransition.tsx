@@ -46,7 +46,7 @@ export default function PageTransition({
       gsap.fromTo(
         wipe,
         { yPercent: 0 },
-        { yPercent: -100, duration, ease: "power4.inOut" }
+        { yPercent: -100, duration, ease: "power4.inOut" },
       );
 
       gsap.fromTo(
@@ -58,10 +58,10 @@ export default function PageTransition({
           delay: 0.1,
           ease: "power4.inOut",
           onComplete: hideLayers,
-        }
+        },
       );
     },
-    [hideLayers]
+    [hideLayers],
   );
 
   // When pathname changes (new page arrived), reveal the new page
@@ -73,7 +73,7 @@ export default function PageTransition({
     if (!wipe || !accent) return;
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (prefersReducedMotion) {
@@ -102,7 +102,7 @@ export default function PageTransition({
       const isSamePage = targetPath === pathname;
 
       const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+        "(prefers-reduced-motion: reduce)",
       ).matches;
 
       const wipe = wipeRef.current;
@@ -130,7 +130,7 @@ export default function PageTransition({
       gsap.fromTo(
         accent,
         { yPercent: 100 },
-        { yPercent: 0, duration: 0.38, ease: "power3.inOut" }
+        { yPercent: 0, duration: 0.38, ease: "power3.inOut" },
       );
 
       // Cream layer follows slightly behind, on top
@@ -157,12 +157,16 @@ export default function PageTransition({
               router.push(href, { scroll: true });
             }
           },
-        }
+        },
       );
 
       // Fail-safe timeout: guarantees the curtain never gets stuck if router stalls
       setTimeout(() => {
-        if (isTransitioningRef.current && wipeRef.current && accentRef.current) {
+        if (
+          isTransitioningRef.current &&
+          wipeRef.current &&
+          accentRef.current
+        ) {
           gsap.to(wipeRef.current, {
             yPercent: -100,
             duration: 0.4,
@@ -178,7 +182,7 @@ export default function PageTransition({
         }
       }, 2500);
     },
-    [pathname, router, slideOut, hideLayers]
+    [pathname, router, slideOut, hideLayers],
   );
 
   // Global automatic interceptor: seamlessly trigger curtain transition on all internal link clicks
@@ -199,12 +203,17 @@ export default function PageTransition({
       }
 
       // Check if clicked element is or is within an <a> tag
-      const anchor = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      const anchor = (e.target as Element | null)?.closest?.(
+        "a[href]",
+      ) as HTMLAnchorElement | null;
       if (!anchor) return;
 
       // Ignore links that open in new window or are marked to skip transition
       if (anchor.target && anchor.target !== "_self") return;
-      if (anchor.hasAttribute("download") || anchor.hasAttribute("data-no-transition")) {
+      if (
+        anchor.hasAttribute("download") ||
+        anchor.hasAttribute("data-no-transition")
+      ) {
         return;
       }
 
@@ -215,7 +224,11 @@ export default function PageTransition({
       if (rawHref.startsWith("#")) return;
 
       // Ignore non-http protocols (e.g. mailto:, tel:, javascript:)
-      if (/^[a-zA-Z]+:/.test(rawHref) && !rawHref.startsWith("http://") && !rawHref.startsWith("https://")) {
+      if (
+        /^[a-zA-Z]+:/.test(rawHref) &&
+        !rawHref.startsWith("http://") &&
+        !rawHref.startsWith("https://")
+      ) {
         return;
       }
 

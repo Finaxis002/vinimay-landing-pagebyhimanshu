@@ -136,7 +136,9 @@ export function DefaultPanel1() {
             A
           </div>
           <span className="font-medium text-[11px]">Revenue recovered</span>
-          <span className="font-serif ml-auto text-base sm:text-lg font-bold">$8,248.00</span>
+          <span className="font-serif ml-auto text-base sm:text-lg font-bold">
+            $8,248.00
+          </span>
         </div>
       </div>
     </div>
@@ -186,18 +188,26 @@ export function DefaultPanel2() {
         <div className="grid grid-cols-3 gap-1.5 sm:gap-2 px-3 py-2 sm:py-2.5">
           <div>
             <div className="text-[#8d807c] text-[10px]">Total A/R</div>
-            <div className="font-serif text-base sm:text-lg font-bold">$2.4M</div>
-            <div className="text-[#3d8b5a] text-[9.5px] font-semibold">+3% wk</div>
+            <div className="font-serif text-base sm:text-lg font-bold">
+              $2.4M
+            </div>
+            <div className="text-[#3d8b5a] text-[9.5px] font-semibold">
+              +3% wk
+            </div>
           </div>
           <div>
             <div className="text-[#8d807c] text-[10px]">Recovery</div>
             <div className="font-serif text-base sm:text-lg font-bold">91%</div>
-            <div className="text-[#3d8b5a] text-[9.5px] font-semibold">+4pts mo</div>
+            <div className="text-[#3d8b5a] text-[9.5px] font-semibold">
+              +4pts mo
+            </div>
           </div>
           <div>
             <div className="text-[#8d807c] text-[10px]">Days A/R</div>
             <div className="font-serif text-base sm:text-lg font-bold">32</div>
-            <div className="text-[#3d8b5a] text-[9.5px] font-semibold">On target</div>
+            <div className="text-[#3d8b5a] text-[9.5px] font-semibold">
+              On target
+            </div>
           </div>
         </div>
         <div className="flex items-center justify-between px-3 py-1 border-t border-[#eee8e5] text-[#8d807c] text-[10px]">
@@ -323,9 +333,13 @@ export function DefaultPanel4() {
       >
         <div className="flex items-start justify-between">
           <b className="text-[12px]">CLM-8456287</b>
-          <span className="font-serif text-base sm:text-lg font-bold">$1,875.00</span>
+          <span className="font-serif text-base sm:text-lg font-bold">
+            $1,875.00
+          </span>
         </div>
-        <div className="text-[#8d807c] mb-3 mt-0.5 text-[10px]">Aug 08 • CO-16 denial</div>
+        <div className="text-[#8d807c] mb-3 mt-0.5 text-[10px]">
+          Aug 08 • CO-16 denial
+        </div>
 
         <ul className="space-y-2.5">
           {[
@@ -341,7 +355,9 @@ export function DefaultPanel4() {
                 <span className="absolute left-[2.5px] top-2.5 bottom-[-10px] w-[1px] bg-[#eee8e5]" />
               )}
               <b className="text-[10.5px]">{item.title}</b>
-              <span className="text-[#8d807c] text-[9.5px] ml-2">{item.date}</span>
+              <span className="text-[#8d807c] text-[9.5px] ml-2">
+                {item.date}
+              </span>
             </li>
           ))}
         </ul>
@@ -494,18 +510,35 @@ export default function ScrollStepsSection({
         const stepHeight = isDesktop ? 140 : 54;
 
         if (reduceMotion) {
-          gsap.set(titles, { color: themeStyles.textInk, opacity: 1, filter: "none" });
+          gsap.set(titles, {
+            color: themeStyles.textInk,
+            opacity: 1,
+            filter: "none",
+          });
           gsap.set(panels, { autoAlpha: 1, y: 0, scale: 1 });
           gsap.set(descs, { autoAlpha: 1, y: 0 });
           return;
         }
 
         // Initial states
-        gsap.set(titles, { color: themeStyles.textFaint, filter: "blur(2.5px)", opacity: 0.45 });
-        if (titles[0]) gsap.set(titles[0], { color: themeStyles.textInk, filter: "blur(0px)", opacity: 1 });
+        gsap.set(titles, {
+          color: themeStyles.textFaint,
+          filter: "blur(2.5px)",
+          opacity: 0.45,
+        });
+        if (titles[0])
+          gsap.set(titles[0], {
+            color: themeStyles.textInk,
+            filter: "blur(0px)",
+            opacity: 1,
+          });
 
         if (panels.length > 1) {
-          gsap.set(panels.slice(1), { autoAlpha: 0, y: isDesktop ? 50 : 25, scale: 0.97 });
+          gsap.set(panels.slice(1), {
+            autoAlpha: 0,
+            y: isDesktop ? 50 : 25,
+            scale: 0.97,
+          });
         }
         if (descs.length > 1) {
           gsap.set(descs.slice(1), { autoAlpha: 0, y: isDesktop ? 24 : 14 });
@@ -537,32 +570,59 @@ export default function ScrollStepsSection({
           tl.addLabel(label, ">")
             .to(
               panels[i - 1],
-              { autoAlpha: 0, y: isDesktop ? -50 : -25, scale: 0.97, duration: 1 },
-              label
+              {
+                autoAlpha: 0,
+                y: isDesktop ? -50 : -25,
+                scale: 0.97,
+                duration: 1,
+              },
+              label,
             )
-            .to(descs[i - 1], { autoAlpha: 0, y: isDesktop ? -24 : -14, duration: 0.8 }, label)
+            .to(
+              descs[i - 1],
+              { autoAlpha: 0, y: isDesktop ? -24 : -14, duration: 0.8 },
+              label,
+            )
             .to(
               panels[i],
               { autoAlpha: 1, y: 0, scale: 1, duration: 1 },
-              `${label}+=0.25`
+              `${label}+=0.25`,
             )
-            .to(descs[i], { autoAlpha: 1, y: 0, duration: 0.8 }, `${label}+=0.4`);
+            .to(
+              descs[i],
+              { autoAlpha: 1, y: 0, duration: 0.8 },
+              `${label}+=0.4`,
+            );
 
           if (currentUi) {
             tl.fromTo(
               currentUi,
               { y: isDesktop ? 40 : 20 },
               { y: 0, duration: 1 },
-              `${label}+=0.35`
+              `${label}+=0.35`,
             );
           }
 
           tl.to(listEl, { y: -i * stepHeight, duration: 1 }, label)
-            .to(titles[i - 1], { color: themeStyles.textFaint, filter: "blur(2.5px)", opacity: 0.45, duration: 0.6 }, label)
+            .to(
+              titles[i - 1],
+              {
+                color: themeStyles.textFaint,
+                filter: "blur(2.5px)",
+                opacity: 0.45,
+                duration: 0.6,
+              },
+              label,
+            )
             .to(
               titles[i],
-              { color: themeStyles.textInk, filter: "blur(0px)", opacity: 1, duration: 0.6 },
-              `${label}+=0.3`
+              {
+                color: themeStyles.textInk,
+                filter: "blur(0px)",
+                opacity: 1,
+                duration: 0.6,
+              },
+              `${label}+=0.3`,
             )
             .to({}, { duration: 0.5 });
         }
@@ -593,7 +653,7 @@ export default function ScrollStepsSection({
             stageEl.removeEventListener("pointerleave", handlePointerLeave);
           };
         }
-      }
+      },
     );
 
     const cancelRefresh = refreshScrollTriggerAfterLayout();
@@ -668,7 +728,10 @@ export default function ScrollStepsSection({
             <div
               ref={listRef}
               className="absolute left-0 right-0"
-              style={{ top: "50%", marginTop: "calc(-1 * (var(--step-h, 27px)))" }}
+              style={{
+                top: "50%",
+                marginTop: "calc(-1 * (var(--step-h, 27px)))",
+              }}
             >
               {steps.map((step, idx) => (
                 <div
