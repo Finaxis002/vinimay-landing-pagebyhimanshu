@@ -1,4 +1,3 @@
-import { getAppUrl } from "@/lib/app-url";
 // "use client";
 
 // import React, { useState, useEffect, useRef, useCallback } from "react";
@@ -560,6 +559,7 @@ import { getAppUrl } from "@/lib/app-url";
 
 "use client";
 
+import { getAppUrl } from "@/lib/app-url";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { OsmoRoll } from "../common/OsmoRoll";
