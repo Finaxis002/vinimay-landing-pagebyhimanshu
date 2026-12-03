@@ -40,7 +40,7 @@ export default function PosBillingPage() {
           badge="Point of Sale (POS)"
           title="Lightning-Fast Counter POS for High-Volume Stores"
           backgroundImage="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=1600&auto=format&fit=crop&q=80"
-          // lead="A fast, offline-friendly point-of-sale built for counters that can't afford to slow down. Barcode scanning, split payments, and instant thermal printing."
+          lead="A fast, offline-friendly point-of-sale built for counters that can't afford to slow down. Barcode scanning, split payments, and instant thermal printing."
           trustChips={[
             "⚡ Short code POS commands",
             // "📶 Works 100% Offline",
@@ -62,11 +62,12 @@ export default function PosBillingPage() {
           //   />
           // }
         >
-          <ScrollThisSection>
+          <ScrollThisSection mode="parallax" parallaxSpeed={0.4}>
             <div className="bg-[#1d1953]  text-purple-50  sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+              
               <VelocityMarquee
-                className="py-6"
-                trackClassName="text-lg sm:text-7xl font-bold uppercase tracking-tighter  sm:text-[110px]"
+                className="py-5"
+                trackClassName="text-lg font-bold uppercase tracking-tighter sm:text-[120px] font-heading"
               >
                 <span className="pr-10"> Thermal & WhatsApp Receipts</span>
                 <span className="pr-10 text-purple-300">→</span>

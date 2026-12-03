@@ -302,7 +302,10 @@ export default function PinnedShowcase({
         const zIndex = Math.round(25 - absDiff * 6);
 
         card.style.visibility = "visible";
-        card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(${scale})`;
+        card.style.transform =
+          absDiff < 0.001
+            ? "none"
+            : `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(${scale})`;
         card.style.opacity = `${opacity}`;
         card.style.zIndex = `${zIndex}`;
         card.style.pointerEvents = absDiff < 1.85 ? "auto" : "none";
@@ -646,9 +649,9 @@ export default function PinnedShowcase({
       ScrollTrigger.create({
         trigger: sectionRef.current,
         start: "top top",
-        end: "+=100%",
+        end: "+=50%",
         pin: true,
-        anticipatePin: 1,
+        invalidateOnRefresh: true,
         refreshPriority: 0,
       });
     });
@@ -673,7 +676,7 @@ export default function PinnedShowcase({
     gsap.fromTo(
       copyRef.current,
       { y: 18, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", force3D: true, overwrite: true },
+      { y: 0, opacity: 1, duration: 0.33, ease: "power3.out", force3D: true, overwrite: true },
     );
   }, [activeKey]);
 
@@ -842,10 +845,10 @@ export default function PinnedShowcase({
   const getSlideClass = (key: string) => {
     const idx = TAB_KEYS.indexOf(key as (typeof TAB_KEYS)[number]);
     if (idx === currentIdx)
-      return "opacity-100 [transform:translate3d(0,0,0)_scale(1)] z-10";
+      return "opacity-100 [transform:translateX(0)_scale(1)] z-10";
     if (idx < currentIdx)
-      return "opacity-0 [transform:translate3d(-105%,0,0)_scale(0.9)] z-0 pointer-events-none";
-    return "opacity-0 [transform:translate3d(105%,0,0)_scale(0.9)] z-0 pointer-events-none";
+      return "opacity-0 [transform:translateX(-105%)_scale(0.9)] z-0 pointer-events-none";
+    return "opacity-0 [transform:translateX(105%)_scale(0.9)] z-0 pointer-events-none";
   };
 
   return (
@@ -865,6 +868,36 @@ export default function PinnedShowcase({
           #pinned-showcase[data-custom-cursor="true"],
           #pinned-showcase[data-custom-cursor="true"] * {
             cursor: none !important;
+          }
+        }
+        .showcase-stage-scale {
+          transform: scale(0.58);
+          transform-origin: top left;
+        }
+        @media (min-width: 1280px) {
+          .showcase-stage-scale {
+            transform: scale(0.68);
+          }
+        }
+        @media (min-width: 1536px) {
+          .showcase-stage-scale {
+            transform: scale(0.74);
+          }
+        }
+        @supports (zoom: 0.5) {
+          .showcase-stage-scale {
+            transform: none;
+            zoom: 0.58;
+          }
+          @media (min-width: 1280px) {
+            .showcase-stage-scale {
+              zoom: 0.68;
+            }
+          }
+          @media (min-width: 1536px) {
+            .showcase-stage-scale {
+              zoom: 0.74;
+            }
           }
         }
       `}</style>
@@ -1044,7 +1077,7 @@ export default function PinnedShowcase({
         <div className="relative hidden h-[380px] w-full lg:block xl:h-[430px] 2xl:h-[460px]">
           <div
             ref={stageRef}
-            className="absolute left-0 top-0 w-[992px] origin-top-left scale-[0.58] xl:scale-[0.68] 2xl:scale-[0.74]"
+            className="absolute left-0 top-0 w-[992px] showcase-stage-scale"
           >
             <div
               ref={targetRef}
@@ -1133,9 +1166,9 @@ export default function PinnedShowcase({
                 }}
                 title="Click to view next screen"
                 aria-label="Next dashboard screen on mobile preview"
-                className="group/phone absolute bottom-0 right-4 z-30 w-52 xl:right-6 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-[2.2rem] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.025]"
+                className="group/phone absolute bottom-0 right-4 z-30 w-52 xl:right-6 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-[2.2rem] transition-transform duration-300 hover:-translate-y-1.5 hover:scale-[1.025]"
               >
-                <div className="rounded-[2.2rem] border-[3px] border-slate-700/80 bg-[#111318] p-2 shadow-2xl ring-1 ring-white/10 transition-all duration-300 group-hover/phone:border-violet-400/75 group-hover/phone:ring-violet-400/25 group-hover/phone:shadow-[0_24px_50px_-10px_rgba(124,92,252,0.45)]">
+                <div className="rounded-[2.2rem] border-[3px] border-slate-700/80 bg-[#111318] p-2 shadow-2xl ring-1 ring-white/10 transition-[border-color,box-shadow] duration-300 group-hover/phone:border-violet-400/75 group-hover/phone:ring-violet-400/25 group-hover/phone:shadow-[0_24px_50px_-10px_rgba(124,92,252,0.45)]">
                   <div className="relative flex aspect-[9/19] flex-col overflow-hidden rounded-[1.8rem] bg-white">
                     <div className="absolute left-1/2 top-1.5 z-30 flex h-3 w-16 -translate-x-1/2 items-center justify-end rounded-full bg-black px-2">
                       <div className="h-1 w-1 rounded-full border border-slate-800 bg-slate-900" />
@@ -1145,8 +1178,10 @@ export default function PinnedShowcase({
                       {TAB_KEYS.map((key, idx) => (
                         <div
                           key={key}
-                          className={`absolute inset-0 flex h-full w-full flex-col bg-[#f8fafc] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            Math.abs(idx - currentIdx) <= 1 ? "will-change-transform" : ""
+                          className={`absolute inset-0 flex h-full w-full flex-col bg-[#f8fafc] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                            idx !== currentIdx && Math.abs(idx - currentIdx) <= 1
+                              ? "will-change-transform"
+                              : ""
                           } ${getSlideClass(key)}`}
                         >
                           <MobileMockupScreen activeTabKey={key} />

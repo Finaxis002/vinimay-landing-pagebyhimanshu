@@ -40,7 +40,7 @@ export default function TransactionsPage() {
           badge="Transaction Management & Books"
           title="Complete Accounting Ledger & Audit-Proof Transactions"
           backgroundImage="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1600&auto=format&fit=crop&q=80"
-          // lead="Manage sales, purchases, receipts, payments, and double-entry journal vouchers from one unified ledger. Real-time reconciliation and search."
+          lead="Manage sales, purchases, receipts, payments, and double-entry journal vouchers from one unified ledger. Real-time reconciliation and search."
           trustChips={[
             "⚖️ Double-Entry Compliant",
             "🔍 Sub-Second Transaction Search",
@@ -62,11 +62,12 @@ export default function TransactionsPage() {
           //   />
           // }
         >
-          <ScrollThisSection>
+          <ScrollThisSection mode="parallax" parallaxSpeed={0.4}>
             <div className="bg-[#1d1953]  text-purple-50   sm:rounded-tl-[70px] sm:rounded-tr-[70px]">
+             
               <VelocityMarquee
-                className="py-6"
-                trackClassName="text-lg font-bold uppercase tracking-tight  sm:text-[110px]"
+                className="py-5"
+                trackClassName="text-lg font-bold uppercase tracking-tighter sm:text-[120px] font-heading"
               >
                 <span className="pr-10">Easy </span>
                 <span className="pr-10 text-purple-300">→</span>

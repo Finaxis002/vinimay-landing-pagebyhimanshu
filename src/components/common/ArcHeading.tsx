@@ -155,11 +155,12 @@ export default function ArcHeading({
                 scrollTrigger: {
                   trigger: triggerEl,
                   start: start || "top 92%",
-                  once: true,
+                  // onEnter, onLeave, onEnterBack, onLeaveBack
+                  toggleActions: "play none none reset",
                   invalidateOnRefresh: true,
                 },
               })
-            : gsap.to(elements, {
+            : /* scrub branch unchanged */ gsap.to(elements, {
                 yPercent: 0,
                 skewY: 0,
                 ease: "none",

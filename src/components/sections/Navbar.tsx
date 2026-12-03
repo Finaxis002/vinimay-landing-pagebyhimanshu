@@ -274,7 +274,7 @@ export default function Navbar() {
       {/* MOBILE FLOATING HEADER */}
       <div
         className={`
-    grid md:hidden grid-cols-[1fr_auto_1fr]  items-center w-full
+    grid lg:hidden grid-cols-[1fr_auto_1fr]  items-center w-full
     rounded-2xl px-3 py-2
     backdrop-blur-xl ${isScrolled ? "mt-4" : ""}
     ${pathname !== "/" ? "bg-transparent" : ""}
@@ -342,8 +342,8 @@ export default function Navbar() {
           </a>
         </div>
       </div>
-      {/* DESKTOP TOP BAR (md and above) */}
-      <div className="hidden md:flex max-w-7xl mx-auto items-center justify-between">
+      {/* DESKTOP TOP BAR (lg and above) */}
+      <div className="hidden lg:flex max-w-7xl mx-auto items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="w-9 h-9 rounded-xl bg-purple-100 overflow-hidden  p-1 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 shadow-sm">
@@ -587,7 +587,7 @@ export default function Navbar() {
       <div
         id="mobile-nav"
         data-lenis-prevent
-        className={`md:hidden overflow-hidden mt-2 bg-slate-950/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-300 max-h-[85vh] overflow-y-auto ${
+        className={`lg:hidden overflow-hidden mt-2 bg-slate-950/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl transition-all duration-300 max-h-[85vh] overflow-y-auto ${
           isMobileMenuOpen
             ? "opacity-100 py-3"
             : "!max-h-0 opacity-0 py-0 pointer-events-none"

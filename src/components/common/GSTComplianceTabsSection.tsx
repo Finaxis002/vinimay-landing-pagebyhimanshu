@@ -11,7 +11,7 @@ import {
   Building2,
 } from "lucide-react";
 import { OsmoRoll } from "./OsmoRoll";
-import gsap from "gsap";
+import { gsap, scheduleScrollTriggerRefresh } from "@/lib/gsap";
 import GstInvoiceMockupSheet from "@/components/features/GstInvoiceMockupSheet";
 import ArcHeading from "@/components/common/ArcHeading";
 
@@ -70,208 +70,321 @@ const GST_TABS_DATA: GSTTabItem[] = [
   },
 ];
 
+
+
 /* =========================================================================
-   MOCKUP 1: CUSTOM INVOICE TEMPLATE BUILDER
+   MOCKUP 2: REALISTIC NON-GST INVOICE / BILL OF SUPPLY
    ========================================================================= */
-function CustomInvoiceMockup() {
-  const [selectedFormat, setSelectedFormat] = useState<"a4" | "a5" | "thermal">(
-    "a4",
-  );
-  const [accentColor, setAccentColor] = useState<"teal" | "indigo" | "purple">(
-    "teal",
-  );
+const NON_GST_INVOICE_ITEMS = [
+  {
+    sr: 1,
+    name: 'LED Monitor 24" (Full HD IPS)',
+    subtitle: "24-inch IPS Panel · 1 Yr Warranty",
+    hsn: "847160",
+    qty: "2 Pcs",
+    rate: "9,500.00",
+    amount: "19,000.00",
+    total: "19,000.00",
+  },
+  {
+    sr: 2,
+    name: "Wireless Keyboard & Mouse Combo",
+    subtitle: "2.4GHz USB Receiver · Black",
+    hsn: "847160",
+    qty: "3 Pcs",
+    rate: "1,200.00",
+    amount: "3,600.00",
+    total: "3,600.00",
+  },
+  {
+    sr: 3,
+    name: "On-Site System Installation & Setup",
+    subtitle: "Hardware & Network Configuration",
+    hsn: "998719",
+    qty: "1 Service",
+    rate: "2,500.00",
+    amount: "2,500.00",
+    total: "2,500.00",
+  },
+];
 
-  const colors = {
-    teal: {
-      bg: "bg-teal-600",
-      text: "text-teal-700",
-      border: "border-teal-200",
-      light: "bg-teal-50",
-    },
-    indigo: {
-      bg: "bg-indigo-600",
-      text: "text-indigo-700",
-      border: "border-indigo-200",
-      light: "bg-indigo-50",
-    },
-    purple: {
-      bg: "bg-purple-600",
-      text: "text-purple-700",
-      border: "border-purple-200",
-      light: "bg-purple-50",
-    },
-  };
-
-  const currentTheme = colors[accentColor];
-
+function NonGstInvoiceMockup() {
   return (
-    <div className="w-full max-w-lg bg-white rounded-2xl border border-slate-200/90 shadow-2xl shadow-slate-300/40 p-3.5 sm:p-5 relative z-10 space-y-3.5">
-      {/* Studio Header Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-        <div className="flex items-center gap-2 min-w-0">
-          <div
-            className={`w-6 h-6 shrink-0 rounded-lg ${currentTheme.bg} flex items-center justify-center text-white text-xs font-black shadow-xs`}
-          >
-            P
-          </div>
-          <div className="min-w-0">
-            <div className="font-extrabold text-xs text-slate-900 tracking-tight truncate">
-              PrimeFit Studio • Template Studio
-            </div>
-            <div className="text-[10px] text-slate-500 truncate">
-              Live Branded A4 &amp; Multi-Format Preview
-            </div>
-          </div>
+    <div className="relative w-full rounded-2xl border border-zinc-100 bg-[#0A0B10]/98 backdrop-blur-2xl overflow-hidden flex flex-col shadow-2xl shadow-slate-300/40 z-10">
+      {/* Window Chrome */}
+      <div className="h-8 border-b border-white/[0.10] px-3.5 flex items-center justify-between bg-[#0F111A] shrink-0">
+        <div className="flex items-center gap-1.5">
+          <div className="size-2 rounded-full bg-rose-500/90" />
+          <div className="size-2 rounded-full bg-amber-500/90" />
+          <div className="size-2 rounded-full bg-emerald-500/90" />
+          <span className="ml-2 font-mono text-[11px] font-bold text-zinc-300">
+            NON-GST / BOS-2041
+          </span>
         </div>
-
-        {/* Accent Color Swatches */}
-        <div className="flex items-center gap-1.5 p-1 rounded-full bg-slate-100 border border-slate-200/80 shrink-0">
-          {(["teal", "indigo", "purple"] as const).map((colorKey) => (
-            <button
-              key={colorKey}
-              type="button"
-              onClick={() => setAccentColor(colorKey)}
-              className={`w-5 h-5 sm:w-4 sm:h-4 rounded-full transition-transform cursor-pointer ${
-                colorKey === "teal"
-                  ? "bg-teal-600"
-                  : colorKey === "indigo"
-                    ? "bg-indigo-600"
-                    : "bg-purple-600"
-              } ${accentColor === colorKey ? "scale-115 sm:scale-125 ring-2 ring-white ring-offset-1" : "opacity-70 hover:opacity-100"}`}
-              aria-label={`Select ${colorKey} theme`}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Format Selector Pills */}
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] font-bold">
-        <span className="text-slate-500 text-[10px] uppercase tracking-wider">
-          Format:
+        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 border border-teal-400/60 text-teal-200 flex items-center gap-1">
+          <FileText className="size-3 text-teal-300" />
+          <span>Bill of Supply</span>
         </span>
-        {(["a4", "a5", "thermal"] as const).map((fmt) => (
-          <button
-            key={fmt}
-            type="button"
-            onClick={() => setSelectedFormat(fmt)}
-            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer select-none uppercase text-[10px] ${
-              selectedFormat === fmt
-                ? `${currentTheme.bg} text-white shadow-xs`
-                : "bg-slate-100 text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            {fmt === "a4"
-              ? "A4 Standard"
-              : fmt === "a5"
-                ? "A5 Compact"
-                : '3" Thermal POS'}
-          </button>
-        ))}
       </div>
 
-      {/* Simulated Live Invoice Sheet */}
-      <div
-        className={`p-3 sm:p-4 rounded-xl border ${currentTheme.border} ${currentTheme.light} space-y-3 transition-colors duration-300 font-sans`}
-      >
-        {/* Invoice Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-slate-200/80 pb-2.5">
+      {/* Realistic A4 Paper Invoice Sheet */}
+      <div className="relative flex-1 p-3 sm:p-4 bg-white text-zinc-900 text-[10px] leading-tight select-text">
+        {/* Top Seller Header */}
+        <div className="flex items-start justify-between gap-3 pb-2.5">
           <div className="min-w-0">
-            <div
-              className={`text-base font-black ${currentTheme.text} tracking-tight`}
+            <h4 className="text-base sm:text-lg font-extrabold text-[#0D9488] tracking-tight">
+              Vinimay Technologies Pvt. Ltd.
+            </h4>
+            <p className="text-[10px] text-zinc-600 mt-0.5">
+              MP Nagar Zone-II, Bhopal, Madhya Pradesh, India
+            </p>
+            <p className="text-[10px] text-zinc-800 mt-0.5 font-medium">
+              <span className="font-bold text-zinc-950">Phone No:</span> +91 87451 23210
+            </p>
+          </div>
+
+          {/* Compact Scan-to-Pay UPI QR */}
+          <div className="shrink-0 flex flex-col items-center p-1 rounded border border-zinc-200 bg-white">
+            <svg
+              viewBox="0 0 29 29"
+              className="w-10 h-10 text-zinc-900"
+              aria-label="UPI payment QR code"
+              role="img"
             >
-              PrimeFit Studio
-            </div>
-            <div className="text-[10px] text-slate-600">
-              Fitness &amp; Wellness Hub, Plot 42, Commercial Zone, Bhopal
-            </div>
-            <div className="text-[10px] font-mono text-slate-500">
-              GSTIN: 23AABCP8921M1Z4
-            </div>
-          </div>
-          <div className="sm:text-right shrink-0">
-            <span
-              className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${currentTheme.bg} text-white tracking-wider`}
-            >
-              CUSTOM INVOICE
-            </span>
-            <div className="text-[10px] font-mono font-bold text-slate-800 mt-1">
-              #PF26-100019
-            </div>
-            <div className="text-[9px] text-slate-500">Date: 25/11/2026</div>
-          </div>
-        </div>
-
-        {/* Bill To */}
-        <div className="bg-white p-2.5 rounded-lg border border-slate-200/80 text-[11px] flex flex-col sm:flex-row sm:justify-between gap-2">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-              Billed To
-            </span>
-            <span className="font-bold text-slate-800">Vikram Malhotra</span>
-            <span className="text-[10px] text-slate-500 block">
-              +91 98260 44120 • Regular VIP
-            </span>
-          </div>
-          <div className="sm:text-right">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-              Payment Terms
-            </span>
-            <span className="font-semibold text-emerald-700">
-              Due On Receipt
+              <rect width="29" height="29" fill="#ffffff" />
+              <path
+                fill="currentColor"
+                d="M2 2h7v7H2V2zm1 1v5h5V3H3zm1 1h3v3H4V4zm16-2h7v7h-7V2zm1 1v5h5V3h-5zm1 1h3v3h-3V4zM2 20h7v7H2v-7zm1 1v5h5v-5H3zm1 1h3v3H4v-3zm7-19h2v2h-2V3zm3 0h2v1h-2V3zm2 2h1v3h-1V5zm-5 2h3v1h-3V7zm2 2h2v2h-2V9zM3 11h2v2H3v-2zm3 0h3v1H6v-1zm4 1h2v3h-2v-3zm4-1h2v2h-2v-2zm3 1h3v1h-3v-1zm4-1h2v2h-2v-2zm3 1h3v2h-3v-2zM2 15h4v1H2v-1zm5 0h2v3H7v-3zm4 1h3v1h-3v-1zm4-1h2v3h-2v-3zm3 2h2v2h-2v-2zm4-1h4v1h-4v-1zm-7 4h2v2h-2v-2zm-4 1h3v2h-3v-2zm8 1h3v3h-3v-3zm4-1h3v2h-3v-2zm-7 4h3v2h-3v-2zm5 1h4v2h-4v-2zm-10 0h3v2h-3v-2z"
+              />
+            </svg>
+            <span className="text-[7px] font-bold tracking-wider text-zinc-600 uppercase mt-0.5">
+              Scan UPI
             </span>
           </div>
         </div>
 
-        {/* Line Items Table */}
-        <div className="bg-white rounded-lg border border-slate-200/80 overflow-hidden text-[10px]">
-          <div className="grid grid-cols-12 gap-1 bg-slate-100/80 p-1.5 font-bold text-slate-600 border-b border-slate-200">
-            <span className="col-span-5">Description</span>
-            <span className="col-span-2 text-center">HSN</span>
-            <span className="col-span-2 text-center">Qty</span>
-            <span className="col-span-3 text-right">Amount</span>
+        {/* Teal-Bordered Invoice Box */}
+        <div className="border border-[#0D9488]/75 rounded-[3px] overflow-hidden bg-white">
+          {/* 3-Part Header Bar */}
+          <div className="bg-[#F0FDFA] border-b border-[#0D9488]/60 px-2.5 py-1 flex items-center justify-between gap-2">
+            <span className="text-[9px] font-bold text-zinc-800 tracking-wide">
+              NON-GST BILL
+            </span>
+            <span className="text-xs font-black tracking-wider text-[#0D9488]">
+              INVOICE
+            </span>
+            <span className="text-[8.5px] font-semibold uppercase tracking-wider text-zinc-700">
+              ORIGINAL FOR RECIPIENT
+            </span>
           </div>
-          <div className="divide-y divide-slate-100">
-            <div className="grid grid-cols-12 gap-1 items-center p-1.5 text-slate-700">
-              <span className="col-span-5 font-medium">
-                VIP Annual Membership
-              </span>
-              <span className="col-span-2 text-center font-mono text-slate-500">
-                9997
-              </span>
-              <span className="col-span-2 text-center font-mono">1 Yr</span>
-              <span className="col-span-3 text-right font-mono font-bold whitespace-nowrap">
-                ₹18,000
-              </span>
-            </div>
-            <div className="grid grid-cols-12 gap-1 items-center p-1.5 text-slate-700">
-              <span className="col-span-5 font-medium">
-                Personal Training (24 Sessions)
-              </span>
-              <span className="col-span-2 text-center font-mono text-slate-500">
-                9993
-              </span>
-              <span className="col-span-2 text-center font-mono">1 Pk</span>
-              <span className="col-span-3 text-right font-mono font-bold whitespace-nowrap">
-                ₹12,000
-              </span>
-            </div>
-          </div>
-        </div>
 
-        {/* Totals & Signature */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 pt-1 text-[11px]">
-          <div className="text-[10px] text-slate-500">
-            <div className="font-semibold text-slate-700">
-              Authorized Digital Signatory:
+          {/* 2-Column Buyer & Invoice Details */}
+          <div className="grid grid-cols-12 divide-y sm:divide-y-0 sm:divide-x divide-[#0D9488]/45 border-b border-[#0D9488]/60">
+            <div className="col-span-12 sm:col-span-6 p-2 space-y-1">
+              <div className="pb-1 border-b border-[#0D9488]/25">
+                <span className="text-[9px] font-bold text-[#0D9488] tracking-wide">
+                  CUSTOMER DETAILS | BILLED TO:
+                </span>
+              </div>
+              <div className="grid grid-cols-12 gap-y-0.5 text-[9.5px]">
+                <span className="col-span-5 text-zinc-600">Customer Name</span>
+                <span className="col-span-7 font-bold text-zinc-950 truncate">
+                  : Sharma Traders
+                </span>
+                <span className="col-span-5 text-zinc-600">Phone Number</span>
+                <span className="col-span-7 font-mono text-zinc-900">
+                  : +91 98260 11223
+                </span>
+                <span className="col-span-5 text-zinc-600">Email</span>
+                <span className="col-span-7 text-zinc-900 truncate">
+                  : billing@sharmatraders.in
+                </span>
+                <span className="col-span-5 text-zinc-600">Address</span>
+                <span className="col-span-7 text-zinc-900 truncate">
+                  : MP Nagar, Bhopal
+                </span>
+              </div>
             </div>
-            <div className="italic text-slate-600">
-              PrimeFit Technologies Pvt Ltd
+
+            <div className="col-span-12 sm:col-span-6 p-2 space-y-1 bg-[#FAFFFE]">
+              <div className="pb-1 border-b border-[#0D9488]/25">
+                <span className="text-[9px] font-bold text-[#0D9488] tracking-wide">
+                  INVOICE &amp; PAYMENT DETAILS:
+                </span>
+              </div>
+              <div className="grid grid-cols-12 gap-y-0.5 text-[9.5px]">
+                <span className="col-span-5 text-zinc-600">Invoice No</span>
+                <span className="col-span-7 font-mono font-bold text-zinc-950">
+                  : BOS-2041
+                </span>
+                <span className="col-span-5 text-zinc-600">Invoice Date</span>
+                <span className="col-span-7 font-mono text-zinc-900">
+                  : 19/11/2026
+                </span>
+                <span className="col-span-5 text-zinc-600">Payment Mode</span>
+                <span className="col-span-7 font-semibold text-zinc-900">
+                  : UPI / Bank Transfer
+                </span>
+                <span className="col-span-5 text-zinc-600">Due Date</span>
+                <span className="col-span-7 font-mono text-zinc-900">
+                  : 03/12/2026
+                </span>
+              </div>
             </div>
           </div>
-          <div className="self-start sm:self-auto sm:text-right bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs font-mono">
-            <div className="text-[10px] text-slate-500">Total Payable:</div>
-            <div className={`text-sm font-extrabold ${currentTheme.text}`}>
-              ₹30,000.00
+
+          {/* Line Items Table (No GST column) */}
+          <div className="overflow-x-auto border-b border-[#0D9488]/60">
+            <table className="w-full min-w-[460px] text-left text-[9px] border-collapse">
+              <thead className="bg-[#F0FDFA] border-b border-[#0D9488]/50 text-[#0F766E] font-bold">
+                <tr>
+                  <th className="py-1 px-1.5 text-center w-9 border-r border-[#0D9488]/35">
+                    Sr. No.
+                  </th>
+                  <th className="py-1 px-2 border-r border-[#0D9488]/35">
+                    Name of Product / Service
+                  </th>
+                  <th className="py-1 px-1.5 text-center border-r border-[#0D9488]/35">
+                    HSN/SAC
+                  </th>
+                  <th className="py-1 px-1.5 text-center border-r border-[#0D9488]/35">
+                    Qty
+                  </th>
+                  <th className="py-1 px-2 text-right border-r border-[#0D9488]/35">
+                    Rate (Rs.)
+                  </th>
+                  <th className="py-1 px-2 text-right border-r border-[#0D9488]/35">
+                    Amount (Rs.)
+                  </th>
+                  <th className="py-1 px-2 text-right">Total (Rs.)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#0D9488]/25 text-[9.5px] text-zinc-800">
+                {NON_GST_INVOICE_ITEMS.map((item) => (
+                  <tr key={item.sr} className="hover:bg-teal-50/30">
+                    <td className="py-1.5 px-1.5 text-center font-mono text-zinc-600 border-r border-[#0D9488]/25 align-top">
+                      {item.sr}
+                    </td>
+                    <td className="py-1.5 px-2 border-r border-[#0D9488]/25">
+                      <div className="font-bold text-zinc-950">{item.name}</div>
+                      <div className="text-[8px] text-[#0D9488] font-medium">
+                        {item.subtitle}
+                      </div>
+                    </td>
+                    <td className="py-1.5 px-1.5 text-center font-mono text-zinc-600 border-r border-[#0D9488]/25">
+                      {item.hsn}
+                    </td>
+                    <td className="py-1.5 px-1.5 text-center font-semibold text-zinc-900 border-r border-[#0D9488]/25 whitespace-nowrap">
+                      {item.qty}
+                    </td>
+                    <td className="py-1.5 px-2 text-right font-mono text-zinc-800 border-r border-[#0D9488]/25">
+                      {item.rate}
+                    </td>
+                    <td className="py-1.5 px-2 text-right font-mono text-zinc-800 border-r border-[#0D9488]/25">
+                      {item.amount}
+                    </td>
+                    <td className="py-1.5 px-2 text-right font-mono font-bold text-zinc-950">
+                      {item.total}
+                    </td>
+                  </tr>
+                ))}
+                <tr className="bg-[#F0FDFA]/75 font-bold text-zinc-950 border-t border-[#0D9488]/50">
+                  <td
+                    colSpan={3}
+                    className="py-1 px-2 text-right text-[#0F766E] border-r border-[#0D9488]/35"
+                  >
+                    Total
+                  </td>
+                  <td className="py-1 px-1.5 text-center font-mono border-r border-[#0D9488]/35">
+                    6 Units
+                  </td>
+                  <td className="py-1 px-2 border-r border-[#0D9488]/35" />
+                  <td className="py-1 px-2 text-right font-mono border-r border-[#0D9488]/35">
+                    25,100.00
+                  </td>
+                  <td className="py-1 px-2 text-right font-mono font-black text-zinc-950">
+                    25,100.00
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Total In Words */}
+          <div className="border-b border-[#0D9488]/60 px-2.5 py-1 flex flex-wrap items-center justify-between gap-1 text-[9px] bg-white">
+            <div>
+              <span className="font-bold text-zinc-900">Total In Words : </span>
+              <span className="text-zinc-800 font-medium">
+                Twenty Five Thousand One Hundred Rupees Only
+              </span>
+            </div>
+            <span className="text-[8.5px] text-zinc-500 font-mono">E. &amp; O.E.</span>
+          </div>
+
+          {/* Bank Details & Total Summary */}
+          <div className="grid grid-cols-12 divide-y sm:divide-y-0 sm:divide-x divide-[#0D9488]/45 border-b border-[#0D9488]/60">
+            <div className="col-span-12 sm:col-span-7 p-2 flex items-center">
+              <div className="w-full rounded border border-zinc-200 bg-zinc-50/90 p-2 space-y-0.5 text-[9px]">
+                <div className="font-bold text-[#0D9488] tracking-wide">
+                  BANK DETAILS
+                </div>
+                <div className="text-zinc-700 font-medium">
+                  HDFC BANK LTD · A/c:{" "}
+                  <span className="font-mono font-bold text-zinc-900">
+                    50200084729104
+                  </span>
+                </div>
+                <div className="text-zinc-600 font-mono text-[8.5px]">
+                  IFSC: HDFC0000123 · UPI: vinimay.biz@hdfcbank
+                </div>
+              </div>
+            </div>
+
+            <div className="col-span-12 sm:col-span-5 p-2.5 flex flex-col justify-center space-y-1 bg-[#FAFFFE]">
+              <div className="flex items-center justify-between text-[9.5px] text-zinc-700">
+                <span>Sub Total</span>
+                <span className="font-mono font-semibold text-zinc-900">
+                  Rs. 25,100.00
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-[9px] text-zinc-500">
+                <span>Tax (Non-GST)</span>
+                <span className="font-mono">Rs. 0.00</span>
+              </div>
+              <div className="flex items-center justify-between pt-1 border-t border-[#0D9488]/25">
+                <span className="text-[11px] font-bold text-[#0D9488]">
+                  Total Amount
+                </span>
+                <span className="font-mono text-xs sm:text-sm font-black text-[#0D9488]">
+                  Rs. 25,100.00
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Terms & Conditions + Authorised Signatory */}
+          <div className="p-2.5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-white">
+            <div className="text-[8.5px] text-zinc-600 space-y-0.5 leading-snug">
+              <div className="font-bold text-zinc-900">Terms and Conditions:</div>
+              <div>
+                1. This invoice is valid for payment within 7 days from the date of issue.
+              </div>
+              <div>
+                2. Thank you for your business! We appreciate your trust.
+              </div>
+              <div className="text-zinc-700 font-medium pt-0.5">
+                Have a good day!
+              </div>
+            </div>
+
+            <div className="sm:text-right shrink-0">
+              <div className="text-[9px] font-bold text-zinc-900">
+                For Vinimay Technologies Pvt. Ltd.
+              </div>
+              <div className="w-28 sm:ml-auto border-b border-zinc-400 mt-5 mb-1" />
+              <div className="text-[8.5px] text-zinc-500">
+                Authorized Signatory
+              </div>
             </div>
           </div>
         </div>
@@ -281,7 +394,7 @@ function CustomInvoiceMockup() {
 }
 
 /* =========================================================================
-   MOCKUP 2: LIVE CUSTOMER LEDGER & RECEIVABLES TRACKING
+   MOCKUP 3: LIVE CUSTOMER LEDGER & RECEIVABLES TRACKING
    ========================================================================= */
 function PaymentTrackingMockup() {
   return (
@@ -434,17 +547,21 @@ export default function GSTComplianceTabsSection() {
     const content = contentRef.current;
     if (!content) return;
 
+    const cancelRefresh = scheduleScrollTriggerRefresh();
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (prefersReducedMotion) return;
+    if (!prefersReducedMotion) {
+      gsap.fromTo(
+        content,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+      );
+    }
 
-    gsap.fromTo(
-      content,
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
-    );
+    return cancelRefresh;
   }, [activeTabIdx, gstSubtype]);
 
   const isGstTab = activeTab.id === "gst";
@@ -478,16 +595,15 @@ export default function GSTComplianceTabsSection() {
         ]
     : activeTab.bullets;
   // Render the dedicated interactive mockup for the active tab
-  // When Non-GST Invoice is selected on the GST tab, show the Custom Invoice Mockup as requested
   const renderMockup = () => {
     switch (activeTab.id) {
       case "custom":
-        return <CustomInvoiceMockup />;
+        return <NonGstInvoiceMockup />;
       case "gst":
         return gstSubtype === "gst" ? (
           <GstInvoiceMockupSheet />
         ) : (
-          <CustomInvoiceMockup />
+          <NonGstInvoiceMockup />
         );
       case "tracking":
         return <PaymentTrackingMockup />;
@@ -609,65 +725,7 @@ export default function GSTComplianceTabsSection() {
               </ul>
 
               {/* Side-by-Side Comparison Box */}
-              {isGstTab && (
-                <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200 space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 pb-1 border-b border-slate-200">
-                    <span>Key Differences</span>
-                    <span className="text-emerald-600 font-semibold">Live</span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-2 text-xs">
-                    {/* GST Tax Invoice Card */}
-                    <div
-                      className={`p-2.5 rounded-lg border transition-all cursor-pointer ${
-                        gstSubtype === "gst"
-                          ? "bg-emerald-50/90 border-emerald-300 shadow-xs ring-1 ring-emerald-200"
-                          : "bg-white border-slate-200/80 hover:bg-slate-50 opacity-70"
-                      }`}
-                      onClick={() => setGstSubtype("gst")}
-                    >
-                      <div className="font-bold text-slate-900 flex items-center gap-1.5 text-[11px]">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        <span>GST Tax Invoice</span>
-                      </div>
-                      <ul className="text-[10px] text-slate-600 mt-1.5 space-y-1 leading-snug">
-                        <li>• GSTIN & HSN/SAC table</li>
-                        <li>• CGST + SGST split</li>
-                        <li>
-                          •{" "}
-                          <strong className="text-emerald-700">
-                            Buyer can claim ITC ✓
-                          </strong>
-                        </li>
-                      </ul>
-                    </div>
-
-                    {/* Non-GST Invoice Card */}
-                    <div
-                      className={`p-2.5 rounded-lg border transition-all cursor-pointer ${
-                        gstSubtype === "nongst"
-                          ? "bg-blue-50/90 border-blue-300 shadow-xs ring-1 ring-blue-200"
-                          : "bg-white border-slate-200/80 hover:bg-slate-50 opacity-70"
-                      }`}
-                      onClick={() => setGstSubtype("nongst")}
-                    >
-                      <div className="font-bold text-slate-900 flex items-center gap-1.5 text-[11px]">
-                        <span className="w-2 h-2 rounded-full bg-blue-500" />
-                        <span>Non-GST Invoice</span>
-                      </div>
-                      <ul className="text-[10px] text-slate-600 mt-1.5 space-y-1 leading-snug">
-                        <li>• Flat pricing, no tax calc</li>
-                        <li>• Branded multi-format layout</li>
-                        <li>
-                          •{" "}
-                          <strong className="text-blue-700">
-                            Composition friendly ✓
-                          </strong>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              )}
+          
               {/* Action Button with OsmoRoll */}
               <div className="pt-2">
                 <a
@@ -702,6 +760,6 @@ export default function GSTComplianceTabsSection() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
   );
 }
