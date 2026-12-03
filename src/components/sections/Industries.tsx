@@ -62,7 +62,11 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-purple-700",
     glowGradient: "from-purple-500/12 via-indigo-500/5 to-transparent",
     icon: Utensils,
-    highlights: ["Live Table & KOT Routing", "Aggregator Order Sync", "Recipe BOM Deduction"],
+    highlights: [
+      "Live Table & KOT Routing",
+      "Aggregator Order Sync",
+      "Recipe BOM Deduction",
+    ],
   },
   {
     id: "gyms",
@@ -79,7 +83,11 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-pink-700",
     glowGradient: "from-pink-500/12 via-rose-500/5 to-transparent",
     icon: Dumbbell,
-    highlights: ["Short-Code Punch-In", "Auto Renewal Reminders", "Trainer Commission Splits"],
+    highlights: [
+      "Short-Code Punch-In",
+      "Auto Renewal Reminders",
+      "Trainer Commission Splits",
+    ],
   },
   {
     id: "kirana",
@@ -96,7 +104,11 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-emerald-700",
     glowGradient: "from-emerald-500/12 via-teal-500/5 to-transparent",
     icon: ShoppingBag,
-    highlights: ["0.3s Laser Barcode Scan", "1-Tap WhatsApp PDF Bill", "Party Udhaar Tracking"],
+    highlights: [
+      "0.3s Laser Barcode Scan",
+      "1-Tap WhatsApp PDF Bill",
+      "Party Udhaar Tracking",
+    ],
   },
   {
     id: "transportation",
@@ -113,7 +125,11 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-blue-700",
     glowGradient: "from-blue-500/12 via-sky-500/5 to-transparent",
     icon: Truck,
-    highlights: ["Route & Trip Sheets", "Fixed + Per-Km Billing", "Diesel, Toll & E-Way"],
+    highlights: [
+      "Route & Trip Sheets",
+      "Fixed + Per-Km Billing",
+      "Diesel, Toll & E-Way",
+    ],
   },
   {
     id: "manufacturing",
@@ -130,7 +146,11 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-amber-700",
     glowGradient: "from-amber-500/12 via-orange-500/5 to-transparent",
     icon: Factory,
-    highlights: ["Auto Raw-Stock Deduction", "Batch Production Logs", "Real-Time Landed Cost"],
+    highlights: [
+      "Auto Raw-Stock Deduction",
+      "Batch Production Logs",
+      "Real-Time Landed Cost",
+    ],
   },
   {
     id: "properties",
@@ -147,7 +167,11 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-cyan-700",
     glowGradient: "from-cyan-500/12 via-sky-500/5 to-transparent",
     icon: Building2,
-    highlights: ["Visual Unit Matrix", "Floor Layout Cloning", "Booking & GST Invoices"],
+    highlights: [
+      "Visual Unit Matrix",
+      "Floor Layout Cloning",
+      "Booking & GST Invoices",
+    ],
   },
   {
     id: "courier",
@@ -164,7 +188,11 @@ const INDUSTRIES: IndustryConfig[] = [
     accentText: "text-indigo-700",
     glowGradient: "from-indigo-500/12 via-violet-500/5 to-transparent",
     icon: Package,
-    highlights: ["Auto Volumetric Weight", "Sender & Receiver Logs", "SAC 996812 GST"],
+    highlights: [
+      "Auto Volumetric Weight",
+      "Sender & Receiver Logs",
+      "SAC 996812 GST",
+    ],
   },
 ];
 
@@ -184,8 +212,12 @@ function IndustryStagePreview({ idx }: { idx: number }) {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
               <div>
-                <p className="text-sm font-bold text-slate-900">Table #04 • Main Dining</p>
-                <p className="text-[11px] text-slate-400">4 Guests • Active 24m</p>
+                <p className="text-sm font-bold text-slate-900">
+                  Table #04 • Main Dining
+                </p>
+                <p className="text-[11px] text-slate-400">
+                  4 Guests • Active 24m
+                </p>
               </div>
             </div>
             <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-[11px] font-bold text-amber-800">
@@ -198,14 +230,17 @@ function IndustryStagePreview({ idx }: { idx: number }) {
               Running Table Total
             </span>
             <div className="mt-1 font-mono text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-              ₹1,240<span className="text-base font-normal text-slate-400">.00</span>
+              ₹1,240
+              <span className="text-base font-normal text-slate-400">.00</span>
             </div>
           </div>
 
           <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-2.5 text-xs font-semibold text-emerald-900">
             <span className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 shrink-0 text-emerald-600" />
-              <span>Recipe Auto-Deducted: -2 Buns, -2 Patties, -40g Cheese</span>
+              <span>
+                Recipe Auto-Deducted: -2 Buns, -2 Patties, -40g Cheese
+              </span>
             </span>
           </div>
 
@@ -233,14 +268,20 @@ function IndustryStagePreview({ idx }: { idx: number }) {
 
             <div className="mt-6 flex items-end justify-between">
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-white/60">Active Member</p>
-                <p className="mt-0.5 text-lg font-bold tracking-tight">Himanshu Deshmukh</p>
+                <p className="text-[10px] uppercase tracking-wider text-white/60">
+                  Active Member
+                </p>
+                <p className="mt-0.5 text-lg font-bold tracking-tight">
+                  Himanshu Deshmukh
+                </p>
                 <p className="mt-0.5 text-[11px] font-medium text-emerald-300">
                   Annual Pro Plan • Valid till Dec 2026
                 </p>
               </div>
               <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-right backdrop-blur-md">
-                <span className="block text-[9px] uppercase text-white/60">Short Code</span>
+                <span className="block text-[9px] uppercase text-white/60">
+                  Short Code
+                </span>
                 <span className="font-mono text-sm font-black">#108</span>
               </div>
             </div>
@@ -249,7 +290,9 @@ function IndustryStagePreview({ idx }: { idx: number }) {
           <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-xs">
             <div className="flex items-center gap-2.5">
               <span className="h-2.5 w-2.5 animate-ping rounded-full bg-emerald-500" />
-              <span className="font-bold text-slate-800">Front Desk Turnstile #01</span>
+              <span className="font-bold text-slate-800">
+                Front Desk Turnstile #01
+              </span>
             </div>
             <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700">
               ✔ Attendance &amp; SMS Logged
@@ -278,7 +321,9 @@ function IndustryStagePreview({ idx }: { idx: number }) {
             </div>
 
             <div className="flex items-center justify-between border-t border-slate-200/80 pt-3 text-xs">
-              <span className="font-mono font-bold text-slate-700">EAN 8 901030 452912</span>
+              <span className="font-mono font-bold text-slate-700">
+                EAN 8 901030 452912
+              </span>
               <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-700">
                 0.3s Instant Scan
               </span>
@@ -291,11 +336,17 @@ function IndustryStagePreview({ idx }: { idx: number }) {
                 <MessageSquare className="h-3.5 w-3.5" />
               </div>
               <div>
-                <p className="font-bold text-slate-900">GST Invoice INV-1092.pdf</p>
-                <p className="text-[11px] text-emerald-800">Dispatched to Customer WhatsApp</p>
+                <p className="font-bold text-slate-900">
+                  GST Invoice INV-1092.pdf
+                </p>
+                <p className="text-[11px] text-emerald-800">
+                  Dispatched to Customer WhatsApp
+                </p>
               </div>
             </div>
-            <span className="font-mono text-xs font-extrabold text-emerald-700">✓✓ 0.8s</span>
+            <span className="font-mono text-xs font-extrabold text-emerald-700">
+              ✓✓ 0.8s
+            </span>
           </div>
         </div>
       );
@@ -329,7 +380,13 @@ function IndustryStagePreview({ idx }: { idx: number }) {
                 strokeDasharray="6 6"
               />
               <circle cx="16" cy="40" r="5" fill="#2563eb" />
-              <circle cx="150" cy="32" r="7" fill="#9333ea" className="animate-ping opacity-40" />
+              <circle
+                cx="150"
+                cy="32"
+                r="7"
+                fill="#9333ea"
+                className="animate-ping opacity-40"
+              />
               <circle cx="150" cy="32" r="5" fill="#9333ea" />
               <circle cx="264" cy="16" r="5" fill="#16a34a" />
             </svg>
@@ -384,7 +441,8 @@ function IndustryStagePreview({ idx }: { idx: number }) {
             </div>
             <div className="flex items-center justify-between pt-1 text-[11px] text-slate-500">
               <span>
-                Scrap Variance: <strong className="text-emerald-700">0.8% (Optimal)</strong>
+                Scrap Variance:{" "}
+                <strong className="text-emerald-700">0.8% (Optimal)</strong>
               </span>
               <span>
                 Output: <strong className="text-slate-900">1,200 Units</strong>
@@ -397,7 +455,9 @@ function IndustryStagePreview({ idx }: { idx: number }) {
               <Layers className="h-4 w-4 text-amber-600" />
               Calculated Unit Landed Cost
             </span>
-            <span className="font-mono text-sm font-black text-emerald-700">₹485.50 / pc</span>
+            <span className="font-mono text-sm font-black text-emerald-700">
+              ₹485.50 / pc
+            </span>
           </div>
         </div>
       );
@@ -409,8 +469,12 @@ function IndustryStagePreview({ idx }: { idx: number }) {
             <div className="flex items-center gap-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
               <div>
-                <p className="font-bold text-slate-900">Tower B • Unit 402 (3BHK)</p>
-                <p className="text-[11px] text-slate-500">1,480 sq. ft. • Booking Contract</p>
+                <p className="font-bold text-slate-900">
+                  Tower B • Unit 402 (3BHK)
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  1,480 sq. ft. • Booking Contract
+                </p>
               </div>
             </div>
             <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 font-mono text-[11px] font-bold text-cyan-800">
@@ -431,8 +495,12 @@ function IndustryStagePreview({ idx }: { idx: number }) {
           </div>
 
           <div className="flex items-center justify-between rounded-xl border border-cyan-200 bg-cyan-50/80 px-4 py-2.5 text-xs">
-            <span className="font-semibold text-cyan-950">Proforma → GST Tax Invoice</span>
-            <span className="font-mono font-bold text-emerald-700">Inventory Synced ✓</span>
+            <span className="font-semibold text-cyan-950">
+              Proforma → GST Tax Invoice
+            </span>
+            <span className="font-mono font-bold text-emerald-700">
+              Inventory Synced ✓
+            </span>
           </div>
         </div>
       );
@@ -473,7 +541,9 @@ function IndustryStagePreview({ idx }: { idx: number }) {
             <span className="font-semibold text-indigo-950">
               Dimensions: 40 × 30 × 13 cm (L×W×H)
             </span>
-            <span className="font-mono font-bold text-emerald-700">WhatsApp Sent ✓✓</span>
+            <span className="font-mono font-bold text-emerald-700">
+              WhatsApp Sent ✓✓
+            </span>
           </div>
         </div>
       );
@@ -619,7 +689,8 @@ export default function Industries() {
           </ArcHeading>
 
           <p className="mx-auto max-w-xl text-sm leading-relaxed text-slate-500 sm:text-lg">
-            Flexible GST &amp; tax billing, inventory, and accounting built for every business model and trade worldwide—100% free forever.
+            Flexible GST &amp; tax billing, inventory, and accounting built for
+            every business model and trade worldwide—100% free forever.
           </p>
         </header>
 
@@ -654,7 +725,9 @@ export default function Industries() {
                       backgroundColor: isActive ? item.accent : "transparent",
                     }}
                     className={`absolute inset-y-5 left-0 w-1 rounded-r-full transition-all duration-500 ${
-                      isActive ? "scale-y-100 opacity-100" : "scale-y-50 opacity-0"
+                      isActive
+                        ? "scale-y-100 opacity-100"
+                        : "scale-y-50 opacity-0"
                     }`}
                   />
 
@@ -720,7 +793,9 @@ export default function Industries() {
                             className="inline-flex items-center gap-1 rounded-md bg-slate-100/90 px-2 py-1 text-[11px] font-semibold text-slate-700"
                           >
                             <CheckCircle2
-                              style={{ color: isActive ? item.accent : "#94a3b8" }}
+                              style={{
+                                color: isActive ? item.accent : "#94a3b8",
+                              }}
                               className="h-3 w-3 shrink-0 transition-colors duration-300"
                             />
                             {tag}
@@ -802,7 +877,8 @@ export default function Industries() {
                         aria-label={`Preview ${ind.title}`}
                         onClick={() => transitionTo(i)}
                         style={{
-                          backgroundColor: i === activeIdx ? activeIndustry.accent : "#e2e8f0",
+                          backgroundColor:
+                            i === activeIdx ? activeIndustry.accent : "#e2e8f0",
                         }}
                         className={`h-1.5 rounded-full transition-all duration-300 ${
                           i === activeIdx ? "w-5" : "w-1.5 hover:bg-slate-300"

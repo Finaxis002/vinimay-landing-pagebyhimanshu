@@ -276,7 +276,7 @@ export default function Navbar() {
         className={`
     grid lg:hidden grid-cols-[1fr_auto_1fr]  items-center w-full
     rounded-2xl px-3 py-2
-    backdrop-blur-xl ${isScrolled ? "mt-4": ""}
+    backdrop-blur-xl ${isScrolled ? "mt-4" : ""}
     ${pathname !== "/" ? "bg-transparent" : ""}
   `}
       >
@@ -363,7 +363,10 @@ export default function Navbar() {
         {/* Center Floating Pill Menu */}
         <nav className="flex items-center bg-white/15 backdrop-blur-md border border-white/25 rounded-full p-1 px-1.5 shadow-sm text-xs font-semibold">
           {navLinks.map((link) => {
-            const isActive = link.id === "pricing" ? pathname === "/pricing" : effectiveActiveSection === link.id;
+            const isActive =
+              link.id === "pricing"
+                ? pathname === "/pricing"
+                : effectiveActiveSection === link.id;
 
             if (link.id === "industries") {
               return (
@@ -595,7 +598,10 @@ export default function Navbar() {
           className="p-4 sm:p-5 flex flex-col gap-1 text-sm font-semibold text-white/95"
         >
           {navLinks.map((link) => {
-            const isActive = link.id === "pricing" ? pathname === "/pricing" : effectiveActiveSection === link.id;
+            const isActive =
+              link.id === "pricing"
+                ? pathname === "/pricing"
+                : effectiveActiveSection === link.id;
 
             if (link.id === "industries") {
               return (

@@ -7,11 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Check } from "lucide-react";
 import WordmarkSpotlight from "@/components/common/WordmarkSpotlight";
-import {
-  FaLinkedinIn,
-  FaInstagram,
-  FaYoutube,
-} from "react-icons/fa6";
+import { FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa6";
 
 // Replace the hrefs with your real profile URLs
 const SOCIAL_LINKS = [
@@ -233,25 +229,43 @@ export default function Footer() {
                 Product
               </h4>
               <nav className="flex flex-col space-y-1.5">
-                <Link href="/features/gst-billing" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/features/gst-billing"
+                  className="osmo-link whitespace-nowrap"
+                >
                   GST Invoicing
                 </Link>
-                <Link href="/features/inventory" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/features/inventory"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Multi-Godown Stock
                 </Link>
-                <Link href="/features/pos" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/features/pos"
+                  className="osmo-link whitespace-nowrap"
+                >
                   POS Counter Billing{" "}
                   <span className="osmo-tag font-mono bg-[#7a1fff] text-white">
                     NEW
                   </span>
                 </Link>
-                <Link href="/features/customers" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/features/customers"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Customer Directory
                 </Link>
-                <Link href="/features/vendors" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/features/vendors"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Vendor &amp; PO Recon
                 </Link>
-                <Link href="/features/transactions" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/features/transactions"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Double-Entry Daybook
                 </Link>
               </nav>
@@ -263,40 +277,76 @@ export default function Footer() {
                 Solutions
               </h4>
               <nav className="grid grid-cols-2  gap-y-1.5">
-                <Link href="/industries/general" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/general"
+                  className="osmo-link whitespace-nowrap"
+                >
                   General
                 </Link>
-                <Link href="/industries/courier" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/courier"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Courier
                 </Link>
-                <Link href="/industries/marbles" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/marbles"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Marbles
                 </Link>
-                <Link href="/industries/kirana" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/kirana"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Kirana &amp; Grocery
                 </Link>
-                <Link href="/industries/manufacturing" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/manufacturing"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Manufacturing
                 </Link>
-                <Link href="/industries/travels" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/travels"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Travels
                 </Link>
-                <Link href="/industries/transportation" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/transportation"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Transportation
                 </Link>
-                <Link href="/industries/restaurant" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/restaurant"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Restaurant &amp; Cafe
                 </Link>
-                <Link href="/industries/service" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/service"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Service
                 </Link>
-                <Link href="/industries/trading" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/trading"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Trading
                 </Link>
-                <Link href="/industries/gyms" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/gyms"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Gyms &amp; Fitness
                 </Link>
-                <Link href="/industries/properties" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/industries/properties"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Real Estate &amp; Builders
                 </Link>
               </nav>
@@ -311,13 +361,22 @@ export default function Footer() {
                 <Link href="/" className="osmo-link whitespace-nowrap">
                   Home
                 </Link>
-                <Link href="/#how-it-works" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/#how-it-works"
+                  className="osmo-link whitespace-nowrap"
+                >
                   How It Works
                 </Link>
-                <Link href="/#the-software" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/#the-software"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Software Tour
                 </Link>
-                <Link href="/#testimonials" className="osmo-link whitespace-nowrap">
+                <Link
+                  href="/#testimonials"
+                  className="osmo-link whitespace-nowrap"
+                >
                   Testimonials
                 </Link>
                 <Link href="/#faq" className="osmo-link whitespace-nowrap">
@@ -370,10 +429,7 @@ export default function Footer() {
           <Link href="/privacy" className="osmo-pill-tag">
             Privacy
           </Link>
-          <Link
-            href="/security"
-            className="osmo-pill-tag rounded-r-full pr-3"
-          >
+          <Link href="/security" className="osmo-pill-tag rounded-r-full pr-3">
             Security
           </Link>
         </div>
